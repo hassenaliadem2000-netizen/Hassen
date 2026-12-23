@@ -139,5 +139,7 @@ el("restore").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].te
 const date=new Date().toISOString().slice(0,10);el("bdate").value=el("sdate").value=date;render();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
 </script>
-</body>
+
+/body>
 </html>
+
