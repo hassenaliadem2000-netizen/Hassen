@@ -1,22 +1,143 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><link rel="manifest" href="manifest.webmanifest"><title>HAMZA GENERAL TRADING</title><style>
-body{margin:0;background:#f4f5f7;font:16px Arial;color:#222}header{background:#171717;color:white;padding:18px;border-bottom:5px solid #f28c18}nav{display:flex;gap:6px;overflow:auto;background:white;padding:8px;position:sticky;top:0}button{padding:11px;border:0;border-radius:8px;font-weight:bold;background:#eee}button.active,.go{background:#f28c18}main{padding:14px;max-width:900px;margin:auto}.tab{display:none}.tab.active{display:block}.card{background:white;padding:14px;border-radius:10px;margin:9px 0}input,select{display:block;width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:7px;box-sizing:border-box}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}table{width:100%;background:white;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}.scroll{overflow:auto}.small{color:#666;font-size:13px}</style></head><body>
-<header><h2>HAMZA GENERAL TRADING</h2>LEO Pumps · Offline Inventory</header>
-<nav><button class="active" data-t="dash">Dashboard</button><button data-t="products">Products</button><button data-t="buy">Purchases</button><button data-t="sell">Sales</button><button data-t="reports">Reports</button></nav><main>
-<section id="dash" class="tab active"><h3>Dashboard</h3><div id="stats"></div><div class="card">Your information is saved on this device and remains available offline. Use Reports to make backups.</div></section>
-<section id="products" class="tab"><h3>Products</h3><form id="add"><div class="grid"><label>Model<input id="name" required></label><label>Opening stock<input id="qty" type="number" min="0" value="0"></label><label>Unit cost ETB<input id="cost" type="number" min="0" value="0"></label><label>Selling price ETB<input id="price" type="number" min="0" value="0"></label></div><button class="go">Add product</button></form><div class="scroll"><table><tbody id="plist"></tbody></table></div></section>
-<section id="buy" class="tab"><h3>Purchase / Stock In</h3><form id="bf"><label>Date<input id="bdate" type="date" required></label><label>Model<select id="bmodel"></select></label><label>Supplier<input id="supplier"></label><label>Quantity<input id="bqty" type="number" min="1" required></label><label>Unit cost ETB<input id="bcost" type="number" min="0" required></label><button class="go">Save purchase</button></form></section>
-<section id="sell" class="tab"><h3>Sale / Stock Out</h3><form id="sf"><label>Date<input id="sdate" type="date" required></label><label>Model<select id="smodel"></select></label><label>Customer<input id="customer"></label><label>Quantity<input id="sqty" type="number" min="1" required></label><label>Unit price ETB<input id="sprice" type="number" min="0" required></label><button class="go">Save sale</button></form></section>
-<section id="reports" class="tab"><h3>Reports & Backup</h3><div id="report"></div><button class="go" id="backup">Download backup</button><label>Restore backup<input id="restore" type="file" accept=".json"></label><p class="small">Cross-device sync is not included in this offline-only version. It can be added using a secure online account.</p></section></main>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>HAMZA GENERAL TRADING</title>
+<style>
+:root{--bg:#101010;--panel:#1c1c1c;--panel2:#252525;--orange:#ff8a00;--white:#f7f7f7;--muted:#aaa;--line:#333}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{background:#080808;color:white;padding:24px 18px 20px;border-bottom:3px solid var(--orange)}
+header h2{margin:0 0 8px;font-size:23px;letter-spacing:.5px}
+header p{margin:0;color:#aaa;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;background:#151515;padding:12px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+button{padding:12px 15px;border:1px solid #444;border-radius:10px;font-weight:bold;background:#292929;color:white;white-space:nowrap}
+button.active,.go{background:var(--orange);border-color:var(--orange);color:#111}
+button:active{opacity:.8}
+main{padding:16px;max-width:1000px;margin:auto}
+h3{font-size:21px;margin:12px 0 18px}
+.card{background:var(--panel);padding:17px;border:1px solid var(--line);border-radius:14px;margin:10px 0;box-shadow:0 5px 18px #0005}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#stats .card{margin:0;border-left:3px solid var(--orange);font-size:14px;color:#bbb}
+#stats b{display:block;color:white;font-size:20px;margin-top:9px}
+.tab{display:none}.tab.active{display:block}
+label{display:block;color:#ddd;font-size:13px;margin:10px 0}
+input,select{display:block;width:100%;padding:13px;margin:7px 0 13px;background:#292929;color:white;border:1px solid #494949;border-radius:9px;font-size:15px}
+input:focus,select:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.go{width:100%;margin:8px 0;padding:14px;font-size:15px}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+table{width:100%;min-width:440px;background:var(--panel);border-collapse:collapse;color:white}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#292929;color:var(--orange)}
+.small{color:var(--muted);font-size:13px;line-height:1.5}
+.tab p{line-height:1.5}
+#report .card{border-left:3px solid var(--orange)}
+@media(max-width:420px){header h2{font-size:20px}main{padding:12px}#stats .card{padding:13px}#stats b{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<h2>HAMZA GENERAL TRADING</h2>
+<p>LEO PUMPS • INVENTORY MANAGEMENT</p>
+</header>
+<nav>
+<button class="active" data-t="dash">Dashboard</button>
+<button data-t="products">Products</button>
+<button data-t="buy">Purchases</button>
+<button data-t="sell">Sales</button>
+<button data-t="reports">Reports</button>
+</nav>
+<main>
+<section id="dash" class="tab active">
+<h3>Business Overview</h3>
+<div id="stats"></div>
+<div class="card">
+<b style="color:var(--orange)">Welcome to HAMZA GENERAL TRADING</b>
+<p class="small">Your information is saved on this device. Use Reports to download regular backups.</p>
+</div>
+</section>
+
+<section id="products" class="tab">
+<h3>Products & Stock</h3>
+<div class="card">
+<form id="add">
+<div class="grid">
+<label>Model<input id="name" required placeholder="Product model"></label>
+<label>Opening stock<input id="qty" type="number" min="0" value="0"></label>
+<label>Unit cost ETB<input id="cost" type="number" min="0" value="0"></label>
+<label>Selling price ETB<input id="price" type="number" min="0" value="0"></label>
+</div>
+<button class="go">＋ Add Product</button>
+</form>
+</div>
+<div class="scroll"><table><tbody id="plist"></tbody></table></div>
+</section>
+
+<section id="buy" class="tab">
+<h3>Record Purchase / Stock In</h3>
+<div class="card">
+<form id="bf">
+<label>Date<input id="bdate" type="date" required></label>
+<label>Product Model<select id="bmodel"></select></label>
+<label>Supplier<input id="supplier" placeholder="Supplier name"></label>
+<label>Quantity<input id="bqty" type="number" min="1" required></label>
+<label>Unit Cost ETB<input id="bcost" type="number" min="0" required></label>
+<button class="go">＋ Save Purchase</button>
+</form>
+</div>
+</section>
+
+<section id="sell" class="tab">
+<h3>Record Sale / Stock Out</h3>
+<div class="card">
+<form id="sf">
+<label>Date<input id="sdate" type="date" required></label>
+<label>Product Model<select id="smodel"></select></label>
+<label>Customer Name<input id="customer" placeholder="Customer name"></label>
+<label>Quantity<input id="sqty" type="number" min="1" required></label>
+<label>Unit Selling Price ETB<input id="sprice" type="number" min="0" required></label>
+<button class="go">＋ Save Sale</button>
+</form>
+</div>
+</section>
+
+<section id="reports" class="tab">
+<h3>Reports & Backup</h3>
+<div class="card" id="report"></div>
+<div class="card">
+<button class="go" id="backup">Download Backup</button>
+<label>Restore Backup<input id="restore" type="file" accept=".json"></label>
+<p class="small">Keep a backup file in a safe place. This version stores data on this device and does not yet synchronize between users or devices.</p>
+</div>
+</section>
+</main>
+
 <script>
 const seed=["ACM 75","ACM 110","ACM 150","ACM150B2","ACM150B3","ACM220B3","2ACM300H","APM 37","APM 75","APM 110","APM 150","AJM 75","AJM 110","AJM 150","QDX 0.5HP","QDX 1HP","QDX 1.5HP","QDX 2HP","FLO-01B","PSO4A","Borehole 1HP","Borehole 1.5HP","Borehole 2HP","Borehole 3HP","Borehole 5.5HP","Borehole 7.5HP","Borehole 10HP","EVPM2-11"];
-let d;try{d=JSON.parse(localStorage.getItem("hamzaDB"))}catch(e){}if(!d)d={p:seed.map(name=>({name,qty:0,cost:0,price:0})),b:[],s:[]};
+let d;
+try{d=JSON.parse(localStorage.getItem("hamzaDB"))}catch(e){}
+if(!d)d={p:seed.map(name=>({name,qty:0,cost:0,price:0})),b:[],s:[]};
 const el=id=>document.getElementById(id),save=()=>localStorage.setItem("hamzaDB",JSON.stringify(d)),etb=n=>"ETB "+Number(n||0).toLocaleString();
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");el(b.dataset.t).classList.add("active")});
-function render(){let stock=d.p.reduce((a,x)=>a+x.qty,0),revenue=d.s.reduce((a,x)=>a+x.qty*x.price,0),profit=d.s.reduce((a,x)=>a+x.qty*(x.price-x.cost),0);el("stats").innerHTML=[["Models",d.p.length],["Units in stock",stock],["Sales revenue",etb(revenue)],["Estimated gross profit",etb(profit)]].map(x=>`<div class="card">${x[0]}: <b>${x[1]}</b></div>`).join("");el("report").innerHTML=el("stats").innerHTML;el("plist").innerHTML="<tr><th>Model</th><th>Stock</th><th>Cost</th><th>Price</th></tr>"+d.p.map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td><td>${etb(x.cost)}</td><td>${etb(x.price)}</td></tr>`).join("");let o=d.p.map((x,i)=>`<option value="${i}">${x.name} (stock ${x.qty})</option>`).join("");el("bmodel").innerHTML=el("smodel").innerHTML=o}
+function render(){
+let stock=d.p.reduce((a,x)=>a+x.qty,0),revenue=d.s.reduce((a,x)=>a+x.qty*x.price,0),profit=d.s.reduce((a,x)=>a+x.qty*(x.price-x.cost),0);
+el("stats").innerHTML=[["Registered Models",d.p.length],["Units in Stock",stock],["Sales Revenue",etb(revenue)],["Estimated Profit",etb(profit)]].map(x=>`<div class="card">${x[0]}<b>${x[1]}</b></div>`).join("");
+el("report").innerHTML=[["Sales Revenue",etb(revenue)],["Purchases",etb(d.b.reduce((a,x)=>a+x.qty*x.cost,0))],["Estimated Gross Profit",etb(profit)],["Current Stock",stock+" units"]].map(x=>`<div class="card">${x[0]}<b style="color:var(--orange);display:block;margin-top:8px">${x[1]}</b></div>`).join("");
+el("plist").innerHTML="<tr><th>Model</th><th>Stock</th><th>Cost</th><th>Price</th></tr>"+d.p.map(x=>`<tr><td>${x.name}</td><td>${x.qty}</td><td>${etb(x.cost)}</td><td>${etb(x.price)}</td></tr>`).join("");
+let o=d.p.map((x,i)=>`<option value="${i}">${x.name} (stock ${x.qty})</option>`).join("");
+el("bmodel").innerHTML=el("smodel").innerHTML=o;
+}
 el("add").onsubmit=e=>{e.preventDefault();let n=el("name").value.trim();if(d.p.some(x=>x.name.toLowerCase()==n.toLowerCase()))return alert("Model already exists");d.p.push({name:n,qty:+el("qty").value,cost:+el("cost").value,price:+el("price").value});save();e.target.reset();render()};
 el("bf").onsubmit=e=>{e.preventDefault();let x=d.p[+el("bmodel").value],q=+el("bqty").value,c=+el("bcost").value;x.qty+=q;x.cost=c;d.b.push({date:el("bdate").value,name:x.name,qty:q,cost:c,supplier:el("supplier").value});save();e.target.reset();render();alert("Purchase saved")};
 el("sf").onsubmit=e=>{e.preventDefault();let x=d.p[+el("smodel").value],q=+el("sqty").value,v=+el("sprice").value;if(q>x.qty)return alert("Not enough stock");x.qty-=q;d.s.push({date:el("sdate").value,name:x.name,qty:q,price:v,cost:x.cost,customer:el("customer").value});save();e.target.reset();render();alert("Sale saved")};
 el("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.href=u;a.download="HAMZA-backup.json";a.click();URL.revokeObjectURL(u)};
 el("restore").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.p||!x.s||!x.b)throw 0;d=x;save();render();alert("Backup restored")}catch(e){alert("Invalid backup")}};
-const date=new Date().toISOString().slice(0,10);el("bdate").value=el("sdate").value=date;render();if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
-</script></body></html>
+const date=new Date().toISOString().slice(0,10);el("bdate").value=el("sdate").value=date;render();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script>
+</body>
+</html>
