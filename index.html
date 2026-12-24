@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-html lang="en">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,291 +7,165 @@ html lang="en">
 <title>HAMZA GENERAL TRADING</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f3f5f9;--white:#fff;--navy:#172033;--navy2:#202c43;--orange:#f28a00;--muted:#8791a4;--line:#e8ebf1;--green:#16865a;--red:#c53d3d}
+:root{--bg:#f3f5f9;--dark:#172033;--orange:#ff8a00;--white:#fff;--muted:#758096;--line:#e5e9f0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#202b40;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--dark)}
 button,input,select{font:inherit}
-button{border:0;border-radius:9px;padding:11px 15px;background:var(--orange);color:#171717;font-weight:750;cursor:pointer}
-button.secondary{background:#edf0f5;color:#283247}
-button.danger{background:#b83232;color:white}
-input,select{width:100%;padding:12px;border:1px solid #dce1e9;border-radius:9px;background:white;margin:6px 0 13px;color:#172033}
-label{font-size:12px;font-weight:700;color:#58647a}
-.hidden{display:none!important}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{background:white;padding:32px;border-radius:18px;width:100%;max-width:400px;box-shadow:0 15px 45px #17203318}
-.logo{text-align:center;font-size:30px;font-weight:950;color:var(--orange)}
-.login-card h2{text-align:center;margin:5px 0}
-.muted{color:var(--muted);font-size:13px}
-#loginMessage{font-size:13px;color:#b45d00;min-height:20px}
-#app{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:var(--navy);color:white;padding:23px 15px;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
-.brand{font-weight:950;font-size:19px;line-height:1.5;padding:0 10px 25px}
-.brand span{color:#ffa321}.brand small{display:block;color:#9eabc0;font-size:10px;letter-spacing:2px}
-.menu-label{font-size:10px;color:#8996ac;letter-spacing:1.5px;padding:15px 12px 8px}
-.sidebar nav{display:flex;flex-direction:column;gap:5px}
-.sidebar nav button{width:100%;text-align:left;background:transparent;color:#bdc6d5;padding:13px 14px;font-weight:600}
-.sidebar nav button.active{background:#f28a00;color:#171717}
-.side-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding:17px 10px 0}
-.side-user{font-size:12px;color:#c5cede;line-height:1.8;overflow-wrap:anywhere}
-.side-bottom button{width:100%;margin-top:12px}
-.main-area{margin-left:245px;min-height:100vh}
-.topbar{background:white;height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px;position:sticky;top:0;z-index:10}
-.top-title{font-size:14px;font-weight:800}.top-sub{font-size:11px;color:var(--muted);margin-top:4px}
-.top-right{display:flex;align-items:center;gap:12px}
-.role-pill{background:#fff1dc;color:#9c5b00;padding:8px 12px;border-radius:20px;font-size:11px;font-weight:800}
-#menuToggle{display:none}
-main{max-width:1450px;margin:auto;padding:28px 30px}
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--orange);color:#fff;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:6px 0 14px;background:white}
+header{background:var(--dark);color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header strong{color:var(--orange);font-size:19px}
+#layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:230px;background:#202c43;padding:15px}
+aside button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent}
+aside button.active,aside button:hover{background:var(--orange)}
+main{flex:1;padding:22px;min-width:0}
 .page{display:none}.page.active{display:block}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:25px;margin:0 0 6px}h2{font-size:20px}h3{font-size:16px;margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 3px 12px #17203308}
-.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:12px}
-.stat .accent{color:#db7900}.stat-icon{float:right;background:#fff1dc;color:#d77a00;padding:10px;border-radius:10px}
-.panel{margin:16px 0}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;margin-top:12px}
-table{width:100%;border-collapse:collapse;min-width:540px}
-th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
-th{background:#f8f9fb;color:#68748a;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
-.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#e9f7ef;color:var(--green)}
-.badge.pending{background:#fff2dd;color:#9a5a00}
-.notice{padding:12px 15px;background:#fff3df;border-radius:9px;margin-bottom:18px;font-size:13px}
-.item-row{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;align-items:center}
-.item-row input,.item-row select{margin:5px 0}
-.sale-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:center;margin:8px 0}
-.sale-row input,.sale-row select{margin:4px 0}
-.total-box{background:#172033;color:white;border-radius:12px;padding:18px;margin:15px 0;font-size:15px;line-height:2}
-.total-box strong{color:#ffae32;font-size:24px}
-.welcome{background:linear-gradient(120deg,#202c43,#172033);color:white;border-radius:16px;padding:27px;margin-top:20px}
-.welcome h2{font-size:22px;margin:0 0 8px}.welcome p{color:#c2cada}
-.search-box{max-width:450px}
-.notification{border:1px solid var(--line);padding:14px;border-radius:10px;margin:9px 0;background:white}
-.notification.unread{border-left:5px solid var(--orange);background:#fffaf2}
-.notification small{color:var(--muted)}
-/* NEW LEO PUMP DASHBOARD */
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
-.pump-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.pump-card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 12px #17203308}
-.pump-card h3{margin:0 0 10px;font-size:15px}
-.pump-stock{font-size:25px;font-weight:900;color:var(--navy)}
-.pump-stock.low{color:var(--red)}
-.pump-card small{color:var(--muted)}
-.pump-card .actions button{flex:1}
-.low-warning{color:var(--red);font-size:11px;font-weight:bold;margin-top:8px}
-/* NEW CALCULATOR */
-.calculator{max-width:390px;background:#172033;padding:18px;border-radius:17px}
-.calc-display{background:#f7f8fa;border-radius:10px;padding:18px 12px;text-align:right;font-size:30px;font-weight:bold;min-height:70px;overflow-wrap:anywhere;margin-bottom:12px;color:#172033}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.calc-grid button{min-height:55px;font-size:18px;background:#303d53;color:white;border-radius:10px}
-.calc-grid button.operator{background:#f28a00;color:#171717}
-.calc-grid button.clear{background:#e5e9ef;color:#172033}
-.calc-grid button.equal{background:#16865a;color:white}
-footer{text-align:center;color:#98a0ad;padding:25px;font-size:12px}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px}
+.card small{color:var(--muted)}
+.card h2{margin:10px 0 0}
+h1{font-size:25px}
+h2{font-size:18px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{background:#f7f8fb}
+.table-wrap{overflow-x:auto}
+.hidden{display:none!important}
+#login{max-width:400px;margin:10vh auto;padding:25px;background:white;border-radius:15px}
+#app{display:none}
+.status{padding:5px 9px;border-radius:20px;background:#fff0d9;color:#9a5700}
 @media(max-width:700px){
-.sidebar{width:245px;transform:translateX(-100%);transition:.25s}
-.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}
-#menuToggle{display:inline-block;background:#edf0f5;color:#202b40;padding:9px 12px}
-.topbar{height:68px;padding:0 14px}main{padding:18px 13px}
-.grid{gap:10px}.card{padding:14px}.stat strong{font-size:22px}
-.top-sub{display:none}.sale-row{grid-template-columns:1fr 1fr}
-}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-@media print{
-.sidebar,.topbar,footer,.no-print,#connectionNotice{display:none!important}
-.main-area{margin:0}main{padding:0}.page{display:none!important}
-#orders{display:block!important}.panel{border:0}
+#layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+aside button{width:auto;white-space:nowrap}
+main{padding:13px}
+header{font-size:14px}
 }
 </style>
 </head>
 <body>
 
-<section id="loginScreen">
- <div class="login-card">
-  <div class="logo">HAMZA</div><h2>GENERAL TRADING</h2>
-  <p class="muted" style="text-align:center">Business Management System</p>
-  <form id="loginForm">
-   <label>Email address</label><input id="loginEmail" type="email" required autocomplete="username">
-   <label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password">
-   <button style="width:100%;margin-top:8px">LOGIN</button>
-  </form>
-  <p id="loginMessage"></p>
- </div>
+<header>
+<strong>HAMZA GENERAL TRADING</strong>
+<span id="userLabel">LEO PUMP MANAGEMENT</span>
+</header>
+
+<section id="login">
+<h1>Welcome Back</h1>
+<p>Sign in to your business account.</p>
+<label>Email</label>
+<input id="email" type="email" placeholder="Email address">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()" style="width:100%">LOGIN</button>
+<p id="loginMessage"></p>
 </section>
 
 <div id="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand">HAMZA <span>GENERAL</span><small>TRADING MANAGEMENT</small></div>
- <div class="menu-label">MAIN MENU</div>
- <nav>
-  <button class="active" data-page="dashboard">▦ Dashboard</button>
-  <button data-page="products">▤ Inventory</button>
-  <button data-page="orders">▣ Customer Orders</button>
-  <button data-page="sales">↗ Sales</button>
-  <button class="manager-only" data-page="purchases">＋ Purchases</button>
-  <button class="manager-only" data-page="reports">▥ Reports</button>
-  <button class="manager-only" data-page="notifications">♢ Notifications <span id="notificationCount"></span></button>
-  <button data-page="calculator">🧮 Calculator</button>
- </nav>
- <div class="side-bottom">
-  <div class="side-user" id="sideUser">Signed in</div>
-  <button class="secondary" onclick="logout()">LOG OUT</button>
- </div>
+<div id="layout">
+<aside>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('products',this)">Inventory</button>
+<button onclick="showPage('orders',this)">Sales & Orders</button>
+<button onclick="showPage('purchases',this)">Purchases</button>
+<button class="manager-only" onclick="showPage('analytics',this)">Customer Analytics</button>
+<button class="manager-only" onclick="showPage('reports',this)">Reports</button>
+<button onclick="logout()">Logout</button>
 </aside>
 
-<div class="main-area">
- <div class="topbar">
-  <div class="top-right">
-   <button id="menuToggle" onclick="toggleSidebar()">☰</button>
-   <div><div class="top-title" id="topTitle">Dashboard</div><div class="top-sub">HAMZA GENERAL TRADING</div></div>
-  </div>
-  <div class="top-right"><span class="role-pill" id="rolePill">USER</span></div>
- </div>
+<main>
+<section class="page active" id="dashboard">
+<h1>Dashboard</h1>
+<div class="grid">
+<div class="card"><small>Total pump models</small><h2 id="modelCount">0</h2></div>
+<div class="card"><small>Total stock</small><h2 id="stockCount">0</h2></div>
+<div class="card"><small>Total orders</small><h2 id="orderCount">0</h2></div>
+<div class="card manager-only"><small>Outstanding balance</small><h2 id="balanceCount">0</h2></div>
+</div>
+<div class="panel"><h2>HAMZA GENERAL TRADING</h2><p>Business management system</p></div>
+</section>
 
- <main>
-  <div class="notice" id="connectionNotice">Connecting...</div>
+<section class="page" id="products">
+<h1>Inventory</h1>
+<div class="panel manager-only">
+<h2>Add pump model</h2>
+<input id="pumpName" placeholder="Pump model name">
+<input id="pumpStock" type="number" placeholder="Opening stock">
+<input id="pumpCost" type="number" placeholder="Cost price">
+<input id="pumpPrice" type="number" placeholder="Selling price">
+<button onclick="addProduct()">ADD PUMP</button>
+</div>
+<div class="panel">
+<h2>All pumps</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Stock</th><th class="manager-only">Cost</th><th>Price</th></tr></thead>
+<tbody id="productRows"></tbody>
+</table></div>
+</div>
+</section>
 
-  <section class="page active" id="dashboard">
-   <div class="page-heading"><div><h1>Dashboard</h1><p class="muted">Welcome back. Here's your business overview.</p></div></div>
-   <div class="grid">
-    <div class="card stat"><span class="stat-icon">▤</span><small>Total pump models</small><strong class="accent" id="statProducts">0</strong></div>
-    <div class="card stat"><span class="stat-icon">▦</span><small>Total stock</small><strong id="statStock">0</strong></div>
-    <div class="card stat"><span class="stat-icon">▣</span><small>Customer orders</small><strong id="statOrders">0</strong></div>
-    <div class="card stat manager-only"><span class="stat-icon">↗</span><small>Total sales</small><strong id="statSales">0</strong></div>
-   </div>
-   <div class="welcome">
-    <h2>HAMZA GENERAL TRADING</h2>
-    <p>LEO Pump Inventory · Customer Orders · Sales Management</p>
-    <div class="actions no-print">
-     <button onclick="go('orders')">＋ New customer order</button>
-     <button class="secondary" onclick="go('products')">View inventory</button>
-     <button onclick="go('sales')">Record a sale</button>
-     <button class="secondary" onclick="go('calculator')">Open calculator</button>
-    </div>
-   </div>
+<section class="page" id="orders">
+<h1>Sales & Orders</h1>
+<div class="panel">
+<h2>Create customer order</h2>
+<input id="customerName" placeholder="Customer name">
+<input id="customerPhone" placeholder="Customer phone">
+<label>Pump model</label>
+<select id="orderProduct"></select>
+<input id="orderQuantity" type="number" min="1" value="1">
+<button onclick="addOrder()">CREATE ORDER</button>
+</div>
+<div class="panel">
+<h2>Customer orders</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Customer</th><th>Phone</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="orderRows"></tbody>
+</table></div>
+</div>
+<div class="panel">
+<h2>Record payment</h2>
+<select id="paymentOrder"></select>
+<input id="paymentAmount" type="number" min="0.01" placeholder="Payment amount">
+<select id="paymentMethod">
+<option>Cash</option><option>Bank</option><option>Mobile Money</option><option>Other</option>
+</select>
+<button onclick="recordPayment()">RECORD PAYMENT</button>
+<p id="paymentMessage"></p>
+</div>
+</section>
 
-   <div class="section-title">
-    <div><h2>🟠 LEO PUMPS</h2><p class="muted">Your pump models and available stock.</p></div>
-    <button class="secondary" onclick="refreshData()">↻ REFRESH</button>
-   </div>
-   <input id="dashboardPumpSearch" class="search-box" placeholder="Search LEO pump model..." oninput="renderDashboardPumps()">
-   <div id="dashboardPumps" class="pump-grid"></div>
-   <div class="actions no-print">
-    <button onclick="go('products')">MANAGE ALL PUMPS</button>
-   </div>
-  </section>
+<section class="page" id="purchases">
+<h1>Purchases</h1>
+<div class="panel">
+<input id="purchaseProduct" placeholder="Product ID">
+<input id="purchaseQuantity" type="number" placeholder="Quantity">
+<input id="purchaseCost" type="number" placeholder="Cost per unit">
+<button onclick="addPurchase()">RECORD PURCHASE</button>
+</div>
+</section>
 
-  <section class="page" id="products">
-   <div class="page-heading"><div><h1>Inventory</h1><p class="muted">Manage pump models, quantities and prices.</p></div></div>
-   <div class="panel manager-only">
-    <h3>Add pump model</h3>
-    <div class="form-grid">
-     <div><label>Pump name</label><input id="newName" placeholder="Pump model"></div>
-     <div><label>Opening stock</label><input id="newStock" type="number" min="0" value="0"></div>
-     <div><label>Cost price</label><input id="newCost" type="number" min="0" value="0"></div>
-     <div><label>Selling price</label><input id="newPrice" type="number" min="0" value="0"></div>
-    </div><button onclick="addProduct()">ADD PUMP</button>
-   </div>
-   <div class="panel">
-    <label>Search pump models</label><input id="productSearch" class="search-box" placeholder="Search pump..." oninput="renderProducts()">
-   </div>
-   <div class="table-wrap"><table>
-    <thead><tr><th>Pump model</th><th>Stock</th><th>Price each</th><th class="manager-only">Cost</th><th class="manager-only">Actions</th></tr></thead>
-    <tbody id="productsTable"></tbody>
-   </table></div>
-  </section>
+<section class="page" id="analytics">
+<h1>Customer Analytics</h1>
+<div class="grid">
+<div class="card"><small>Customers</small><h2 id="customerCount">0</h2></div>
+<div class="card"><small>Total money paid</small><h2 id="paidTotal">0</h2></div>
+<div class="card"><small>Outstanding balance</small><h2 id="balanceTotal">0</h2></div>
+</div>
+<div class="panel">
+<input id="customerSearch" placeholder="Search customer" oninput="renderCustomers()">
+<div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Customer</th><th>Orders</th><th>Pumps</th><th>Paid</th><th>Balance</th></tr></thead>
+<tbody id="customerRows"></tbody>
+</table></div>
+</div>
+</section>
 
-  <section class="page" id="orders">
-   <div class="page-heading"><div><h1>Customer Orders</h1><p class="muted">Create customer requests with multiple pump models.</p></div></div>
-   <div class="panel">
-    <h3>New customer request</h3>
-    <div class="form-grid">
-     <div><label>Customer name</label><input id="orderCustomer" placeholder="Customer name"></div>
-     <div><label>Phone number</label><input id="orderPhone" placeholder="Phone number"></div>
-    </div>
-    <label>Requested pumps</label><div id="orderItems"></div>
-    <div class="actions no-print"><button class="secondary" onclick="addOrderRow()">＋ ADD ANOTHER PUMP</button></div>
-    <div class="form-grid"><div><label>Payment status</label><select id="orderPayment"><option>Not complete</option><option>Complete</option></select></div></div>
-    <button onclick="addOrder()">SAVE CUSTOMER ORDER</button>
-   </div>
-   <h3>Customer requests</h3>
-   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Pump items</th><th>Payment</th><th>Receipt</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
-   <div class="actions no-print"><button class="secondary" onclick="window.print()">PRINT ORDERS</button></div>
-  </section>
-
-  <section class="page" id="sales">
-   <div class="page-heading"><div><h1>Sales</h1><p class="muted">Add multiple pumps and calculate the complete sale.</p></div></div>
-   <div class="panel">
-    <h3>New sale</h3>
-    <label>Customer name</label><input id="saleCustomer" placeholder="Customer name">
-    <label>Sale items</label><div id="saleItems"></div>
-    <div class="actions"><button class="secondary" onclick="addSaleRow()">＋ ADD ANOTHER PUMP</button></div>
-    <div class="total-box"><div id="saleBreakdown">Add pumps to calculate the sale.</div><div>GRAND TOTAL: <strong id="saleGrandTotal">0</strong></div></div>
-    <button onclick="submitSale()">SAVE COMPLETE SALE</button>
-   </div>
-   <div class="panel manager-only">
-    <h3>Sales history</h3>
-    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Pump</th><th>Qty</th><th>Price each</th><th>Total</th><th>Customer</th></tr></thead><tbody id="salesTable"></tbody></table></div>
-   </div>
-  </section>
-
-  <section class="page" id="purchases">
-   <div class="page-heading"><div><h1>Purchases</h1><p class="muted">Record incoming pump stock.</p></div></div>
-   <div class="panel">
-    <h3>Record a purchase</h3><label>Pump model</label><select id="purchaseProduct"></select>
-    <div class="form-grid">
-     <div><label>Quantity</label><input id="purchaseQty" type="number" min="1"></div>
-     <div><label>Cost per pump</label><input id="purchaseCost" type="number" min="0"></div>
-     <div><label>Supplier</label><input id="purchaseSupplier" placeholder="Supplier name"></div>
-    </div><button onclick="addPurchase()">SAVE PURCHASE</button>
-   </div>
-   <h3>Purchase history</h3>
-   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Pump</th><th>Qty</th><th>Unit cost</th><th>Supplier</th></tr></thead><tbody id="purchasesTable"></tbody></table></div>
-  </section>
-
-  <section class="page" id="reports">
-   <div class="page-heading"><div><h1>Reports</h1><p class="muted">Review business performance.</p></div></div>
-   <div class="grid">
-    <div class="card stat"><small>Total purchases</small><strong id="reportPurchases">0</strong></div>
-    <div class="card stat"><small>Total sales</small><strong id="reportSales">0</strong></div>
-    <div class="card stat"><small>Estimated gross profit</small><strong id="reportProfit">0</strong></div>
-   </div>
-   <div class="panel"><h3>Business backup</h3>
-    <div class="actions">
-     <button onclick="backupData()">DOWNLOAD BACKUP</button>
-     <button class="secondary" onclick="document.getElementById('restoreFile').click()">RESTORE BACKUP</button>
-     <input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreData(event)">
-    </div>
-   </div>
-  </section>
-
-  <section class="page" id="notifications">
-   <div class="page-heading"><div><h1>Notifications</h1><p class="muted">Employee sales and stock updates.</p></div><button class="secondary" onclick="loadNotifications()">REFRESH</button></div>
-   <div id="notificationsList"></div>
-  </section>
-
-  <section class="page" id="calculator">
-   <div class="page-heading"><div><h1>Calculator</h1><p class="muted">Calculate pump prices, quantities and totals.</p></div></div>
-   <div class="panel">
-    <div class="calculator">
-     <div id="calcDisplay" class="calc-display">0</div>
-     <div class="calc-grid">
-      <button class="clear" onclick="calcClear()">AC</button>
-      <button class="clear" onclick="calcDelete()">⌫</button>
-      <button class="operator" onclick="calcOperator('%')">%</button>
-      <button class="operator" onclick="calcOperator('/')">÷</button>
-      <button onclick="calcDigit('7')">7</button><button onclick="calcDigit('8')">8</button><button onclick="calcDigit('9')">9</button><button class="operator" onclick="calcOperator('*')">×</button>
-      <button onclick="calcDigit('4')">4</button><button onclick="calcDigit('5')">5</button><button onclick="calcDigit('6')">6</button><button class="operator" onclick="calcOperator('-')">−</button>
-      <button onclick="calcDigit('1')">1</button><button onclick="calcDigit('2')">2</button><button onclick="calcDigit('3')">3</button><button class="operator" onclick="calcOperator('+')">+</button>
-      <button onclick="calcSign()">±</button><button onclick="calcDigit('0')">0</button><button onclick="calcDecimal()">.</button><button class="equal" onclick="calcEquals()">=</button>
-     </div>
-    </div>
-   </div>
-  </section>
- </main>
- <footer>HAMZA GENERAL TRADING · Business Management System</footer>
+<section class="page" id="reports">
+<h1>Reports</h1>
+<div class="panel"><p>Manager financial reports will appear here.</p></div>
+</section>
+</main>
 </div>
 </div>
 
@@ -300,271 +174,189 @@ const SUPABASE_URL="https://kgfzroppyjozjepkswmb.supabase.co";
 const SUPABASE_KEY="sb_publishable_ozP48uaDtSzikAl64KoCGA_HD4rrpP-";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let user=null,profile=null;
-let products=[],prices={},orders=[],purchases=[],sales=[],notifications=[];
-let pendingOrders=JSON.parse(localStorage.getItem("hgt_pending_orders")||"[]");
-const cacheKey="hgt_cache_v1";
-const manager=()=>profile?.role==="manager";
-const money=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const date=s=>s?new Date(s).toLocaleString():"";
-const msg=s=>alert(s);
+let user=null,profile=null,products=[],orders=[],payments=[],items=[];
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const isManager=()=>String(profile?.role||"").toLowerCase()==="manager";
 
-function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
-function cache(){localStorage.setItem(cacheKey,JSON.stringify({products,orders,purchases,sales,prices}))}
-function loadCache(){
- try{const x=JSON.parse(localStorage.getItem(cacheKey)||"{}");products=x.products||[];orders=x.orders||[];purchases=x.purchases||[];sales=x.sales||[];prices=x.prices||{}}catch(e){}
+async function login(){
+ $("loginMessage").textContent="Signing in...";
+ const {data,error}=await sb.auth.signInWithPassword({
+  email:$("email").value.trim(),password:$("password").value
+ });
+ if(error){$("loginMessage").textContent=error.message;return;}
+ user=data.user;
+ const result=await sb.from("profiles").select("full_name,role").eq("id",user.id).single();
+ if(result.error){$("loginMessage").textContent=result.error.message;return;}
+ profile=result.data;
+ $("login").style.display="none";$("app").style.display="block";
+ $("userLabel").textContent=profile.full_name||profile.role;
+ document.querySelectorAll(".manager-only").forEach(el=>{
+  el.classList.toggle("hidden",!isManager());
+ });
+ await refresh();
 }
-function go(page){
- if(["purchases","reports","notifications"].includes(page)&&!manager())return;
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll("nav button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- const section=document.getElementById(page);if(section)section.classList.add("active");
- const names={dashboard:"Dashboard",products:"Inventory",orders:"Customer Orders",purchases:"Purchases",sales:"Sales",reports:"Reports",notifications:"Notifications",calculator:"Calculator"};
- document.getElementById("topTitle").textContent=names[page]||"Dashboard";
- document.getElementById("sidebar").classList.remove("open");
-}
-document.querySelectorAll("nav button[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();const m=document.getElementById("loginMessage");m.textContent="Checking login...";
- try{
-  const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});
-  if(error)throw error;
-  const result=await sb.from("profiles").select("full_name,role").eq("id",data.user.id).single();
-  if(result.error||!result.data)throw new Error("Profile not found. Contact your manager.");
-  if(!["manager","employee"].includes(result.data.role))throw new Error("Invalid account role.");
-  user=data.user;profile=result.data;await enterApp();
- }catch(err){m.textContent=err.message}
-});
-async function checkSession(){
- const {data}=await sb.auth.getSession();if(!data.session)return;
- const r=await sb.from("profiles").select("full_name,role").eq("id",data.session.user.id).single();
- if(r.error||!r.data||!["manager","employee"].includes(r.data.role)){await sb.auth.signOut();return}
- user=data.session.user;profile=r.data;await enterApp();
-}
 async function logout(){
- await sb.auth.signOut();user=null;profile=null;
- document.getElementById("app").style.display="none";document.getElementById("loginScreen").style.display="grid";
- document.getElementById("loginPassword").value="";
+ await sb.auth.signOut();location.reload();
 }
-async function enterApp(){
- document.getElementById("loginScreen").style.display="none";document.getElementById("app").style.display="block";
- document.getElementById("sideUser").textContent=(profile.full_name||user.email)+" · "+profile.role.toUpperCase();
- document.getElementById("rolePill").textContent=profile.role.toUpperCase();
- document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!manager()));
- loadCache();addOrderRow();addSaleRow();renderAll();await refreshData();
- if(manager())await loadNotifications();if(pendingOrders.length)syncPending();
-}
-function onlineStatus(){document.getElementById("connectionNotice").textContent=navigator.onLine?"Online · Connecting to business database.":"Offline · Viewing saved device data. New sales require internet."}
-window.addEventListener("online",()=>{onlineStatus();syncPending();refreshData()});
-window.addEventListener("offline",onlineStatus);
 
-async function refreshData(){
- onlineStatus();if(!navigator.onLine)return;
- try{
-  const p=await sb.from("hgt_products").select("*").order("name");if(p.error)throw p.error;products=p.data||[];
-  const pr=await sb.from("hgt_prices").select("*");if(pr.error)throw pr.error;
-  prices={};(pr.data||[]).forEach(x=>prices[x.product_id]=x);
-  if(manager()){
-   const a=await sb.from("hgt_purchases").select("*,hgt_products(name)").order("created_at",{ascending:false});if(a.error)throw a.error;purchases=a.data||[];
-   const b=await sb.from("hgt_sales").select("*,hgt_products(name)").order("created_at",{ascending:false});if(b.error)throw b.error;sales=b.data||[];
-  }
-  const o=await sb.from("hgt_orders").select("*,hgt_order_items(*,hgt_products(name))").order("created_at",{ascending:false});
-  if(o.error)throw o.error;orders=o.data||[];
-  cache();renderAll();document.getElementById("connectionNotice").textContent="Online · Business data synced with Supabase.";
- }catch(err){document.getElementById("connectionNotice").textContent="Sync problem: "+err.message+" · Showing saved device cache."}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("aside button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(id==="analytics")loadAnalytics();
 }
+
+async function refresh(){
+ await loadProducts();
+ await loadOrders();
+ $("modelCount").textContent=products.length;
+ $("stockCount").textContent=products.reduce((s,p)=>s+Number(p.stock||0),0);
+ $("orderCount").textContent=orders.length;
+ $("balanceCount").textContent=money(orders.reduce((s,o)=>s+Number(o.balance||0),0));
+}
+
+async function loadProducts(){
+ const {data,error}=await sb.from("hgt_products").select("*").order("name");
+ if(error){alert(error.message);return;}
+ products=data||[];
+ renderProducts();
+ $("orderProduct").innerHTML=products.map(p=>
+  `<option value="${p.id}">${esc(p.name)} — Stock ${p.stock}</option>`
+ ).join("");
+}
+
 function renderProducts(){
- const search=(document.getElementById("productSearch")?.value||"").toLowerCase();
- document.getElementById("productsTable").innerHTML=products.filter(p=>(p.name||"").toLowerCase().includes(search)).map(p=>{
-  const pr=prices[p.id]||{};
-  return `<tr><td><b>${safe(p.name)}</b></td><td>${money(p.stock)}</td><td>${money(pr.price)}</td>${manager()?`<td>${money(pr.cost)}</td><td><button class="secondary" onclick="editProduct('${p.id}')">EDIT</button></td>`:""}</tr>`;
- }).join("");
- ["purchaseProduct"].forEach(id=>{
-  const el=document.getElementById(id),old=el.value;el.innerHTML=products.map(p=>`<option value="${p.id}">${safe(p.name)}</option>`).join("");if(products.some(p=>p.id===old))el.value=old;
- });
- document.querySelectorAll(".order-product,.sale-product").forEach(el=>{
-  const old=el.value;el.innerHTML=products.map(p=>`<option value="${p.id}">${safe(p.name)}</option>`).join("");if(products.some(p=>p.id===old))el.value=old;
- });
- updateSaleTotal();renderDashboardPumps();
-}
-function renderDashboardPumps(){
- const search=(document.getElementById("dashboardPumpSearch")?.value||"").toLowerCase();
- const list=products.filter(p=>(p.name||"").toLowerCase().includes(search));
- document.getElementById("dashboardPumps").innerHTML=list.length?list.map(p=>{
-  const low=Number(p.stock)<=5;
-  return `<div class="pump-card"><h3>🟠 ${safe(p.name)}</h3><div class="pump-stock ${low?"low":""}">${money(p.stock)}</div><small>Available units</small>${low?'<div class="low-warning">LOW STOCK — CHECK INVENTORY</div>':""}<div class="actions no-print">${manager()?`<button class="secondary" onclick="editProduct('${p.id}')">EDIT STOCK</button>`:`<button class="secondary" onclick="go('sales')">SELL</button>`}</div></div>`;
- }).join(""):"<p class='muted'>No pump models found.</p>";
-}
-async function addProduct(){
- if(!manager())return;
- const name=document.getElementById("newName").value.trim(),stock=Number(document.getElementById("newStock").value||0),cost=Number(document.getElementById("newCost").value||0),price=Number(document.getElementById("newPrice").value||0);
- if(!name||!Number.isInteger(stock)||stock<0||cost<0||price<0)return msg("Enter valid product details.");
- const {data,error}=await sb.from("hgt_products").insert({name,stock}).select().single();if(error)return msg(error.message);
- const pr=await sb.from("hgt_prices").insert({product_id:data.id,cost,price});if(pr.error)return msg("Pump added, but price saving failed: "+pr.error.message);
- await refreshData();["newName","newStock","newCost","newPrice"].forEach(id=>document.getElementById(id).value="");msg("Pump added.");
-}
-async function editProduct(id){
- if(!manager())return;
- const p=products.find(x=>x.id===id),pr=prices[id]||{};
- const name=prompt("Pump model name:",p.name);if(name===null)return;if(!name.trim())return msg("Pump name cannot be empty.");
- const stock=Number(prompt("Stock quantity:",p.stock));if(!Number.isInteger(stock)||stock<0)return msg("Invalid stock quantity.");
- const cost=Number(prompt("Cost price:",pr.cost||0));if(cost<0||!Number.isFinite(cost))return msg("Invalid cost.");
- const price=Number(prompt("Selling price:",pr.price||0));if(price<0||!Number.isFinite(price))return msg("Invalid selling price.");
- const a=await sb.from("hgt_products").update({name:name.trim(),stock}).eq("id",id);if(a.error)return msg(a.error.message);
- const b=await sb.from("hgt_prices").upsert({product_id:id,cost,price});if(b.error)return msg(b.error.message);
- await refreshData();msg("Pump updated.");
-}
-function addOrderRow(){
- const row=document.createElement("div");row.className="item-row";
- row.innerHTML=`<select class="order-product"></select><input class="order-quantity" type="number" min="1" value="1"><button type="button" class="danger" onclick="this.parentElement.remove()">×</button>`;
- document.getElementById("orderItems").appendChild(row);renderProducts();
-}
-async function addOrder(){
- const customer=document.getElementById("orderCustomer").value.trim(),phone=document.getElementById("orderPhone").value.trim(),payment=document.getElementById("orderPayment").value;
- const rows=[...document.querySelectorAll("#orderItems .item-row")],items=rows.map(r=>({product_id:r.querySelector("select").value,quantity:Number(r.querySelector("input").value)}));
- if(!customer||!items.length||items.some(x=>!x.product_id||!Number.isInteger(x.quantity)||x.quantity<=0))return msg("Enter customer name and valid pump quantities.");
- const result=await sb.from("hgt_orders").insert({customer,phone,payment,created_by:user.id}).select().single();if(result.error)return msg(result.error.message);
- const inserted=await sb.from("hgt_order_items").insert(items.map(x=>({order_id:result.data.id,product_id:x.product_id,quantity:x.quantity})));
- if(inserted.error)return msg("Order saved, but pump items failed: "+inserted.error.message);
- await refreshData();msg("Customer order saved.");document.getElementById("orderCustomer").value="";document.getElementById("orderPhone").value="";document.getElementById("orderItems").innerHTML="";addOrderRow();
-}
-async function syncPending(){}
-function renderOrders(){
- document.getElementById("ordersTable").innerHTML=orders.map(o=>{
-  const lines=o.hgt_order_items||[],summary=lines.map(x=>`${safe(x.hgt_products?.name||products.find(p=>p.id===x.product_id)?.name||"Pump")} × ${x.quantity}`).join("<br>");
-  return `<tr><td>${date(o.created_at)}</td><td>${safe(o.customer)}</td><td>${safe(o.phone)}</td><td>${summary}</td><td><span class="badge ${o.payment==="Not complete"?"pending":""}">${safe(o.payment)}</span></td><td><button class="secondary" onclick="printReceipt('${o.id}')">PRINT</button></td></tr>`;
- }).join("");
-}
-function printReceipt(id){
- const o=orders.find(x=>x.id===id);if(!o)return;
- const lines=(o.hgt_order_items||[]).map(x=>`<tr><td>${safe(x.hgt_products?.name||products.find(p=>p.id===x.product_id)?.name||"Pump")}</td><td>${x.quantity}</td></tr>`).join("");
- const w=window.open("","_blank");if(!w)return msg("Allow pop-ups to print receipts.");
- w.document.write(`<html><head><title>HAMZA Receipt</title><style>body{font-family:Arial;padding:30px;color:#222}h1{color:#e98500}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #bbb;padding:12px;text-align:left}.sign{display:flex;justify-content:space-between;margin-top:80px}.sign div{width:42%;border-top:1px solid #333;padding-top:8px}</style></head><body><h1>HAMZA GENERAL TRADING</h1><h2>Customer Order Receipt</h2><p><b>Customer:</b> ${safe(o.customer)}</p><p><b>Phone:</b> ${safe(o.phone)}</p><p><b>Date:</b> ${date(o.created_at)}</p><p><b>Payment:</b> ${safe(o.payment)}</p><table><tr><th>Pump model</th><th>Quantity</th></tr>${lines}</table><div class="sign"><div>Customer Signature</div><div>Authorized Signature</div></div></body></html>`);
- w.document.close();w.print();
-}
-function addSaleRow(){
- const row=document.createElement("div");row.className="sale-row";
- row.innerHTML=`<select class="sale-product" onchange="updateSaleTotal()"></select><input class="sale-qty" type="number" min="1" value="1" oninput="updateSaleTotal()" aria-label="Quantity"><input class="sale-price" type="text" readonly placeholder="Unit price"><input class="sale-line-total" type="text" readonly placeholder="Line total"><button type="button" class="danger" onclick="this.parentElement.remove();updateSaleTotal()">×</button>`;
- document.getElementById("saleItems").appendChild(row);renderProducts();
-}
-function updateSaleTotal(){
- const rows=[...document.querySelectorAll("#saleItems .sale-row")];let grand=0,lines=[];
- rows.forEach(row=>{
-  const id=row.querySelector(".sale-product").value,qty=Number(row.querySelector(".sale-qty").value)||0,price=Number(prices[id]?.price||0),total=price*qty;
-  row.querySelector(".sale-price").value=money(price);row.querySelector(".sale-line-total").value=money(total);
-  const p=products.find(x=>x.id===id);if(id&&p){grand+=total;lines.push(`${safe(p.name)}: ${qty} × ${money(price)} = ${money(total)}`)}
- });
- document.getElementById("saleBreakdown").innerHTML=lines.length?lines.join("<br>"):"Add pumps to calculate the sale.";
- document.getElementById("saleGrandTotal").textContent=money(grand);
-}
-async function submitSale(){
- if(!navigator.onLine)return msg("Internet is required to record a sale safely.");
- const customer=document.getElementById("saleCustomer").value.trim(),rows=[...document.querySelectorAll("#saleItems .sale-row")];
- const items=rows.map(row=>({product_id:row.querySelector(".sale-product").value,quantity:Number(row.querySelector(".sale-qty").value)}));
- if(!items.length||items.some(x=>!x.product_id||!Number.isInteger(x.quantity)||x.quantity<=0))return msg("Choose a pump and enter a valid quantity for every row.");
- for(const item of items){
-  const p=products.find(x=>x.id===item.product_id);
-  if(!p)return msg("A selected pump could not be found.");
-  if(item.quantity>Number(p.stock))return msg("Not enough stock for "+p.name+". Available: "+p.stock);
-  if(!prices[item.product_id]||Number(prices[item.product_id].price)<=0)return msg("Selling price is missing for "+p.name+".");
- }
- if(!confirm("Save this sale? Stock will be reduced for each successful item."))return;
- let completed=[],failed=null;
- for(const item of items){
-  const {data,error}=await sb.rpc("hgt_process_sale",{p_product_id:item.product_id,p_quantity:item.quantity,p_customer:customer});
-  if(error){failed=error.message;break;}completed.push(data);
- }
- await refreshData();
- if(failed){return msg("Some items may have been saved before this error: "+failed+". Check sales history before retrying.");}
- const total=completed.reduce((a,x)=>a+Number(x.total),0);
- msg("SALE SAVED!\n\n"+completed.map(x=>`${x.pump}: ${x.quantity} × ${money(x.unit_price)} = ${money(x.total)}`).join("\n")+"\n\nGRAND TOTAL: "+money(total));
- document.getElementById("saleCustomer").value="";document.getElementById("saleItems").innerHTML="";addSaleRow();
-}
-async function addPurchase(){
- if(!manager())return;
- const product_id=document.getElementById("purchaseProduct").value,quantity=Number(document.getElementById("purchaseQty").value),unit_cost=Number(document.getElementById("purchaseCost").value),supplier=document.getElementById("purchaseSupplier").value.trim();
- if(!product_id||!Number.isInteger(quantity)||quantity<=0||unit_cost<0)return msg("Check purchase details.");
- const p=products.find(x=>x.id===product_id);
- const a=await sb.from("hgt_purchases").insert({product_id,quantity,unit_cost,supplier,created_by:user.id});if(a.error)return msg(a.error.message);
- const b=await sb.from("hgt_products").update({stock:Number(p.stock)+quantity}).eq("id",product_id);if(b.error)return msg("Purchase recorded, but stock update failed: "+b.error.message);
- await refreshData();msg("Purchase saved.");
-}
-function renderPurchases(){
- document.getElementById("purchasesTable").innerHTML=purchases.map(x=>`<tr><td>${date(x.created_at)}</td><td>${safe(x.hgt_products?.name)}</td><td>${x.quantity}</td><td>${money(x.unit_cost)}</td><td>${safe(x.supplier)}</td></tr>`).join("");
-}
-function renderSales(){
- document.getElementById("salesTable").innerHTML=sales.map(x=>`<tr><td>${date(x.created_at)}</td><td>${safe(x.hgt_products?.name)}</td><td>${x.quantity}</td><td>${money(x.unit_price)}</td><td>${money(Number(x.quantity)*Number(x.unit_price))}</td><td>${safe(x.customer)}</td></tr>`).join("");
-}
-function renderStats(){
- document.getElementById("statProducts").textContent=products.length;
- document.getElementById("statStock").textContent=products.reduce((a,p)=>a+Number(p.stock||0),0);
- document.getElementById("statOrders").textContent=orders.length;
- if(manager()){
-  const total=sales.reduce((a,x)=>a+Number(x.quantity)*Number(x.unit_price),0),buys=purchases.reduce((a,x)=>a+Number(x.quantity)*Number(x.unit_cost),0);
-  const profit=sales.reduce((a,x)=>a+Number(x.quantity)*(Number(x.unit_price)-Number(x.unit_cost)),0);
-  document.getElementById("statSales").textContent=money(total);document.getElementById("reportPurchases").textContent=money(buys);
-  document.getElementById("reportSales").textContent=money(total);document.getElementById("reportProfit").textContent=money(profit);
- }
-}
-async function loadNotifications(){
- if(!manager())return;
- const {data,error}=await sb.from("hgt_notifications").select("*").order("created_at",{ascending:false});
- if(error){document.getElementById("notificationsList").textContent="Could not load notifications: "+error.message;return}
- notifications=data||[];const unread=notifications.filter(n=>!n.is_read).length;
- document.getElementById("notificationCount").textContent=unread?`(${unread})`:"";
- document.getElementById("notificationsList").innerHTML=notifications.length?notifications.map(n=>`
- <div class="notification ${n.is_read?"":"unread"}"><b>${safe(n.title)}</b><p>${safe(n.message)}</p><small>${date(n.created_at)} · ${n.is_read?"Read":"Unread"}</small>
- ${!n.is_read?`<div class="actions"><button class="secondary" onclick="markNotificationRead('${n.id}')">MARK AS READ</button></div>`:""}</div>`).join(""):"No notifications yet.";
-}
-async function markNotificationRead(id){
- if(!manager())return;const {error}=await sb.from("hgt_notifications").update({is_read:true}).eq("id",id);if(error)return msg(error.message);await loadNotifications();
-}
-function renderAll(){renderProducts();renderOrders();renderPurchases();renderSales();renderStats();updateSaleTotal();renderDashboardPumps()}
-function backupData(){
- if(!manager())return;
- const data={products,prices,orders,purchases,sales,notifications},blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="HAMZA-GENERAL-TRADING-backup.json";a.click();URL.revokeObjectURL(url);
-}
-function restoreData(e){
- if(!manager())return;const file=e.target.files[0];if(!file)return;const r=new FileReader();
- r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.products)||!Array.isArray(x.orders))throw new Error("Invalid backup file.");localStorage.setItem(cacheKey,JSON.stringify(x));msg("Device cache restored. Online database records were not overwritten.");loadCache();renderAll()}catch(err){msg(err.message)}};
- r.readAsText(file);e.target.value="";
+ $("productRows").innerHTML=products.map(p=>`
+ <tr><td>${esc(p.name)}</td><td>${p.stock}</td>
+ <td class="manager-only">${isManager()?money(p.cost):"—"}</td>
+ <td>${money(p.price)}</td></tr>`).join("");
 }
 
-/* WORKING CALCULATOR */
-let calcCurrent="0",calcPrevious=null,calcOp=null,calcNewNumber=false;
-function calcShow(){document.getElementById("calcDisplay").textContent=calcCurrent}
-function calcDigit(n){
- if(calcNewNumber){calcCurrent=n;calcNewNumber=false}
- else calcCurrent=calcCurrent==="0"?n:calcCurrent+n;
- calcShow();
+async function addProduct(){
+ if(!isManager())return;
+ const name=$("pumpName").value.trim();
+ const stock=Number($("pumpStock").value||0);
+ const cost=Number($("pumpCost").value||0);
+ const price=Number($("pumpPrice").value||0);
+ if(!name||stock<0||price<0||cost<0)return alert("Check pump details.");
+ const {data,error}=await sb.from("hgt_products")
+  .insert({name,stock}).select().single();
+ if(error)return alert(error.message);
+ const priceResult=await sb.from("hgt_prices")
+  .upsert({product_id:data.id,cost,price},{onConflict:"product_id"});
+ if(priceResult.error)return alert(priceResult.error.message);
+ ["pumpName","pumpStock","pumpCost","pumpPrice"].forEach(id=>$(id).value="");
+ await refresh();
 }
-function calcDecimal(){
- if(calcNewNumber){calcCurrent="0.";calcNewNumber=false}
- else if(!calcCurrent.includes("."))calcCurrent+=".";
- calcShow();
+
+async function loadOrders(){
+ const {data,error}=await sb.from("hgt_orders")
+  .select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);return;}
+ orders=data||[];
+ renderOrders();
 }
-function calcClear(){calcCurrent="0";calcPrevious=null;calcOp=null;calcNewNumber=false;calcShow()}
-function calcDelete(){calcCurrent=calcCurrent.length>1?calcCurrent.slice(0,-1):"0";calcShow()}
-function calcSign(){calcCurrent=String(Number(calcCurrent)*-1);calcShow()}
-function calcOperator(op){
- if(calcOp&&!calcNewNumber)calcEquals();
- calcPrevious=Number(calcCurrent);calcOp=op;calcNewNumber=true;
+
+function renderOrders(){
+ $("orderRows").innerHTML=orders.map(o=>`
+ <tr><td>${esc(o.customer)}</td><td>${esc(o.phone||"")}</td>
+ <td>${o.created_at?new Date(o.created_at).toLocaleDateString():""}</td>
+ <td>${esc(o.order_status||o.payment||"Not complete")}</td>
+ <td>${o.order_status==="PAID"?"Paid":`<button onclick="choosePayment('${o.id}')">Payment</button>`}</td></tr>
+ `).join("");
+ $("paymentOrder").innerHTML=orders.map(o=>
+ `<option value="${o.id}">${esc(o.customer)} — Balance ${money(o.balance)}</option>`
+ ).join("");
 }
-function calcEquals(){
- if(calcOp===null||calcPrevious===null)return;
- const a=calcPrevious,b=Number(calcCurrent);let result;
- if(calcOp==="+")result=a+b;
- if(calcOp==="-")result=a-b;
- if(calcOp==="*")result=a*b;
- if(calcOp==="/"){if(b===0){calcCurrent="Cannot divide by zero";calcPrevious=null;calcOp=null;calcShow();return}result=a/b}
- if(calcOp==="%")result=a%b;
- calcCurrent=String(Number(result.toFixed(8)));calcPrevious=null;calcOp=null;calcNewNumber=true;calcShow();
+
+async function addOrder(){
+ const customer=$("customerName").value.trim();
+ const phone=$("customerPhone").value.trim();
+ const productId=$("orderProduct").value;
+ const quantity=Number($("orderQuantity").value);
+ if(!customer||!productId||quantity<1)return alert("Complete order details.");
+ const {data,error}=await sb.from("hgt_orders").insert({
+  customer,phone,payment:"Not complete",created_by:user.id
+ }).select().single();
+ if(error)return alert(error.message);
+ const item=await sb.from("hgt_order_items").insert({
+  order_id:data.id,product_id:productId,quantity
+ });
+ if(item.error)return alert(item.error.message);
+ alert("Order created.");
+ await refresh();
 }
-document.addEventListener("keydown",e=>{
- if(!document.getElementById("calculator").classList.contains("active"))return;
- if(/^[0-9]$/.test(e.key))calcDigit(e.key);
- else if(e.key===".")calcDecimal();
- else if(["+","-","*","/","%"].includes(e.key))calcO
+
+function choosePayment(id){$("paymentOrder").value=id;}
+
+async function recordPayment(){
+ const orderId=$("paymentOrder").value;
+ const amount=Number($("paymentAmount").value);
+ if(!orderId||amount<=0)return alert("Enter a valid payment.");
+ $("paymentMessage").textContent="Saving...";
+ const {data,error}=await sb.rpc("hgt_record_payment",{
+  p_order_id:orderId,p_amount:amount,
+  p_method:$("paymentMethod").value,p_notes:null
+ });
+ if(error){$("paymentMessage").textContent=error.message;return;}
+ $("paymentMessage").textContent=
+  `Paid ${money(data.paid)} | Balance ${money(data.balance)} | ${data.status}`;
+ $("paymentAmount").value="";
+ await refresh();
+}
+
+async function addPurchase(){
+ alert("Purchase entry needs your existing hgt_purchases column structure before activation.");
+}
+
+async function loadAnalytics(){
+ if(!isManager())return;
+ const a=await sb.from("hgt_orders").select("id,customer,balance,amount_paid");
+ const b=await sb.from("hgt_payments").select("order_id,amount");
+ const c=await sb.from("hgt_order_items").select("order_id,quantity");
+ if(a.error||b.error||c.error){
+  $("customerRows").innerHTML=`<tr><td colspan="6">Database error: ${esc((a.error||b.error||c.error).message)}</td></tr>`;
+  return;
+ }
+ const map={};
+ (a.data||[]).forEach(o=>{
+  const key=(o.customer||"Unknown").trim().toLowerCase();
+  if(!map[key])map[key]={name:o.customer||"Unknown",orders:0,pumps:0,paid:0,balance:0};
+  map[key].orders++;
+  map[key].balance+=Number(o.balance||0);
+ });
+ (b.data||[]).forEach(p=>{
+  const o=(a.data||[]).find(x=>x.id===p.order_id);
+  if(o)map[(o.customer||"Unknown").trim().toLowerCase()].paid+=Number(p.amount||0);
+ });
+ (c.data||[]).forEach(i=>{
+  const o=(a.data||[]).find(x=>x.id===i.order_id);
+  if(o)map[(o.customer||"Unknown").trim().toLowerCase()].pumps+=Number(i.quantity||0);
+ });
+ window.customerList=Object.values(map).sort((x,y)=>y.paid-x.paid);
+ $("customerCount").textContent=customerList.length;
+ $("paidTotal").textContent=money(customerList.reduce((s,c)=>s+c.paid,0));
+ $("balanceTotal").textContent=money(customerList.reduce((s,c)=>s+c.balance,0));
+ renderCustomers();
+}
+
+function renderCustomers(){
+ const search=($("customerSearch").value||"").toLowerCase();
+ const list=(window.customerList||[]).filter(c=>c.name.toLowerCase().includes(search));
+ $("customerRows").innerHTML=list.map(c=>`
+ <tr><td>${customerList.indexOf(c)+1}</td><td>${esc(c.name)}</td>
+ <td>${c.orders}</td><td>${c.pumps}</td><td>${money(c.paid)}</td><td>${money(c.balance)}</td></tr>
+ `).join("")||'<tr><td colspan="6">No customers found</td></tr>';
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+</script>
+</body>
+</html>
