@@ -1,161 +1,301 @@
-/* HAMZA GENERAL TRADING — SAFE ADD-ON
-   Paste this immediately BEFORE checkSession(); at the bottom
-   of your existing index.html script.
-   Does not delete or replace existing database records.
-*/
+/* HAMZA GENERAL TRADING — CUSTOMER ANALYTICS & PAYMENTS */
 
-(function addHGTUpgrade() {
+(function () {
   const nav = document.querySelector(".sidebar nav");
-  const ordersPage = document.getElementById("orders");
-  const salesPage = document.getElementById("sales");
+  const main = document.querySelector("main");
 
-  if (!nav || !ordersPage || !salesPage) return;
-
-  // Combine Customer Orders and Sales into one screen.
-  const salesContent = [...salesPage.children];
-  salesContent.forEach(element => ordersPage.appendChild(element));
-  salesPage.remove();
-
-  const oldOrdersButton = nav.querySelector('[data-page="orders"]');
-  const oldSalesButton = nav.querySelector('[data-page="sales"]');
-
-  if (oldOrdersButton) {
-    oldOrdersButton.textContent = "▣ Sales & Orders";
-    oldOrdersButton.dataset.page = "orders";
+  if (!nav || !main || typeof manager !== "function") {
+    console.error("HGT upgrade: app elements not found.");
+    return;
   }
-  if (oldSalesButton) oldSalesButton.remove();
 
-  // Add Customer Analytics screen.
-  const analyticsButton = document.createElement("button");
-  analyticsButton.dataset.page = "analytics";
-  analyticsButton.className = "manager-only";
-  analyticsButton.textContent = "♙ Customer Analytics";
-  nav.appendChild(analyticsButton);
+  if (document.getElementById("analytics")) return;
 
-  const analyticsPage = document.createElement("section");
-  analyticsPage.className = "page";
-  analyticsPage.id = "analytics";
-  analyticsPage.innerHTML = `
+  // Navigation
+  const button = document.createElement("button");
+  button.className = "manager-only";
+  button.textContent = "Customer Analytics";
+  button.onclick = function () {
+    go("analytics");
+    loadHGTAnalytics();
+  };
+  nav.appendChild(button);
+
+  // Analytics page
+  const page = document.createElement("section");
+  page.id = "analytics";
+  page.className = "page";
+
+  page.innerHTML = `
     <div class="page-heading">
       <div>
         <h1>Customer Analytics</h1>
-        <p class="muted">Customer activity and sales ranking.</p>
+        <p>Customer payments, purchases and balances</p>
       </div>
-      <button class="secondary" onclick="renderCustomerAnalytics()">REFRESH</button>
+      <button onclick="loadHGTAnalytics()">Refresh</button>
     </div>
+
     <div class="grid">
-      <div class="card stat">
+      <div class="card">
         <small>Total customers</small>
-        <strong id="analyticsCustomers">0</strong>
+        <h2 id="hgtCustomerCount">0</h2>
       </div>
-      <div class="card stat">
-        <small>Pumps sold</small>
-        <strong id="analyticsPumps">0</strong>
+      <div class="card">
+        <small>Total money paid</small>
+        <h2 id="hgtPaidTotal">0</h2>
       </div>
-      <div class="card stat">
-        <small>Total recorded sales</small>
-        <strong id="analyticsRevenue">0</strong>
+      <div class="card">
+        <small>Outstanding balances</small>
+        <h2 id="hgtBalanceTotal">0</h2>
       </div>
     </div>
+
     <div class="panel">
-      <label>Search customer</label>
-      <input id="customerSearch" placeholder="Customer name..."
-        oninput="renderCustomerAnalytics()">
+      <h2>Customer Ranking</h2>
+      <input id="hgtCustomerSearch"
+        placeholder="Search customer..."
+        oninput="filterHGTCustomers()">
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Customer</th>
+              <th>Orders</th>
+              <th>Pumps</th>
+              <th>Money paid</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="hgtCustomerRows">
+            <tr><td colspan="6">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Rank</th>
-            <th>Customer</th>
-            <th>Pumps bought</th>
-            <th>Recorded sales value</th>
-          </tr>
-        </thead>
-        <tbody id="customerRanking"></tbody>
-      </table>
+
+    <div class="panel">
+      <h2>Record Customer Payment</h2>
+
+      <label>Customer order</label>
+      <select id="hgtPaymentOrder">
+        <option value="">Choose order</option>
+      </select>
+
+      <label>Payment amount</label>
+      <input id="hgtPaymentAmount" type="number"
+        min="0.01" step="0.01" placeholder="Enter amount">
+
+      <label>Payment method</label>
+      <select id="hgtPaymentMethod">
+        <option value="Cash">Cash</option>
+        <option value="Bank">Bank</option>
+        <option value="Mobile Money">Mobile Money</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Notes</label>
+      <input id="hgtPaymentNotes" placeholder="Optional notes">
+
+      <button onclick="saveHGTPayment()">RECORD PAYMENT</button>
+      <p id="hgtPaymentMessage"></p>
     </div>
-    <p class="muted">
-      Ranking uses existing recorded sales. It does not represent
-      actual money paid or outstanding balances.
-    </p>
   `;
-  document.querySelector("main").appendChild(analyticsPage);
 
-  analyticsButton.onclick = () => go("analytics");
+  main.appendChild(page);
 
-  const originalGo = go;
-  window.go = function(page) {
-    if (page === "analytics" && !manager()) return;
-    originalGo(page);
-    if (page === "analytics") renderCustomerAnalytics();
-    if (page === "orders") {
-      document.getElementById("topTitle").textContent = "Sales & Orders";
+  let customerData = [];
+  let orderData = [];
+
+  function formatMoney(value) {
+    return Number(value || 0).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  window.loadHGTAnalytics = async function () {
+    if (!manager()) return;
+
+    const rows = document.getElementById("hgtCustomerRows");
+    rows.innerHTML = "<tr><td colspan='6'>Loading...</td></tr>";
+
+    try {
+      const { data: orders, error: orderError } = await sb
+        .from("hgt_orders")
+        .select("id,customer,phone,total_amount,amount_paid,balance,order_status,created_at");
+
+      if (orderError) throw orderError;
+
+      const { data: payments, error: paymentError } = await sb
+        .from("hgt_payments")
+        .select("order_id,amount");
+
+      if (paymentError) throw paymentError;
+
+      const { data: items, error: itemError } = await sb
+        .from("hgt_order_items")
+        .select("order_id,quantity");
+
+      if (itemError) throw itemError;
+
+      orderData = orders || [];
+      const customers = {};
+
+      orderData.forEach(order => {
+        const name = (order.customer || "Unknown").trim();
+        const key = name.toLowerCase();
+
+        if (!customers[key]) {
+          customers[key] = {
+            name,
+            orders: 0,
+            pumps: 0,
+            paid: 0,
+            balance: 0
+          };
+        }
+
+        customers[key].orders++;
+        customers[key].balance += Number(order.balance || 0);
+      });
+
+      (payments || []).forEach(payment => {
+        const order = orderData.find(o => o.id === payment.order_id);
+        if (!order) return;
+
+        const key = (order.customer || "Unknown").trim().toLowerCase();
+        if (customers[key]) {
+          customers[key].paid += Number(payment.amount || 0);
+        }
+      });
+
+      (items || []).forEach(item => {
+        const order = orderData.find(o => o.id === item.order_id);
+        if (!order) return;
+
+        const key = (order.customer || "Unknown").trim().toLowerCase();
+        if (customers[key]) {
+          customers[key].pumps += Number(item.quantity || 0);
+        }
+      });
+
+      customerData = Object.values(customers)
+        .sort((a, b) => b.paid - a.paid);
+
+      document.getElementById("hgtCustomerCount").textContent =
+        customerData.length;
+
+      document.getElementById("hgtPaidTotal").textContent =
+        formatMoney(customerData.reduce((s, c) => s + c.paid, 0));
+
+      document.getElementById("hgtBalanceTotal").textContent =
+        formatMoney(customerData.reduce((s, c) => s + c.balance, 0));
+
+      filterHGTCustomers();
+
+      const select = document.getElementById("hgtPaymentOrder");
+      select.innerHTML = '<option value="">Choose order</option>';
+
+      orderData
+        .filter(order => Number(order.balance || 0) > 0)
+        .forEach(order => {
+          const option = document.createElement("option");
+          option.value = order.id;
+          option.textContent =
+            `${order.customer || "Unknown"} — Balance: ${formatMoney(order.balance)}`;
+          select.appendChild(option);
+        });
+
+    } catch (error) {
+      rows.innerHTML =
+        `<tr><td colspan="6">${escapeHTML(error.message)}</td></tr>`;
     }
   };
 
-  const originalRenderAll = renderAll;
-  window.renderAll = function() {
-    originalRenderAll();
-    if (manager()) renderCustomerAnalytics();
-  };
-
-  window.renderCustomerAnalytics = function() {
-    if (!manager()) return;
-
+  window.filterHGTCustomers = function () {
     const search = (
-      document.getElementById("customerSearch")?.value || ""
+      document.getElementById("hgtCustomerSearch").value || ""
     ).toLowerCase();
 
-    const customers = {};
-
-    sales.forEach(sale => {
-      const name = (sale.customer || "Unknown customer").trim();
-      const key = name.toLowerCase();
-
-      if (!customers[key]) {
-        customers[key] = {
-          name,
-          quantity: 0,
-          revenue: 0
-        };
-      }
-
-      customers[key].quantity += Number(sale.quantity || 0);
-      customers[key].revenue +=
-        Number(sale.quantity || 0) * Number(sale.unit_price || 0);
-    });
-
-    const ranking = Object.values(customers)
-      .sort((a, b) => b.revenue - a.revenue);
-
-    const filtered = ranking.filter(customer =>
+    const filtered = customerData.filter(customer =>
       customer.name.toLowerCase().includes(search)
     );
 
-    document.getElementById("analyticsCustomers").textContent =
-      ranking.length;
-
-    document.getElementById("analyticsPumps").textContent =
-      ranking.reduce((sum, c) => sum + c.quantity, 0);
-
-    document.getElementById("analyticsRevenue").textContent =
-      money(ranking.reduce((sum, c) => sum + c.revenue, 0));
-
-    document.getElementById("customerRanking").innerHTML =
-      filtered.map((customer, index) => `
+    document.getElementById("hgtCustomerRows").innerHTML =
+      filtered.map(customer => `
         <tr>
-          <td>${ranking.indexOf(customer) + 1}</td>
-          <td><b>${safe(customer.name)}</b></td>
-          <td>${money(customer.quantity)}</td>
-          <td>${money(customer.revenue)}</td>
+          <td>${customerData.indexOf(customer) + 1}</td>
+          <td>${escapeHTML(customer.name)}</td>
+          <td>${customer.orders}</td>
+          <td>${customer.pumps}</td>
+          <td>${formatMoney(customer.paid)}</td>
+          <td>${formatMoney(customer.balance)}</td>
         </tr>
-      `).join("") || `
-        <tr><td colspan="4">No customer sales found.</td></tr>
-      `;
+      `).join("") ||
+      "<tr><td colspan='6'>No customers found</td></tr>";
   };
 
-  document.querySelectorAll(".manager-only").forEach(element => {
-    element.classList.toggle("hidden", !manager());
-  });
+  window.saveHGTPayment = async function () {
+    const orderId =
+      document.getElementById("hgtPaymentOrder").value;
+
+    const amount = Number(
+      document.getElementById("hgtPaymentAmount").value
+    );
+
+    const method =
+      document.getElementById("hgtPaymentMethod").value;
+
+    const notes =
+      document.getElementById("hgtPaymentNotes").value;
+
+    const message =
+      document.getElementById("hgtPaymentMessage");
+
+    if (!orderId || !Number.isFinite(amount) || amount <= 0) {
+      message.textContent = "Choose an order and enter a valid amount.";
+      return;
+    }
+
+    message.textContent = "Saving payment...";
+
+    try {
+      const { data, error } = await sb.rpc(
+        "hgt_record_payment",
+        {
+          p_order_id: orderId,
+          p_amount: amount,
+          p_method: method,
+          p_notes: notes || null
+        }
+      );
+
+      if (error) throw error;
+
+      message.textContent =
+        `Payment saved! Paid: ${formatMoney(data.paid)} | ` +
+        `Balance: ${formatMoney(data.balance)} | ${data.status}`;
+
+      document.getElementById("hgtPaymentAmount").value = "";
+      document.getElementById("hgtPaymentNotes").value = "";
+
+      await loadHGTAnalytics();
+
+    } catch (error) {
+      message.textContent = "Payment error: " + error.message;
+    }
+  };
+
 })();
