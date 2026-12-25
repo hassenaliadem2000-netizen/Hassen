@@ -1,687 +1,1338 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17243a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
 <title>HAMZA GENERAL TRADING</title>
 <style>
-:root{--navy:#17243a;--gold:#d9a441;--bg:#f3f5f8;--muted:#738096;--line:#e5e9ef}
+:root{
+  --bg:#f4f5f7;--panel:#fff;--dark:#111;
+  --orange:#ff8a00;--muted:#777;--line:#e8e8e8;
+  --green:#168653;--red:#d83b3b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#1d2939;font-family:Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-weight:bold}
-.secondary{background:#edf1f6;color:var(--navy)}
-.gold{background:var(--gold);color:#17243a}
-.danger{background:#c44747}
-header{background:var(--navy);color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.brand{font-weight:850}.brand span{color:var(--gold)}
-.subbrand{font-size:10px;letter-spacing:1.5px;margin-top:4px}
-.wrap{max-width:1100px;margin:auto;padding:16px}
-.menu{display:flex;gap:7px;overflow:auto;padding:12px 0}
-.menu button{white-space:nowrap;background:#e7ebf1;color:var(--navy);font-size:13px}
-.menu button.active{background:var(--navy);color:white}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px}
-.metric{font-size:12px;color:var(--muted)}
-.value{font-size:22px;font-weight:800;margin-top:7px;color:var(--navy)}
-.section{display:none}.section.active{display:block}
-h2{font-size:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{margin-bottom:11px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}
-.field input,.field select,input.search{width:100%;padding:12px;border:1px solid #d9e0e9;border-radius:10px;background:white}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;margin-top:12px}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
-th{background:#f7f8fa;font-size:11px}
-.pill{padding:4px 8px;border-radius:20px;background:#edf1f6;font-size:11px}
-.notice{padding:12px;background:#fff7e7;border:1px solid #f1dba9;border-radius:10px;font-size:12px;margin:12px 0}
-.empty{padding:22px;text-align:center;color:var(--muted)}
-.brandbox{text-align:center;background:var(--navy);color:white;padding:18px;border-radius:14px;margin-bottom:14px}
-.brandbox strong{font-size:20px;color:var(--gold)}
-footer{text-align:center;color:#8792a3;font-size:11px;padding:25px}
-@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
-@media print{header,.menu,.no-print,footer{display:none!important}.section{display:none!important}#receiptView{display:block!important}}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:235px;background:#111;color:white;padding:22px 15px;
+ position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:10
+}
+.brand{font-size:19px;font-weight:800;line-height:1.4;margin:5px 8px 28px}
+.brand span{color:var(--orange)}
+.nav-title{font-size:10px;color:#888;margin:20px 10px 8px;letter-spacing:1.5px}
+.nav button{
+ display:flex;align-items:center;gap:12px;width:100%;border:0;
+ background:transparent;color:#ccc;text-align:left;padding:13px 12px;
+ border-radius:9px;margin:3px 0;font-weight:600
+}
+.nav button.active,.nav button:hover{background:var(--orange);color:#111}
+.main{margin-left:235px;width:calc(100% - 235px);padding:25px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
+.topbar h1{font-size:25px;margin:0}
+.topbar small{color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:26px;font-weight:800;margin-top:10px}
+.stat-icon{color:var(--orange);font-size:22px}
+.section-title{font-size:18px;font-weight:800;margin:22px 0 13px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:#666;font-weight:700}
+.field input,.field select,.field textarea{
+ width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;
+ background:white;min-width:0
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:700;background:#eee;color:#222}
+.btn.primary{background:var(--orange);color:#111}
+.btn.dark{background:#111;color:white}
+.btn.danger{background:#ffe8e8;color:#b22}
+.btn.success{background:#e2f5eb;color:#16734a}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+th{color:#777;font-size:11px;text-transform:uppercase;background:#fafafa}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.status.good{background:#e5f6ed;color:#16734a}
+.status.low{background:#fff0d9;color:#9a5900}
+.status.out{background:#ffe5e5;color:#b22}
+.muted{color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.empty{text-align:center;color:#888;padding:25px}
+.mobile-menu{display:none}
+canvas{width:100%;max-height:260px}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .sidebar{width:75px;padding:15px 8px}
+ .brand{font-size:10px;text-align:center;margin:8px 0 25px}
+ .nav-title{display:none}
+ .nav button{justify-content:center;font-size:0;padding:14px 5px}
+ .nav button span{font-size:19px}
+ .main{margin-left:75px;width:calc(100% - 75px);padding:14px}
+ .topbar h1{font-size:19px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:13px}.stat-value{font-size:20px}
+ .form-grid{grid-template-columns:1fr}
+ .two-col{grid-template-columns:1fr}
+}
+@media print{
+ .sidebar,.topbar,.no-print,.actions{display:none!important}
+ .main{margin:0;width:100%;padding:0}
+ body{background:white}
+ .page{display:none!important}
+ .page.active{display:block!important}
+}
 </style>
 </head>
 <body>
-<header>
-<div>
-<div class="brand"><span>HAMZA</span> GENERAL TRADING</div>
-<div class="subbrand">TRADE • MANAGE • GROW</div>
-</div>
-<button class="gold" onclick="showSection('dashboard')">Dashboard</button>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">HAMZA <span>GENERAL</span><br>TRADING</div>
+ <div class="nav-title">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('dashboard',this)"><span>▦</span> Dashboard</button>
+  <button onclick="showPage('inventory',this)"><span>▤</span> Inventory</button>
+  <button onclick="showPage('stock',this)"><span>⇅</span> Stock In / Out</button>
+  <button onclick="showPage('sales',this)"><span>🛒</span> Sales & Orders</button>
+  <button onclick="showPage('customers',this)"><span>♙</span> Customers</button>
+  <button onclick="showPage('expenses',this)"><span>＄</span> Expenses</button>
+  <button onclick="showPage('reports',this)"><span>▥</span> Reports</button>
+  <button onclick="showPage('calculator',this)"><span>＋</span> Calculator</button>
+ </nav>
+ <div class="nav-title">DATA</div>
+ <nav class="nav">
+  <button onclick="backupData()"><span>⬇</span> Backup</button>
+  <button onclick="document.getElementById('restoreFile').click()"><span>⬆</span> Restore</button>
+  <input id="restoreFile" type="file" accept=".json" hidden onchange="restoreData(event)">
+ </nav>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div><h1 id="pageTitle">Dashboard</h1><small>HAMZA GENERAL TRADING · Business Management</small></div>
+ <div class="muted" id="today"></div>
 </header>
-<div class="wrap">
-<nav class="menu no-print">
-<button class="active" onclick="showSection('dashboard')">Dashboard</button>
-<button onclick="showSection('products')">Products</button>
-<button onclick="showSection('customers')">Customers</button>
-<button onclick="showSection('purchases')">Purchases</button>
-<button onclick="showSection('sales')">Orders / Sales</button>
-<button onclick="showSection('expenses')">Expenses</button>
-<button onclick="showSection('reports')">Reports</button>
-<button onclick="showSection('backup')">Backup</button>
-</nav>
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+ <div class="grid">
+  <div class="card"><div class="stat-icon">▤</div><div class="stat-label">Pump Models</div><div class="stat-value" id="statModels">0</div></div>
+  <div class="card"><div class="stat-icon">📦</div><div class="stat-label">Total Stock</div><div class="stat-value" id="statStock">0</div></div>
+  <div class="card"><div class="stat-icon">⚠</div><div class="stat-label">Low Stock</div><div class="stat-value" id="statLow">0</div></div>
+  <div class="card"><div class="stat-icon">🛒</div><div class="stat-label">Total Orders</div><div class="stat-value" id="statOrders">0</div></div>
+  <div class="card"><div class="stat-icon">💰</div><div class="stat-label">Sales Revenue</div><div class="stat-value" id="statRevenue">ETB 0</div></div>
+  <div class="card"><div class="stat-icon">💳</div><div class="stat-label">Outstanding</div><div class="stat-value" id="statBalance">ETB 0</div></div>
+  <div class="card"><div class="stat-icon">🏦</div><div class="stat-label">Stock Cost Value</div><div class="stat-value" id="statValue">ETB 0</div></div>
+  <div class="card"><div class="stat-icon">📈</div><div class="stat-label">Expenses</div><div class="stat-value" id="statExpenses">ETB 0</div></div>
+ </div>
 
-<section id="dashboard" class="section active">
-<div class="brandbox"><strong>HAMZA GENERAL TRADING</strong><div>Your Trusted Partner in Business</div></div>
-<div class="cards">
-<div class="card"><div class="metric">Products</div><div class="value" id="mProducts">0</div></div>
-<div class="card"><div class="metric">Units in stock</div><div class="value" id="mStock">0</div></div>
-<div class="card"><div class="metric">Total sales ETB</div><div class="value" id="mSales">0</div></div>
-<div class="card"><div class="metric">Estimated profit ETB</div><div class="value" id="mProfit">0</div></div>
-<div class="card"><div class="metric">Purchases ETB</div><div class="value" id="mPurchases">0</div></div>
-<div class="card"><div class="metric">Expenses ETB</div><div class="value" id="mExpenses">0</div></div>
-<div class="card"><div class="metric">Customer balances</div><div class="value" id="mDebt">0</div></div>
-<div class="card"><div class="metric">Low stock items</div><div class="value" id="mLow">0</div></div>
-</div>
-<div class="notice">This version stores information on this device. Download backups regularly. Cloud synchronization and secure staff permissions still need to be configured.</div>
-<h3>Recent activity</h3><div id="recent" class="panel empty">No activity yet.</div>
+ <div class="two-col" style="margin-top:20px">
+  <div class="panel">
+   <div class="section-title">Sales Overview</div>
+   <canvas id="salesChart"></canvas>
+  </div>
+  <div class="panel">
+   <div class="section-title">Quick Actions</div>
+   <div class="actions">
+    <button class="btn primary" onclick="showPage('sales')">＋ New Sale</button>
+    <button class="btn dark" onclick="showPage('inventory')">＋ Add Product</button>
+    <button class="btn" onclick="showPage('stock')">⇅ Stock Movement</button>
+    <button class="btn" onclick="showPage('reports')">▥ View Reports</button>
+   </div>
+   <div class="section-title">Business Summary</div>
+   <p class="muted">Monitor inventory, sales, customer balances and business expenses from one dashboard.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Low Stock Alerts</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Product</th><th>Stock</th><th>Minimum</th><th>Status</th></tr></thead>
+   <tbody id="lowStockTable"></tbody>
+  </table></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Recent Sales</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+   <tbody id="recentSalesTable"></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="products" class="section">
-<h2>Product & Pump Catalogue</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>Product / pump model</label><input id="pName" placeholder="LEO pump model"></div>
-<div class="field"><label>Code / SKU</label><input id="pCode"></div>
-<div class="field"><label>Category</label><input id="pCat" placeholder="Pump / accessory"></div>
-<div class="field"><label>Opening stock</label><input id="pStock" type="number" value="0"></div>
-<div class="field"><label>Purchase price ETB</label><input id="pCost" type="number" value="0"></div>
-<div class="field"><label>Selling price ETB</label><input id="pPrice" type="number" value="0"></div>
-<div class="field"><label>Low stock alert</label><input id="pMin" type="number" value="2"></div>
-</div>
-<button onclick="addProduct()">Add product</button>
-</div>
-<input class="search" id="productSearch" placeholder="Filter pumps, codes or categories..." oninput="renderProducts()">
-<div class="tablewrap"><table><thead><tr><th>Model</th><th>Code</th><th>Category</th><th>Stock</th><th>Buy ETB</th><th>Sell ETB</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div>
+<!-- INVENTORY -->
+<section class="page" id="inventory">
+ <div class="panel">
+  <div class="section-title">Add / Edit Pump Product</div>
+  <input type="hidden" id="productEditId">
+  <div class="form-grid">
+   <div class="field"><label>Product Model</label><input id="productName" placeholder="e.g. ACM 75"></div>
+   <div class="field"><label>Category</label>
+    <select id="productCategory">
+     <option>LEO Pumps</option><option>Borehole Pumps</option><option>Accessories</option><option>Other</option>
+    </select>
+   </div>
+   <div class="field"><label>Warehouse</label><select id="productWarehouse"><option value="1">Warehouse 1</option><option value="2">Warehouse 2</option></select></div>
+   <div class="field"><label>Quantity</label><input id="productQty" type="number" min="0" value="0"></div>
+   <div class="field"><label>Minimum Stock</label><input id="productMin" type="number" min="0" value="5"></div>
+   <div class="field"><label>Cost Price (ETB)</label><input id="productCost" type="number" min="0" value="0"></div>
+   <div class="field"><label>Selling Price (ETB)</label><input id="productPrice" type="number" min="0" value="0"></div>
+  </div>
+  <div class="actions">
+   <button class="btn primary" onclick="saveProduct()">Save Product</button>
+   <button class="btn" onclick="clearProductForm()">Clear</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Pump Inventory</div>
+  <div class="field"><label>Search Products</label><input id="inventorySearch" placeholder="Search model..." oninput="renderInventory()"></div>
+  <div class="table-wrap" style="margin-top:15px"><table>
+   <thead><tr><th>Model</th><th>Category</th><th>Warehouse</th><th>Stock</th><th>Minimum</th><th>Cost</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+   <tbody id="inventoryTable"></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="customers" class="section">
-<h2>Customers</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>Customer name</label><input id="cName"></div>
-<div class="field"><label>Phone</label><input id="cPhone"></div>
-<div class="field"><label>Address / notes</label><input id="cNote"></div>
-</div>
-<button onclick="addCustomer()">Save customer</button>
-</div>
-<input class="search" id="customerSearch" placeholder="Filter customers..." oninput="renderCustomers()">
-<div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Notes</th></tr></thead><tbody id="customerRows"></tbody></table></div>
-</section>
-</div>
-</body>
-</html>
-
-<section id="purchases" class="section">
-<h2>Purchases / Stock In</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>Product</label><select id="buyProduct"></select></div>
-<div class="field"><label>Quantity</label><input id="buyQty" type="number" min="1" value="1"></div>
-<div class="field"><label>Unit purchase price ETB</label><input id="buyCost" type="number" min="0"></div>
-<div class="field"><label>Supplier</label><input id="buySupplier"></div>
-<div class="field"><label>Date</label><input id="buyDate" type="date"></div>
-</div>
-<button onclick="addPurchase()">Record purchase</button>
-</div>
-<div class="tablewrap"><table>
-<thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Unit cost</th><th>Total</th><th>Supplier</th></tr></thead>
-<tbody id="purchaseRows"></tbody>
-</table></div>
+<!-- STOCK IN / OUT -->
+<section class="page" id="stock">
+ <div class="panel">
+  <div class="section-title">Stock In / Out</div>
+  <div class="form-grid">
+   <div class="field"><label>Product</label><select id="movementProduct"></select></div>
+   <div class="field"><label>Movement Type</label><select id="movementType"><option value="in">Stock In</option><option value="out">Stock Out</option></select></div>
+   <div class="field"><label>Quantity</label><input id="movementQty" type="number" min="1" value="1"></div>
+   <div class="field"><label>Warehouse</label><select id="movementWarehouse"><option value="1">Warehouse 1</option><option value="2">Warehouse 2</option></select></div>
+   <div class="field"><label>Reason</label><input id="movementReason" placeholder="Purchase, damage, adjustment..."></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="saveMovement()">Record Movement</button></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Warehouse Transfer</div>
+  <div class="form-grid">
+   <div class="field"><label>Product</label><select id="transferProduct"></select></div>
+   <div class="field"><label>From</label><select id="transferFrom"><option value="1">Warehouse 1</option><option value="2">Warehouse 2</option></select></div>
+   <div class="field"><label>To</label><select id="transferTo"><option value="2">Warehouse 2</option><option value="1">Warehouse 1</option></select></div>
+   <div class="field"><label>Quantity</label><input id="transferQty" type="number" min="1" value="1"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="transferStock()">Transfer Stock</button></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Movement History</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Warehouse</th><th>Reason</th></tr></thead>
+   <tbody id="movementTable"></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="sales" class="section">
-<h2>Customer Orders / Sales</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>Saved customer</label><select id="saleCustomer"></select></div>
-<div class="field"><label>Customer name</label><input id="saleName"></div>
-<div class="field"><label>Phone</label><input id="salePhone"></div>
-<div class="field"><label>Pump / product</label><select id="saleProduct" onchange="fillSalePrice()"></select></div>
-<div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
-<div class="field"><label>Unit selling price ETB</label><input id="salePrice" type="number" min="0"></div>
-<div class="field"><label>Amount paid ETB</label><input id="salePaid" type="number" min="0" value="0"></div>
-<div class="field"><label>Date</label><input id="saleDate" type="date"></div>
-</div>
-<button onclick="addSale()">Save order / sale</button>
-<p class="metric">Customer receipts will not display prices.</p>
-</div>
-<div class="actions">
-<input class="search" id="saleSearch" placeholder="Filter customer or pump..." oninput="renderSales()">
-<select id="paymentFilter" onchange="renderSales()">
-<option value="">All payment statuses</option>
-<option>Paid</option><option>Partial</option><option>Unpaid</option>
-</select>
-</div>
-<div class="tablewrap"><table>
-<thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total ETB</th><th>Paid</th><th>Balance</th><th>Status</th><th>Receipt</th></tr></thead>
-<tbody id="saleRows"></tbody>
-</table></div>
+<!-- SALES AND ORDERS -->
+<section class="page" id="sales">
+ <div class="panel">
+  <div class="section-title">Create Customer Order / Sale</div>
+  <div class="form-grid">
+   <div class="field"><label>Customer Name</label><input id="saleCustomer" placeholder="Customer name"></div>
+   <div class="field"><label>Phone Number</label><input id="salePhone" placeholder="Phone number"></div>
+   <div class="field"><label>Order Date</label><input id="saleDate" type="date"></div>
+   <div class="field"><label>Payment Status</label><select id="saleStatus"><option value="pending">Pending Order</option><option value="confirmed">Confirmed Sale</option></select></div>
+  </div>
+  <div class="section-title">Add Products</div>
+  <div class="form-grid">
+   <div class="field"><label>Product</label><select id="saleProduct"></select></div>
+   <div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
+   <div class="field"><label>Warehouse</label><select id="saleWarehouse"><option value="1">Warehouse 1</option><option value="2">Warehouse 2</option></select></div>
+  </div>
+  <div class="actions"><button class="btn dark" onclick="addSaleItem()">＋ Add Item</button></div>
+  <div class="table-wrap" style="margin-top:15px"><table>
+   <thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th><th>Remove</th></tr></thead>
+   <tbody id="saleItemsTable"></tbody>
+  </table></div>
+  <div class="section-title" id="saleGrandTotal">Total: ETB 0</div>
+  <div class="form-grid">
+   <div class="field"><label>Amount Paid (ETB)</label><input id="salePaid" type="number" min="0" value="0"></div>
+   <div class="field"><label>Payment Method</label><select id="saleMethod"><option>Cash</option><option>Bank Transfer</option><option>Mobile Money</option><option>Other</option></select></div>
+  </div>
+  <div class="actions">
+   <button class="btn primary" onclick="saveSale()">Save Order / Sale</button>
+   <button class="btn" onclick="clearSaleForm()">Clear Form</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Sales & Orders History</div>
+  <div class="field"><label>Search Customer or Phone</label><input id="salesSearch" placeholder="Search..." oninput="renderSales()"></div>
+  <div class="table-wrap" style="margin-top:12px"><table>
+   <thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+   <tbody id="salesTable"></tbody>
+  </table></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Record Customer Payment</div>
+  <div class="form-grid">
+   <div class="field"><label>Order</label><select id="paymentOrder"></select></div>
+   <div class="field"><label>Amount (ETB)</label><input id="paymentAmount" type="number" min="0"></div>
+   <div class="field"><label>Payment Method</label><select id="paymentMethod"><option>Cash</option><option>Bank Transfer</option><option>Mobile Money</option><option>Other</option></select></div>
+  </div>
+  <div class="actions"><button class="btn success" onclick="recordPayment()">Record Payment</button></div>
+ </div>
 </section>
 
-<section id="expenses" class="section">
-<h2>Expenses</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>Description</label><input id="eDesc"></div>
-<div class="field"><label>Amount ETB</label><input id="eAmount" type="number" min="0"></div>
-<div class="field"><label>Date</label><input id="eDate" type="date"></div>
-</div>
-<button onclick="addExpense()">Save expense</button>
-</div>
-<div class="tablewrap"><table>
-<thead><tr><th>Date</th><th>Description</th><th>Amount ETB</th></tr></thead>
-<tbody id="expenseRows"></tbody>
-</table></div>
+<!-- CUSTOMERS -->
+<section class="page" id="customers">
+ <div class="panel">
+  <div class="section-title">Customer Management</div>
+  <div class="form-grid">
+   <div class="field"><label>Customer Name</label><input id="customerName" placeholder="Full name"></div>
+   <div class="field"><label>Phone</label><input id="customerPhone" placeholder="Phone number"></div>
+   <div class="field"><label>Address</label><input id="customerAddress" placeholder="Address"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="saveCustomer()">Save Customer</button></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Customer List & Balances</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Total Sales</th><th>Paid</th><th>Outstanding</th></tr></thead>
+   <tbody id="customersTable"></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="reports" class="section">
-<h2>Reports</h2>
-<div class="panel">
-<div class="grid">
-<div class="field"><label>From date</label><input id="rFrom" type="date" onchange="renderReports()"></div>
-<div class="field"><label>To date</label><input id="rTo" type="date" onchange="renderReports()"></div>
-</div>
-<div id="reportSummary"></div>
-<div class="actions">
-<button onclick="exportCSV('sales')">Export sales CSV</button>
-<button class="secondary" onclick="exportCSV('purchases')">Export purchases CSV</button>
-<button class="secondary" onclick="exportCSV('products')">Export products CSV</button>
-</div>
-</div>
+<!-- EXPENSES -->
+<section class="page" id="expenses">
+ <div class="panel">
+  <div class="section-title">Record Business Expense</div>
+  <div class="form-grid">
+   <div class="field"><label>Description</label><input id="expenseDescription" placeholder="Transport, rent, salary..."></div>
+   <div class="field"><label>Category</label><select id="expenseCategory"><option>Transport</option><option>Rent</option><option>Salary</option><option>Utilities</option><option>Maintenance</option><option>Other</option></select></div>
+   <div class="field"><label>Amount (ETB)</label><input id="expenseAmount" type="number" min="0"></div>
+   <div class="field"><label>Date</label><input id="expenseDate" type="date"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="saveExpense()">Save Expense</button></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Expense History</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+   <tbody id="expensesTable"></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="backup" class="section">
-<h2>Backup & Restore</h2>
-<div class="panel">
-<p>Keep a safe copy of your business records.</p>
-<div class="actions">
-<button onclick="downloadBackup()">Download backup</button>
-<label class="secondary" style="padding:11px;border-radius:10px;font-weight:bold">
-Restore backup
-<input type="file" accept=".json,application/json" onchange="restoreBackup(event)" style="display:none">
-</label>
-</div>
-<button class="danger" onclick="clearData()">Clear all device data</button>
-<div class="notice">Restoring a backup replaces current data. Download a backup first.</div>
-</div>
+<!-- REPORTS -->
+<section class="page" id="reports">
+ <div class="panel">
+  <div class="section-title">Business Reports</div>
+  <div class="form-grid">
+   <div class="field"><label>Report Type</label>
+    <select id="reportType">
+     <option value="stock">Current Stock</option>
+     <option value="low">Low Stock</option>
+     <option value="movements">Stock Movements</option>
+     <option value="sales">Sales</option>
+     <option value="customers">Customer Balances</option>
+     <option value="expenses">Expenses</option>
+    </select>
+   </div>
+   <div class="field"><label>From Date</label><input id="reportFrom" type="date"></div>
+   <div class="field"><label>To Date</label><input id="reportTo" type="date"></div>
+  </div>
+  <div class="actions">
+   <button class="btn primary" onclick="generateReport()">Generate Report</button>
+   <button class="btn" onclick="exportCSV()">Export CSV</button>
+   <button class="btn dark" onclick="window.print()">Print / PDF</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title" id="reportTitle">Report Results</div>
+  <div class="table-wrap"><table>
+   <thead id="reportHead"></thead>
+   <tbody id="reportBody"><tr><td class="empty">Choose a report and generate it.</td></tr></tbody>
+  </table></div>
+ </div>
 </section>
 
-<section id="receiptView" class="section">
-<div id="receiptContent"></div>
-<div class="actions no-print">
-<button onclick="window.print()">Print receipt</button>
-<button class="secondary" onclick="showSection('sales')">Back</button>
-</div>
+<!-- CALCULATOR -->
+<section class="page" id="calculator">
+ <div class="panel" style="max-width:420px">
+  <div class="section-title">Business Calculator</div>
+  <div class="field">
+   <label>Calculator</label>
+   <input id="calcDisplay" readonly value="0" style="font-size:27px;text-align:right;padding:18px">
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:12px">
+   <button class="btn" onclick="calcClear()">AC</button>
+   <button class="btn" onclick="calcInput('(')">(</button>
+   <button class="btn" onclick="calcInput(')')">)</button>
+   <button class="btn" onclick="calcInput('/')">÷</button>
+   <button class="btn" onclick="calcInput('7')">7</button>
+   <button class="btn" onclick="calcInput('8')">8</button>
+   <button class="btn" onclick="calcInput('9')">9</button>
+   <button class="btn" onclick="calcInput('*')">×</button>
+   <button class="btn" onclick="calcInput('4')">4</button>
+   <button class="btn" onclick="calcInput('5')">5</button>
+   <button class="btn" onclick="calcInput('6')">6</button>
+   <button class="btn" onclick="calcInput('-')">−</button>
+   <button class="btn" onclick="calcInput('1')">1</button>
+   <button class="btn" onclick="calcInput('2')">2</button>
+   <button class="btn" onclick="calcInput('3')">3</button>
+   <button class="btn" onclick="calcInput('+')">+</button>
+   <button class="btn" onclick="calcInput('0')">0</button>
+   <button class="btn" onclick="calcInput('.')">.</button>
+   <button class="btn" onclick="calcDelete()">⌫</button>
+   <button class="btn primary" onclick="calcEquals()">=</button>
+  </div>
+ </div>
 </section>
-
 <script>
-const KEY = "hgt_phone_app_v1";
+"use strict";
 
-let db = JSON.parse(localStorage.getItem(KEY) || "null") || {
-  products: [],
-  customers: [],
-  purchases: [],
-  sales: [],
-  expenses: []
+/* HAMZA GENERAL TRADING APP ENGINE */
+
+const DB_KEY = "hamza_general_trading_v4";
+
+let db = {
+ products: [],
+ movements: [],
+ sales: [],
+ customers: [],
+ expenses: []
 };
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(db));
-  refresh();
-}
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  }[c]));
-}
-
-function money(value) {
-  return "ETB " + Number(value || 0).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
-
-function showSection(id) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  const section = document.getElementById(id);
-  if (section) section.classList.add("active");
-  refresh();
-}
-
-function addProduct() {
-  const name = document.getElementById("productName")?.value.trim();
-  const code = document.getElementById("productCode")?.value.trim();
-  const price = Number(document.getElementById("productPrice")?.value || 0);
-  const buy = Number(document.getElementById("productBuy")?.value || 0);
-
-  if (!name) return alert("Enter product name.");
-
-  db.products.push({
-    id: Date.now(),
-    name, code, price, buy, stock: 0
-  });
-
-  document.getElementById("productName").value = "";
-  document.getElementById("productCode").value = "";
-  document.getElementById("productPrice").value = "";
-  document.getElementById("productBuy").value = "";
-
-  save();
-  alert("Product added.");
-}
-
-function addCustomer() {
-  const name = document.getElementById("customerName")?.value.trim();
-  const phone = document.getElementById("customerPhone")?.value.trim();
-
-  if (!name) return alert("Enter customer name.");
-
-  db.customers.push({
-    id: Date.now(),
-    name, phone
-  });
-
-  document.getElementById("customerName").value = "";
-  document.getElementById("customerPhone").value = "";
-
-  save();
-  alert("Customer added.");
-}
-
-function addPurchase() {
-  const productId = Number(document.getElementById("purchaseProduct")?.value);
-  const qty = Number(document.getElementById("purchaseQty")?.value || 0);
-  const cost = Number(document.getElementById("purchaseCost")?.value || 0);
-  const supplier = document.getElementById("purchaseSupplier")?.value.trim() || "";
-
-  const product = db.products.find(p => p.id === productId);
-
-  if (!product || qty <= 0) return alert("Choose a product and enter a valid quantity.");
-
-  product.stock += qty;
-  if (cost > 0) product.buy = cost;
-
-  db.purchases.push({
-    id: Date.now(),
-    product: product.name,
-    qty,
-    cost,
-    supplier,
-    total: qty * cost,
-    date: new Date().toISOString()
-  });
-
-  save();
-  alert("Purchase saved and stock updated.");
-}
-
-function fillSalePrice() {
-  const id = Number(document.getElementById("saleProduct")?.value);
-  const product = db.products.find(p => p.id === id);
-  const priceField = document.getElementById("salePrice");
-  if (priceField && product) priceField.value = product.price;
-}
-
-function addSale() {
-  const productId = Number(document.getElementById("saleProduct")?.value);
-  const customerId = Number(document.getElementById("saleCustomer")?.value);
-  const qty = Number(document.getElementById("saleQty")?.value || 0);
-  const price = Number(document.getElementById("salePrice")?.value || 0);
-  const paid = Number(document.getElementById("salePaid")?.value || 0);
-
-  const product = db.products.find(p => p.id === productId);
-  const customer = db.customers.find(c => c.id === customerId);
-
-  if (!product || qty <= 0 || price < 0) {
-    return alert("Choose a product and enter a valid quantity and price.");
+function loadData(){
+ try{
+  const saved = localStorage.getItem(DB_KEY);
+  if(saved){
+   const data = JSON.parse(saved);
+   db = {
+    products:Array.isArray(data.products)?data.products:[],
+    movements:Array.isArray(data.movements)?data.movements:[],
+    sales:Array.isArray(data.sales)?data.sales:[],
+    customers:Array.isArray(data.customers)?data.customers:[],
+    expenses:Array.isArray(data.expenses)?data.expenses:[]
+   };
   }
-
-  if (product.stock < qty) {
-    return alert("Not enough stock. Available: " + product.stock);
-  }
-
-  const total = qty * price;
-  if (paid < 0 || paid > total) {
-    return alert("Payment must be between zero and the sale total.");
-  }
-
-  product.stock -= qty;
-
-  db.sales.push({
-    id: Date.now(),
-    product: product.name,
-    customer: customer?.name || "Walk-in customer",
-    phone: customer?.phone || "",
-    qty, price, total, paid,
-    balance: total - paid,
-    date: new Date().toISOString()
-  });
-
-  save();
-  alert("Sale saved.");
+ }catch(e){
+  alert("Could not load saved data.");
+ }
 }
 
-function addExpense() {
-  const name = document.getElementById("expenseName")?.value.trim();
-  const amount = Number(document.getElementById("expenseAmount")?.value || 0);
-
-  if (!name || amount <= 0) return alert("Enter expense details and a valid amount.");
-
-  db.expenses.push({
-    id: Date.now(),
-    name,
-    amount,
-    date: new Date().toISOString()
-  });
-
-  document.getElementById("expenseName").value = "";
-  document.getElementById("expenseAmount").value = "";
-
-  save();
-  alert("Expense saved.");
+function saveData(){
+ localStorage.setItem(DB_KEY,JSON.stringify(db));
 }
 
-function renderProducts() {
-  const rows = document.getElementById("productRows");
-  if (!rows) return;
+function money(value){
+ return "ETB "+Number(value||0).toLocaleString("en-US",{maximumFractionDigits:2});
+}
 
-  rows.innerHTML = db.products.map(p => `
-    <tr>
-      <td>${esc(p.code)}</td>
-      <td>${esc(p.name)}</td>
-      <td>${p.stock}</td>
-      <td>${money(p.price)}</td>
-      <td><button onclick="deleteProduct(${p.id})">Delete</button></td>
-    </tr>
-  `).join("");
+function today(){
+ return new Date().toISOString().slice(0,10);
+}
 
-  const options = db.products.map(p =>
-    `<option value="${p.id}">${esc(p.name)} — Stock: ${p.stock}</option>`
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(page);
+ if(target)target.classList.add("active");
+
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ const titles={
+  dashboard:"Dashboard",inventory:"Inventory",
+  stock:"Stock In / Out",sales:"Sales & Orders",
+  customers:"Customers",expenses:"Expenses",
+  reports:"Reports",calculator:"Calculator"
+ };
+ document.getElementById("pageTitle").textContent=titles[page]||page;
+ refreshAll();
+}
+
+function getProduct(id){
+ return db.products.find(p=>p.id===id);
+}
+
+function getStock(product,warehouse){
+ return Number(product?.stock?.[String(warehouse)]||0);
+}
+
+function setStock(product,warehouse,quantity){
+ product.stock=product.stock||{"1":0,"2":0};
+ product.stock[String(warehouse)]=Number(quantity);
+}
+
+function totalStock(product){
+ return getStock(product,1)+getStock(product,2);
+}
+
+function productStatus(product){
+ const qty=totalStock(product);
+ const min=Number(product.min||5);
+ if(qty<=0)return "out";
+ if(qty<=min)return "low";
+ return "good";
+}
+
+/* INVENTORY */
+
+function clearProductForm(){
+ ["productEditId","productName","productQty","productCost","productPrice"]
+ .forEach(id=>document.getElementById(id).value="");
+ document.getElementById("productMin").value=5;
+ document.getElementById("productCategory").value="LEO Pumps";
+ document.getElementById("productWarehouse").value="1";
+ document.getElementById("productQty").value=0;
+}
+
+function saveProduct(){
+ const id=document.getElementById("productEditId").value;
+ const name=document.getElementById("productName").value.trim();
+ const category=document.getElementById("productCategory").value;
+ const warehouse=document.getElementById("productWarehouse").value;
+ const qty=Number(document.getElementById("productQty").value);
+ const min=Number(document.getElementById("productMin").value);
+ const cost=Number(document.getElementById("productCost").value);
+ const price=Number(document.getElementById("productPrice").value);
+
+ if(!name){alert("Enter product model.");return;}
+ if([qty,min,cost,price].some(n=>!Number.isFinite(n)||n<0)){
+  alert("Enter valid numbers.");return;
+ }
+
+ if(id){
+  const product=getProduct(id);
+  if(!product)return;
+  product.name=name;
+  product.category=category;
+  product.min=min;
+  product.cost=cost;
+  product.price=price;
+  setStock(product,warehouse,qty);
+ }else{
+  if(db.products.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+   alert("This product already exists.");return;
+  }
+  const product={
+   id:uid(),name,category,min,cost,price,
+   stock:{"1":0,"2":0}
+  };
+  setStock(product,warehouse,qty);
+  db.products.push(product);
+ }
+
+ saveData();
+ clearProductForm();
+ refreshAll();
+ alert("Product saved successfully.");
+}
+
+function editProduct(id){
+ const p=getProduct(id);
+ if(!p)return;
+ document.getElementById("productEditId").value=p.id;
+ document.getElementById("productName").value=p.name;
+ document.getElementById("productCategory").value=p.category;
+ document.getElementById("productWarehouse").value="1";
+ document.getElementById("productQty").value=getStock(p,1);
+ document.getElementById("productMin").value=p.min;
+ document.getElementById("productCost").value=p.cost;
+ document.getElementById("productPrice").value=p.price;
+ document.getElementById("pageTitle").textContent="Edit Product";
+ document.getElementById("inventory").classList.add("active");
+ document.querySelectorAll(".page").forEach(s=>{
+  if(s.id!=="inventory")s.classList.remove("active");
+ });
+ window.scrollTo(0,0);
+}
+
+function deleteProduct(id){
+ const p=getProduct(id);
+ if(!p)return;
+ if(!confirm("Delete "+p.name+" from inventory?"))return;
+ db.products=db.products.filter(x=>x.id!==id);
+ saveData();
+ refreshAll();
+}
+
+function renderInventory(){
+ const search=(document.getElementById("inventorySearch")?.value||"").toLowerCase();
+ const rows=db.products.filter(p=>p.name.toLowerCase().includes(search));
+ document.getElementById("inventoryTable").innerHTML=rows.map(p=>{
+  const status=productStatus(p);
+  const label=status==="good"?"In Stock":status==="low"?"Low Stock":"Out of Stock";
+  return `<tr>
+   <td><b>${safe(p.name)}</b></td>
+   <td>${safe(p.category)}</td>
+   <td>W1: ${getStock(p,1)} / W2: ${getStock(p,2)}</td>
+   <td>${totalStock(p)}</td>
+   <td>${p.min}</td>
+   <td>${money(p.cost)}</td>
+   <td>${money(p.price)}</td>
+   <td><span class="status ${status}">${label}</span></td>
+   <td>
+    <button class="btn" onclick="editProduct('${p.id}')">Edit</button>
+    <button class="btn danger" onclick="deleteProduct('${p.id}')">Delete</button>
+   </td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="9" class="empty">No products found.</td></tr>';
+}
+
+/* PRODUCT DROPDOWNS */
+
+function fillProductDropdowns(){
+ ["movementProduct","transferProduct","saleProduct"].forEach(id=>{
+  const el=document.getElementById(id);
+  const old=el.value;
+  el.innerHTML=db.products.map(p=>
+   `<option value="${p.id}">${safe(p.name)} — ${totalStock(p)} in stock</option>`
   ).join("");
-
-  ["purchaseProduct", "saleProduct"].forEach(id => {
-    const select = document.getElementById(id);
-    if (select) {
-      const old = select.value;
-      select.innerHTML = `<option value="">Choose product</option>` + options;
-      select.value = old;
-    }
-  });
+  if(db.products.some(p=>p.id===old))el.value=old;
+ });
 }
 
-function renderCustomers() {
-  const rows = document.getElementById("customerRows");
-  if (rows) {
-    rows.innerHTML = db.customers.map(c => `
-      <tr>
-        <td>${esc(c.name)}</td>
-        <td>${esc(c.phone)}</td>
-        <td><button onclick="deleteCustomer(${c.id})">Delete</button></td>
-      </tr>
-    `).join("");
-  }
+/* STOCK MOVEMENTS */
 
-  const select = document.getElementById("saleCustomer");
-  if (select) {
-    const old = select.value;
-    select.innerHTML = `<option value="">Choose customer</option>` +
-      db.customers.map(c =>
-        `<option value="${c.id}">${esc(c.name)}</option>`
-      ).join("");
-    select.value = old;
-  }
+function saveMovement(){
+ const product=getProduct(document.getElementById("movementProduct").value);
+ const type=document.getElementById("movementType").value;
+ const qty=Number(document.getElementById("movementQty").value);
+ const warehouse=document.getElementById("movementWarehouse").value;
+ const reason=document.getElementById("movementReason").value.trim();
+
+ if(!product){alert("Add a product first.");return;}
+ if(!Number.isInteger(qty)||qty<=0){alert("Enter a valid quantity.");return;}
+
+ const current=getStock(product,warehouse);
+ if(type==="out"&&qty>current){
+  alert("Not enough stock in this warehouse.");return;
+ }
+
+ setStock(product,warehouse,current+(type==="in"?qty:-qty));
+ db.movements.unshift({
+  id:uid(),date:today(),productId:product.id,
+  product:product.name,type,qty,warehouse,reason
+ });
+
+ saveData();
+ document.getElementById("movementQty").value=1;
+ document.getElementById("movementReason").value="";
+ refreshAll();
+ alert("Stock movement recorded.");
 }
 
-function renderSales() {
-  const rows = document.getElementById("saleRows");
-  if (!rows) return;
+function transferStock(){
+ const product=getProduct(document.getElementById("transferProduct").value);
+ const from=document.getElementById("transferFrom").value;
+ const to=document.getElementById("transferTo").value;
+ const qty=Number(document.getElementById("transferQty").value);
 
-  rows.innerHTML = db.sales.slice().reverse().map(s => `
-    <tr>
-      <td>${new Date(s.date).toLocaleDateString()}</td>
-      <td>${esc(s.customer)}</td>
-      <td>${esc(s.product)}</td>
-      <td>${s.qty}</td>
-      <td>${money(s.total)}</td>
-      <td>${money(s.paid)}</td>
-      <td>${money(s.balance)}</td>
-    </tr>
-  `).join("");
+ if(!product){alert("Select a product.");return;}
+ if(from===to){alert("Choose two different warehouses.");return;}
+ if(!Number.isInteger(qty)||qty<=0){alert("Enter a valid quantity.");return;}
+
+ const available=getStock(product,from);
+ if(qty>available){alert("Not enough stock in source warehouse.");return;}
+
+ setStock(product,from,available-qty);
+ setStock(product,to,getStock(product,to)+qty);
+
+ db.movements.unshift({
+  id:uid(),date:today(),productId:product.id,
+  product:product.name,type:"transfer",qty,
+  warehouse:"W"+from+" to W"+to,reason:"Warehouse transfer"
+ });
+
+ saveData();
+ refreshAll();
+ alert("Warehouse transfer completed.");
 }
 
-function renderPurchases() {
-  const rows = document.getElementById("purchaseRows");
-  if (!rows) return;
-
-  rows.innerHTML = db.purchases.slice().reverse().map(p => `
-    <tr>
-      <td>${new Date(p.date).toLocaleDateString()}</td>
-      <td>${esc(p.supplier)}</td>
-      <td>${esc(p.product)}</td>
-      <td>${p.qty}</td>
-      <td>${money(p.total)}</td>
-    </tr>
-  `).join("");
+function renderMovements(){
+ document.getElementById("movementTable").innerHTML=db.movements.map(m=>
+ `<tr>
+  <td>${safe(m.date)}</td><td>${safe(m.product)}</td>
+  <td>${safe(m.type)}</td><td>${m.qty}</td>
+  <td>${safe(m.warehouse)}</td><td>${safe(m.reason||"")}</td>
+ </tr>`
+ ).join("")||'<tr><td colspan="6" class="empty">No movements recorded.</td></tr>';
 }
-
-function renderExpenses() {
-  const rows = document.getElementById("expenseRows");
-  if (!rows) return;
-
-  rows.innerHTML = db.expenses.slice().reverse().map(e => `
-    <tr>
-      <td>${new Date(e.date).toLocaleDateString()}</td>
-      <td>${esc(e.name)}</td>
-      <td>${money(e.amount)}</td>
-    </tr>
-  `).join("");
-}
-
-function renderReports() {
-  const totalSales = db.sales.reduce((a, s) => a + s.total, 0);
-  const totalPurchases = db.purchases.reduce((a, p) => a + p.total, 0);
-  const totalExpenses = db.expenses.reduce((a, e) => a + e.amount, 0);
-  const received = db.sales.reduce((a, s) => a + s.paid, 0);
-  const debts = db.sales.reduce((a, s) => a + s.balance, 0);
-  const estimatedProfit = db.sales.reduce(
-    (a, s) => {
-      const product = db.products.find(p => p.name === s.product);
-      return a + (s.total - (Number(product?.buy || 0) * s.qty));
-    }, 0
-  ) - totalExpenses;
-
-  const set = (id, value) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
-  };
-
-  set("reportSales", money(totalSales));
-  set("reportPurchases", money(totalPurchases));
-  set("reportExpenses", money(totalExpenses));
-  set("reportReceived", money(received));
-  set("reportDebt", money(debts));
-  set("reportProfit", money(estimatedProfit));
-}
-
-function refresh() {
-  renderProducts();
-  renderCustomers();
-  renderSales();
-  renderPurchases();
-  renderExpenses();
-  renderReports();
-
-  const totalStock = db.products.reduce((a, p) => a + p.stock, 0);
-  const totalSales = db.sales.reduce((a, s) => a + s.total, 0);
-  const totalPurchases = db.purchases.reduce((a, p) => a + p.total, 0);
-  const totalExpenses = db.expenses.reduce((a, e) => a + e.amount, 0);
-  const totalDebt = db.sales.reduce((a, s) => a + s.balance, 0);
-  const profit = db.sales.reduce((a, s) => {
-    const p = db.products.find(x => x.name === s.product);
-    return a + s.total - (Number(p?.buy || 0) * s.qty);
-  }, 0) - totalExpenses;
-
-  const set = (id, value) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
-  };
-
-  set("mProducts", db.products.length);
-  set("mStock", totalStock);
-  set("mSales", money(totalSales));
-  set("mProfit", money(profit));
-  set("mPurchases", money(totalPurchases));
-  set("mExpenses", money(totalExpenses));
-  set("mDebt", money(totalDebt));
-  set("mLow", db.products.filter(p => p.stock <= 5).length);
-
-  const recent = document.getElementById("recent");
-  if (recent) {
-    recent.innerHTML = db.sales.slice(-5).reverse().map(s =>
-      `<p>${esc(s.customer)} — ${esc(s.product)} — ${money(s.total)}</p>`
-    ).join("") || "<p>No sales recorded yet.</p>";
-  }
-}
-
-function deleteProduct(id) {
-  if (!confirm("Delete this product?")) return;
-  db.products = db.products.filter(p => p.id !== id);
-  save();
-}
-
-function deleteCustomer(id) {
-  if (!confirm("Delete this customer?")) return;
-  db.customers = db.customers.filter(c => c.id !== id);
-  save();
-}
-
-function printReceipt() {
-  const last = db.sales[db.sales.length - 1];
-  if (!last) return alert("No sale to print.");
-
-  const win = window.open("", "_blank");
-  if (!win) return alert("Allow pop-ups to print the receipt.");
-
-  win.document.write(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>HAMZA GENERAL TRADING Receipt</title>
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <style>
-        body{font-family:Arial,sans-serif;padding:24px;color:#172033}
-        header{text-align:center;border-bottom:4px solid #d99a25;padding-bottom:14px}
-        h1{margin:0;color:#b77b12;font-size:24px}
-        .info{margin:22px 0;line-height:1.8}
-        table{width:100%;border-collapse:collapse;margin-top:20px}
-        th,td{border:1px solid #ddd;padding:12px;text-align:left}
-        th{background:#f3f4f6}
-        footer{text-align:center;margin-top:35px;color:#555}
-      </style>
-    </head>
-    <body>
-      <header>
-        <h1>HAMZA GENERAL TRADING</h1>
-        <p>Trade • Manage • Grow</p>
-        <h3>CUSTOMER ORDER RECEIPT</h3>
-      </header>
-      <div class="info">
-        <b>Customer:</b> ${esc(last.customer)}<br>
-        <b>Phone:</b> ${esc(last.phone)}<br>
-        <b>Date:</b> ${new Date(last.date).toLocaleDateString()}
-      </div>
-      <table>
-        <tr><th>Product</th><th>Quantity</th></tr>
-        <tr><td>${esc(last.product)}</td><td>${last.qty}</td></tr>
-      </table>
-      <footer>Thank you for choosing HAMZA GENERAL TRADING!</footer>
-      <script>window.onload=()=>window.print();<\/script>
-    </body>
-    </html>
-  `);
-  win.document.close();
-}
-
-function downloadBackup() {
-  const blob = new Blob([JSON.stringify(db, null, 2)], {
-    type: "application/json"
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "HAMZA_GENERAL_TRADING_backup.json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function restoreBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const imported = JSON.parse(reader.result);
-      if (!imported.products || !imported.sales || !imported.customers) {
-        throw new Error("Invalid backup file");
-      }
-      if (!confirm("Replace current app data with this backup?")) return;
-      db = {
-        products: imported.products || [],
-        customers: imported.customers || [],
-        purchases: imported.purchases || [],
-        sales: imported.sales || [],
-        expenses: imported.expenses || []
-      };
-      save();
-      alert("Backup restored.");
-    } catch {
-      alert("This backup file is not valid.");
-    }
-  };
-  reader.readAsText(file);
-}
-
-function exportCSV() {
-  const rows = [
-    ["Date", "Customer", "Product", "Quantity", "Total", "Paid", "Balance"],
-    ...db.sales.map(s => [
-      new Date(s.date).toLocaleDateString(),
-      s.customer, s.product, s.qty, s.total, s.paid, s.balance
-    ])
-  ];
-
-  const csv = rows.map(row =>
-    row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
-  ).join("\n");
-
-  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "HAMZA_GENERAL_TRADING_sales.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function clearData() {
-  if (!confirm("WARNING: Delete ALL app data? Make a backup first. Continue?")) return;
-  db = {products:[], customers:[], purchases:[], sales:[], expenses:[]};
-  save();
-}
-
-refresh();
 </script>
+<script>
+/* SALES AND ORDERS */
+
+let saleCart=[];
+
+function addSaleItem(){
+ const product=getProduct(document.getElementById("saleProduct").value);
+ const qty=Number(document.getElementById("saleQty").value);
+ const warehouse=document.getElementById("saleWarehouse").value;
+
+ if(!product){alert("Add a product first.");return;}
+ if(!Number.isInteger(qty)||qty<=0){alert("Enter a valid quantity.");return;}
+
+ const available=getStock(product,warehouse);
+ const existing=saleCart.find(x=>x.productId===product.id&&x.warehouse===warehouse);
+ const already=existing?existing.qty:0;
+
+ if(already+qty>available){
+  alert("Not enough stock in this warehouse. Available: "+available);
+  return;
+ }
+
+ if(existing)existing.qty+=qty;
+ else saleCart.push({
+  productId:product.id,
+  name:product.name,
+  qty,
+  price:Number(product.price||0),
+  warehouse
+ });
+
+ renderSaleCart();
+}
+
+function renderSaleCart(){
+ const body=document.getElementById("saleItemsTable");
+ body.innerHTML=saleCart.map((item,index)=>`
+  <tr>
+   <td>${safe(item.name)}</td>
+   <td>${item.qty}</td>
+   <td>${money(item.price)}</td>
+   <td>${money(item.qty*item.price)}</td>
+   <td><button class="btn danger" onclick="removeSaleItem(${index})">Remove</button></td>
+  </tr>
+ `).join("")||'<tr><td colspan="5" class="empty">No items added.</td></tr>';
+
+ const total=saleCart.reduce((sum,x)=>sum+x.qty*x.price,0);
+ document.getElementById("saleGrandTotal").textContent="Total: "+money(total);
+}
+
+function removeSaleItem(index){
+ saleCart.splice(index,1);
+ renderSaleCart();
+}
+
+function clearSaleForm(){
+ saleCart=[];
+ ["saleCustomer","salePhone"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("saleDate").value=today();
+ document.getElementById("salePaid").value=0;
+ document.getElementById("saleStatus").value="pending";
+ renderSaleCart();
+}
+
+function saveSale(){
+ const customer=document.getElementById("saleCustomer").value.trim();
+ const phone=document.getElementById("salePhone").value.trim();
+ const date=document.getElementById("saleDate").value||today();
+ const status=document.getElementById("saleStatus").value;
+ const paid=Number(document.getElementById("salePaid").value);
+ const total=saleCart.reduce((sum,x)=>sum+x.qty*x.price,0);
+
+ if(!customer){alert("Enter customer name.");return;}
+ if(!saleCart.length){alert("Add at least one product.");return;}
+ if(!Number.isFinite(paid)||paid<0||paid>total){
+  alert("Payment must be between zero and the total.");
+  return;
+ }
+
+ if(status==="confirmed"){
+  for(const item of saleCart){
+   const p=getProduct(item.productId);
+   if(!p||getStock(p,item.warehouse)<item.qty){
+    alert("Stock changed. Please check "+item.name);
+    return;
+   }
+  }
+ }
+
+ const sale={
+  id:uid(),
+  date,
+  customer,
+  phone,
+  status,
+  items:saleCart.map(x=>({...x})),
+  total,
+  paid,
+  method:document.getElementById("saleMethod").value,
+  payments:paid>0?[{
+   date,amount:paid,
+   method:document.getElementById("saleMethod").value
+  }]:[]
+ };
+
+ if(status==="confirmed"){
+  sale.items.forEach(item=>{
+   const p=getProduct(item.productId);
+   setStock(p,item.warehouse,getStock(p,item.warehouse)-item.qty);
+  });
+ }
+
+ db.sales.unshift(sale);
+ addOrUpdateCustomer(customer,phone);
+ saveData();
+ clearSaleForm();
+ refreshAll();
+ alert("Order saved successfully.");
+}
+
+function renderSales(){
+ const search=(document.getElementById("salesSearch")?.value||"").toLowerCase();
+ const rows=db.sales.filter(s=>
+  s.customer.toLowerCase().includes(search)||
+  String(s.phone||"").includes(search)
+ );
+
+ document.getElementById("salesTable").innerHTML=rows.map(s=>{
+  const balance=Math.max(0,s.total-s.paid);
+  const count=s.items.reduce((n,x)=>n+x.qty,0);
+  return `<tr>
+   <td>${safe(s.date)}</td>
+   <td>${safe(s.customer)}</td>
+   <td>${safe(s.phone)}</td>
+   <td>${count}</td>
+   <td>${money(s.total)}</td>
+   <td>${money(s.paid)}</td>
+   <td>${money(balance)}</td>
+   <td><span class="status ${s.status==="confirmed"?"good":"low"}">${safe(s.status)}</span></td>
+   <td>
+    ${s.status==="pending"?`<button class="btn success" onclick="confirmSale('${s.id}')">Confirm</button>`:""}
+    <button class="btn" onclick="printReceipt('${s.id}')">Receipt</button>
+    <button class="btn danger" onclick="deleteSale('${s.id}')">Delete</button>
+   </td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="9" class="empty">No orders found.</td></tr>';
+}
+
+function confirmSale(id){
+ const sale=db.sales.find(s=>s.id===id);
+ if(!sale||sale.status!=="pending")return;
+
+ for(const item of sale.items){
+  const p=getProduct(item.productId);
+  if(!p||getStock(p,item.warehouse)<item.qty){
+   alert("Not enough stock for "+item.name);
+   return;
+  }
+ }
+
+ sale.items.forEach(item=>{
+  const p=getProduct(item.productId);
+  setStock(p,item.warehouse,getStock(p,item.warehouse)-item.qty);
+ });
+ sale.status="confirmed";
+ saveData();
+ refreshAll();
+ alert("Sale confirmed and stock updated.");
+}
+
+function deleteSale(id){
+ const sale=db.sales.find(s=>s.id===id);
+ if(!sale)return;
+ if(!confirm("Delete this order?"))return;
+
+ if(sale.status==="confirmed"){
+  if(!confirm("This confirmed sale will be removed without returning stock. Continue?"))return;
+ }
+
+ db.sales=db.sales.filter(s=>s.id!==id);
+ saveData();
+ refreshAll();
+}
+
+function recordPayment(){
+ const sale=db.sales.find(s=>s.id===document.getElementById("paymentOrder").value);
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const method=document.getElementById("paymentMethod").value;
+
+ if(!sale){alert("Select an order.");return;}
+ if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid payment.");return;}
+ if(amount>sale.total-sale.paid){alert("Payment is greater than the remaining balance.");return;}
+
+ sale.paid+=amount;
+ sale.payments=sale.payments||[];
+ sale.payments.push({date:today(),amount,method});
+
+ document.getElementById("paymentAmount").value="";
+ saveData();
+ refreshAll();
+ alert("Payment recorded.");
+}
+
+function fillPaymentOrders(){
+ const el=document.getElementById("paymentOrder");
+ const old=el.value;
+ const unpaid=db.sales.filter(s=>s.total>s.paid);
+ el.innerHTML=unpaid.map(s=>
+  `<option value="${s.id}">${safe(s.customer)} — ${money(s.total-s.paid)} due</option>`
+ ).join("");
+ if(unpaid.some(s=>s.id===old))el.value=old;
+}
+
+/* RECEIPT WITHOUT PRICES */
+
+function printReceipt(id){
+ const sale=db.sales.find(s=>s.id===id);
+ if(!sale)return;
+
+ const rows=sale.items.map(item=>`
+  <tr><td>${safe(item.name)}</td><td>${item.qty}</td></tr>
+ `).join("");
+
+ const win=window.open("","_blank");
+ if(!win){alert("Allow pop-ups to print the receipt.");return;}
+
+ win.document.write(`
+ <!DOCTYPE html><html><head><title>Customer Receipt</title>
+ <style>
+ body{font-family:Arial;padding:25px;color:#111}
+ h2{text-align:center}
+ table{width:100%;border-collapse:collapse;margin-top:20px}
+ td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}
+ .center{text-align:center}
+ </style></head><body>
+ <h2>HAMZA GENERAL TRADING</h2>
+ <p class="center">CUSTOMER DELIVERY RECEIPT</p>
+ <p>Customer: ${safe(sale.customer)}</p>
+ <p>Phone: ${safe(sale.phone)}</p>
+ <p>Date: ${safe(sale.date)}</p>
+ <table><thead><tr><th>Product</th><th>Quantity</th></tr></thead>
+ <tbody>${rows}</tbody></table>
+ <p>Order status: ${safe(sale.status)}</p>
+ <p class="center">Thank you for your business!</p>
+ <script>window.onload=()=>window.print();<\/script>
+ </body></html>`);
+ win.document.close();
+}
+
+/* CUSTOMERS */
+
+function addOrUpdateCustomer(name,phone){
+ let customer=db.customers.find(c=>
+  c.name.toLowerCase()===name.toLowerCase()
+ );
+ if(customer){
+  if(phone)customer.phone=phone;
+ }else{
+  db.customers.push({
+   id:uid(),name,phone:phone||"",address:""
+  });
+ }
+}
+
+function saveCustomer(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name){alert("Enter customer name.");return;}
+
+ let customer=db.customers.find(c=>
+  c.name.toLowerCase()===name.toLowerCase()
+ );
+
+ if(customer){
+  customer.phone=phone;
+  customer.address=address;
+ }else{
+  db.customers.push({id:uid(),name,phone,address});
+ }
+
+ saveData();
+ document.getElementById("customerName").value="";
+ document.getElementById("customerPhone").value="";
+ document.getElementById("customerAddress").value="";
+ refreshAll();
+ alert("Customer saved.");
+}
+
+function renderCustomers(){
+ document.getElementById("customersTable").innerHTML=db.customers.map(c=>{
+  const orders=db.sales.filter(s=>
+   s.customer.toLowerCase()===c.name.toLowerCase()
+  );
+  const total=orders.reduce((n,s)=>n+s.total,0);
+  const paid=orders.reduce((n,s)=>n+s.paid,0);
+  return `<tr>
+   <td><b>${safe(c.name)}</b><br><small>${safe(c.address||"")}</small></td>
+   <td>${safe(c.phone)}</td>
+   <td>${orders.length}</td>
+   <td>${money(total)}</td>
+   <td>${money(paid)}</td>
+   <td>${money(total-paid)}</td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="6" class="empty">No customers recorded.</td></tr>';
+}
+
+/* EXPENSES */
+
+function saveExpense(){
+ const description=document.getElementById("expenseDescription").value.trim();
+ const category=document.getElementById("expenseCategory").value;
+ const amount=Number(document.getElementById("expenseAmount").value);
+ const date=document.getElementById("expenseDate").value||today();
+
+ if(!description){alert("Enter expense description.");return;}
+ if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return;}
+
+ db.expenses.unshift({
+  id:uid(),description,category,amount,date
+ });
+
+ saveData();
+ document.getElementById("expenseDescription").value="";
+ document.getElementById("expenseAmount").value="";
+ refreshAll();
+ alert("Expense saved.");
+}
+
+function deleteExpense(id){
+ if(!confirm("Delete this expense?"))return;
+ db.expenses=db.expenses.filter(e=>e.id!==id);
+ saveData();
+ refreshAll();
+}
+
+function renderExpenses(){
+ document.getElementById("expensesTable").innerHTML=db.expenses.map(e=>`
+  <tr>
+   <td>${safe(e.date)}</td>
+   <td>${safe(e.description)}</td>
+   <td>${safe(e.category)}</td>
+   <td>${money(e.amount)}</td>
+   <td><button class="btn danger" onclick="deleteExpense('${e.id}')">Delete</button></td>
+  </tr>
+ `).join("")||'<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>';
+}
+</script>
+<script>
+/* DASHBOARD */
+
+function renderDashboard(){
+ const models=db.products.length;
+ const stock=db.products.reduce((n,p)=>n+totalStock(p),0);
+ const low=db.products.filter(p=>productStatus(p)!=="good").length;
+ const confirmed=db.sales.filter(s=>s.status==="confirmed");
+ const revenue=confirmed.reduce((n,s)=>n+s.total,0);
+ const balance=db.sales.reduce((n,s)=>n+(s.total-s.paid),0);
+ const stockValue=db.products.reduce((n,p)=>n+totalStock(p)*Number(p.cost||0),0);
+ const expenses=db.expenses.reduce((n,e)=>n+e.amount,0);
+
+ document.getElementById("statModels").textContent=models;
+ document.getElementById("statStock").textContent=stock;
+ document.getElementById("statLow").textContent=low;
+ document.getElementById("statOrders").textContent=db.sales.length;
+ document.getElementById("statRevenue").textContent=money(revenue);
+ document.getElementById("statBalance").textContent=money(balance);
+ document.getElementById("statValue").textContent=money(stockValue);
+ document.getElementById("statExpenses").textContent=money(expenses);
+
+ document.getElementById("lowStockTable").innerHTML=db.products
+  .filter(p=>productStatus(p)!=="good")
+  .map(p=>`<tr>
+   <td>${safe(p.name)}</td>
+   <td>${totalStock(p)}</td>
+   <td>${p.min}</td>
+   <td><span class="status ${productStatus(p)}">${productStatus(p)}</span></td>
+  </tr>`).join("")||
+  '<tr><td colspan="4" class="empty">No low-stock products.</td></tr>';
+
+ document.getElementById("recentSalesTable").innerHTML=db.sales.slice(0,6)
+  .map(s=>`<tr>
+   <td>${safe(s.date)}</td>
+   <td>${safe(s.customer)}</td>
+   <td>${s.items.reduce((n,x)=>n+x.qty,0)}</td>
+   <td>${money(s.total)}</td>
+   <td>${safe(s.status)}</td>
+  </tr>`).join("")||
+  '<tr><td colspan="5" class="empty">No sales recorded.</td></tr>';
+
+ drawSalesChart();
+}
+
+/* SALES CHART */
+
+function drawSalesChart(){
+ const canvas=document.getElementById("salesChart");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const width=canvas.clientWidth||500;
+ const height=240;
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=width*ratio;
+ canvas.height=height*ratio;
+ ctx.scale(ratio,ratio);
+
+ const labels=[];
+ const values=[];
+ for(let i=5;i>=0;i--){
+  const d=new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth()-i);
+  const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+  labels.push(d.toLocaleString("en",{month:"short"}));
+  values.push(db.sales.filter(s=>
+   s.status==="confirmed"&&s.date.startsWith(key)
+  ).reduce((n,s)=>n+s.total,0));
+ }
+
+ const max=Math.max(...values,100);
+ const left=48,right=15,top=20,bottom=35;
+ const chartW=width-left-right;
+ const chartH=height-top-bottom;
+
+ ctx.clearRect(0,0,width,height);
+ ctx.font="11px Arial";
+ ctx.textAlign="right";
+ ctx.fillStyle="#888";
+
+ for(let i=0;i<=4;i++){
+  const y=top+chartH*i/4;
+  ctx.strokeStyle="#eee";
+  ctx.beginPath();
+  ctx.moveTo(left,y);
+  ctx.lineTo(width-right,y);
+  ctx.stroke();
+  ctx.fillText(Math.round(max*(4-i)/4).toLocaleString(),left-8,y+4);
+ }
+
+ const points=values.map((v,i)=>({
+  x:left+(i+.5)*chartW/6,
+  y:top+chartH-(v/max)*chartH
+ }));
+
+ ctx.strokeStyle="#ff8a00";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ points.forEach((p,i)=>{
+  if(i===0)ctx.moveTo(p.x,p.y);
+  else ctx.lineTo(p.x,p.y);
+ });
+ ctx.stroke();
+
+ points.forEach((p,i)=>{
+  ctx.fillStyle="#ff8a00";
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,4,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle="#777";
+  ctx.textAlign="center";
+  ctx.fillText(labels[i],p.x,height-10);
+ });
+}
+
+/* REPORTS */
+
+let reportRows=[];
+let reportHeaders=[];
+
+function generateReport(){
+ const type=document.getElementById("reportType").value;
+ const from=document.getElementById("reportFrom").value;
+ const to=document.getElementById("reportTo").value;
+ let rows=[];
+
+ const inRange=date=>(!from||date>=from)&&(!to||date<=to);
+
+ if(type==="stock"){
+  reportHeaders=["Product","Category","Warehouse 1","Warehouse 2","Total","Cost Value"];
+  rows=db.products.map(p=>[
+   p.name,p.category,getStock(p,1),getStock(p,2),
+   totalStock(p),totalStock(p)*p.cost
+  ]);
+ }
+ if(type==="low"){
+  reportHeaders=["Product","Total Stock","Minimum","Status"];
+  rows=db.products.filter(p=>productStatus(p)!=="good").map(p=>[
+   p.name,totalStock(p),p.min,productStatus(p)
+  ]);
+ }
+ if(type==="movements"){
+  reportHeaders=["Date","Product","Type","Quantity","Warehouse","Reason"];
+  rows=db.movements.filter(m=>inRange(m.date)).map(m=>[
+   m.date,m.product,m.type,m.qty,m.warehouse,m.reason
+  ]);
+ }
+ if(type==="sales"){
+  reportHeaders=["Date","Customer","Phone","Status","Total","Paid","Balance"];
+  rows=db.sales.filter(s=>inRange(s.date)).map(s=>[
+   s.date,s.customer,s.phone,s.status,s.total,s.paid,s.total-s.paid
+  ]);
+ }
+ if(type==="customers"){
+  reportHeaders=["Customer","Phone","Orders","Sales","Paid","Outstanding"];
+  rows=db.customers.map(c=>{
+   const orders=db.sales.filter(s=>s.customer.toLowerCase()===c.name.toLowerCase());
+   const total=orders.reduce((n,s)=>n+s.total,0);
+   const paid=orders.reduce((n,s)=>n+s.paid,0);
+   return [c.name,c.phone,orders.length,total,paid,total-paid];
+  });
+ }
+ if(type==="expenses"){
+  reportHeaders=["Date","Description","Category","Amount"];
+  rows=db.expenses.filter(e=>inRange(e.date)).map(e=>[
+   e.date,e.description,e.category,e.amount
+  ]);
+ }
+
+ reportRows=rows;
+ document.getElementById("reportTitle").textContent=
+  document.getElementById("reportType").selectedOptions[0].text+" Report";
+
+ document.getElementById("reportHead").innerHTML=
+  "<tr>"+reportHeaders.map(h=>`<th>${safe(h)}</th>`).join("")+"</tr>";
+
+ document.getElementById("reportBody").innerHTML=rows.map(row=>
+  "<tr>"+row.map(v=>`<td>${safe(v)}</td>`).join("")+"</tr>"
+ ).join("")||`<tr><td colspan="${reportHeaders.length}" class="empty">No records found.</td></tr>`;
+}
+
+function exportCSV(){
+ if(!reportHeaders.length)generateReport();
+ if(!reportHeaders.length){alert("Generate a report first.");return;}
+
+ const escapeCSV=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ const csv=[reportHeaders,...reportRows]
+  .map(row=>row.map(escapeCSV).join(",")).join("\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Hamza_Trading_Report.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+/* CALCULATOR */
+
+function calcInput(value){
+ const display=document.getElementById("calcDisplay");
+ if(display.value==="0"||display.value==="Error")display.value="";
+ display.value+=value;
+}
+
+function calcClear(){
+ document.getElementById("calcDisplay").value="0";
+}
+
+function calcDelete(){
+ const display=document.getElementById("calcDisplay");
+ display.value=display.value.slice(0,-1)||"0";
+}
+
+function calcEquals(){
+ const display=document.getElementById("calcDisplay");
+ const expression=display.value;
+
+ if(!/^[0-9+\-*/().\s]+$/.test(expression)){
+  display.value="Error";
+  return;
+ }
+
+ try{
+  const result=Function('"use strict";return ('+expression+')')();
+  display.value=Number.isFinite(result)?String(result):"Error";
+ }catch(e){
+  display.value="Error";
+ }
+}
+
+/* BACKUP AND RESTORE */
+
+function backupData(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="HAMZA_GENERAL_TRADING_BACKUP.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function restoreData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales)){
+    throw new Error("Invalid backup");
+   }
+
+   if(!confirm("Restore this backup? Current local app data will be replaced."))return;
+
+   db={
+    products:data.products,
+    movements:Array.isArray(data.movements)?data.movements:[],
+    sales:data.sales,
+    customers:Array.isArray(data.customers)?data.customers:[],
+    expenses:Array.isArray(data.expenses)?data.expenses:[]
+   };
+
+   saveData();
+   refreshAll();
+   alert("Backup restored successfully.");
+  }catch(e){
+   alert("Invalid backup file.");
+  }
+ };
+ reader.readAsText(file);
+ event.target.value="";
+}
+
+/* REFRESH */
+
+function refreshAll(){
+ renderDashboard();
+ renderInventory();
+ renderMovements();
+ renderSales();
+ renderCustomers();
+ renderExpenses();
+ fillProductDropdowns();
+ fillPaymentOrders();
+ renderSaleCart();
+}
+
+/* START APP */
+
+function startApp(){
+ loadData();
+
+ document.getElementById("today").textContent=
+  new Date().toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+
+ document.getElementById("saleDate").value=today();
+ document.getElementById("expenseDate").value=today();
+
+ refreshAll();
+}
+
+window.addEventListener("resize",()=>{
+ if(document.getElementById("dashboard").classList.contains("active")){
+  drawSalesChart();
+ }
+});
+
+startApp();
+</script>
+</main>
 </div>
 </body>
 </html>
