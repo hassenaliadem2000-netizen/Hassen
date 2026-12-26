@@ -2973,7 +2973,65 @@ HGT.requireManager = function () {
 
 /* SAVE OR UPDATE PRODUCT */
 
-HGT.saveProductToSupabase = async function (product) {
+
+HGT.saveProductToSupabase = async function(product) {
+  if (!HGT.requireManager()) return;
+
+  const name = String(product.name || "").trim();
+
+  if (!name) {
+    alert("Enter a pump model name.");
+    return;
+  }
+
+  try {
+    let productId = product.id || null;
+
+    // If the ID is missing, look for the existing model.
+    if (!productId) {
+      const { data: existing, error: findError } =
+        await HGT.supabase
+          .from("hgt_products")
+          .select("id")
+          .eq("name", name)
+          .maybeSingle();
+
+      if (findError) throw findError;
+      if (existing) productId = existing.id;
+    }
+
+    const values = {
+      name: name,
+      stock: Number(product.qty || 0),
+      minimum_stock: Number(product.min || 5)
+    };
+
+    let result;
+
+    if (productId) {
+      result = await HGT.supabase
+        .from("hgt_products")
+        .update(values)
+        .eq("id", productId);
+    } else {
+      result = await HGT.supabase
+        .from("hgt_products")
+        .insert(values);
+    }
+
+    if (result.error) throw result.error;
+
+    await HGT.loadSharedData();
+    alert("Pump model saved successfully!");
+    return true;
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not save product: " + error.message);
+    return false;
+  }
+};
+
   HGT.requireManager();
 
   if (!product.name || !String(product.name).trim()) {
