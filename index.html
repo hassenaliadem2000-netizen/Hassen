@@ -4,602 +4,4402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
-<title>HAMZA GENERAL TRADING</title>
+<meta name="theme-color" content="#172033">
+<title>HAMZA GENERAL TRADING V6.5</title>
+
 <style>
-:root{--bg:#f3f5f9;--panel:#fff;--navy:#172033;--navy2:#202d45;--orange:#ff8a00;--text:#202938;--muted:#7b8494;--line:#e8ebf0;--green:#16a36a;--red:#e34d59;--blue:#3978d6;--shadow:0 5px 20px rgba(20,35,60,.06)}
+:root{
+  --orange:#ff8a00;
+  --orange2:#ff9d26;
+  --navy:#172033;
+  --navy2:#202d45;
+  --bg:#f3f5f9;
+  --white:#ffffff;
+  --text:#202b3c;
+  --muted:#8490a3;
+  --border:#e8ebf1;
+  --green:#159b68;
+  --red:#e64c4c;
+  --blue:#3979dc;
+  --shadow:0 5px 22px rgba(25,35,55,.07);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:white;padding:24px 15px;overflow-y:auto;z-index:20}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 10px 28px;border-bottom:1px solid #344057;margin-bottom:22px}
-.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--orange);display:grid;place-items:center;color:#171717;font-weight:900;font-size:20px}
-.brand strong{display:block;font-size:14px;line-height:1.4}.brand small{color:#aab4c5;font-size:11px}
-.nav-label{color:#8491a6;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:12px 12px 8px}
-.nav-btn{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;margin:4px 0;border:0;border-radius:9px;color:#c5ccda;background:transparent;text-align:left;font-size:13px;font-weight:600}
-.nav-btn:hover,.nav-btn.active{background:var(--orange);color:#171717}
-.nav-icon{width:20px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:30px;padding:15px 12px;border-top:1px solid #344057;color:#aab4c5;font-size:11px;line-height:1.7}
-.main{margin-left:245px;min-height:100vh;padding:25px 30px 45px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
-.top-left{display:flex;align-items:center;gap:12px}
-.menu-btn{display:none;border:0;background:var(--navy);color:white;border-radius:8px;padding:10px 13px}
-.page-title{font-size:23px;font-weight:800;margin:0}.page-subtitle{font-size:12px;color:var(--muted);margin-top:6px}
-.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.date-label{color:var(--muted);font-size:12px;background:white;padding:11px 14px;border-radius:9px;border:1px solid var(--line)}
-.user-chip{background:var(--navy);color:white;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:bold}
-.page{display:none}.page.active{display:block}
-.welcome{background:linear-gradient(110deg,#172033,#293b59);color:white;border-radius:15px;padding:25px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.welcome h2{font-size:21px;margin:0 0 8px}.welcome p{color:#c5ccda;font-size:13px;margin:0}
-.welcome-mark{background:var(--orange);color:#171717;border-radius:12px;padding:15px 18px;font-weight:900;font-size:20px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}
-.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-name{font-size:12px;color:var(--muted);font-weight:600}
-.stat-icon{width:35px;height:35px;border-radius:10px;background:#fff1df;display:grid;place-items:center;font-size:17px}
-.stat-value{font-size:25px;font-weight:800;margin-top:15px}.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:18px;margin-bottom:20px}
-.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow);min-width:0}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-.panel-title{font-size:15px;font-weight:800;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}
-.chart-wrap{height:230px;position:relative}canvas{width:100%;height:100%}
-.alert-list{display:grid;gap:12px}
-.alert-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#fff8ef;border-radius:9px;border:1px solid #ffead0}
-.alert-item strong{font-size:12px}.alert-item small{display:block;color:var(--muted);margin-top:4px}
-.pill{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold;background:#ffe8e8;color:var(--red)}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}
-th{text-align:left;padding:12px 10px;background:#f7f8fa;color:#778194;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.btn{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}
-.btn-primary{background:var(--orange);color:#171717}.btn-dark{background:var(--navy);color:white}
-.btn-light{background:#eef1f5;color:#344054}.btn-danger{background:#ffe8e8;color:#c63845}
-.btn-success{background:#e4f7ed;color:#138454}.btn:hover{filter:brightness(.97)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.toolbar-left,.toolbar-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.field{width:100%;padding:11px 12px;border:1px solid #dce1e8;border-radius:8px;background:white;color:var(--text);outline:none;font-size:13px}
-.field:focus{border-color:var(--orange)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:14px}
-.form-group label{display:block;font-size:11px;color:#657084;font-weight:700;margin-bottom:7px}
-.form-group.full{grid-column:1/-1}.section-gap{margin-top:18px}
-.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
-.status-good,.status-done{background:#e5f7ed;color:#138454}
-.status-low,.status-pending{background:#fff0df;color:#bd6900}
-.action-row{display:flex;gap:6px;flex-wrap:wrap}.hidden{display:none!important}
-.footer-note{text-align:center;color:#9aa2af;font-size:10px;margin-top:30px}
-.inline-edit{cursor:pointer;border-bottom:1px dashed var(--orange);padding:3px;display:inline-block}
-.inline-edit:hover{background:#fff1df;border-radius:4px}
-.notification-btn{position:relative}
-.notification-count{background:#e34d59;color:white;border-radius:20px;padding:3px 6px;font-size:10px;margin-left:3px}
-.notification-row{padding:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
-.notification-row.unread{background:#fff8ef}
-.notification-row strong{font-size:12px}.notification-row small{display:block;color:var(--muted);margin-top:5px}
-@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:17px 14px 35px}.menu-btn{display:block}.page-title{font-size:19px}.date-label{display:none}.content-grid{grid-template-columns:1fr}.welcome{padding:19px}.welcome h2{font-size:18px}.stats-grid{gap:10px}.stat-card{padding:14px}.stat-value{font-size:21px}}
-@media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}
-@media print{.sidebar,.topbar,.toolbar button,.btn,.menu-btn{display:none!important}.main{margin:0;padding:0}.panel{box-shadow:none}}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;
+  background:var(--navy);
+  color:white;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  display:flex;
+  flex-direction:column;
+  z-index:50;
+  transition:.25s;
+}
+.brand{
+  padding:25px 20px;
+  border-bottom:1px solid #ffffff17;
+}
+.brand-logo{
+  width:43px;height:43px;
+  border-radius:12px;
+  background:var(--orange);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  font-weight:900;
+  color:white;
+  margin-right:10px;
+}
+.brand-name{
+  display:inline-block;
+  vertical-align:middle;
+  font-size:16px;
+  font-weight:900;
+  line-height:1.4;
+}
+.brand-name small{
+  display:block;
+  color:#aeb9cb;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.nav-label{
+  padding:22px 20px 8px;
+  color:#8794aa;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+.nav{
+  padding:0 12px;
+  overflow-y:auto;
+}
+.nav button{
+  width:100%;
+  padding:13px 14px;
+  margin:3px 0;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border:0;
+  border-radius:9px;
+  color:#c5cede;
+  background:transparent;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+}
+.nav button:hover,
+.nav button.active{
+  background:var(--orange);
+  color:white;
+}
+.nav-icon{
+  width:21px;
+  text-align:center;
+  font-size:17px;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  padding:17px;
+  border-top:1px solid #ffffff17;
+  color:#9ba8bb;
+  font-size:11px;
+}
+.main{
+  margin-left:255px;
+  width:calc(100% - 255px);
+  min-width:0;
+}
+.topbar{
+  height:72px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.top-left,.top-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.menu-btn{
+  border:0;
+  background:#f1f3f7;
+  border-radius:9px;
+  width:39px;height:39px;
+  font-size:19px;
+}
+.page-heading{font-weight:800;font-size:17px}
+.page-subtitle{font-size:11px;color:var(--muted);margin-top:4px}
+.user-pill{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:#f4f6f9;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+}
+.user-avatar{
+  width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--orange);
+  color:white;border-radius:50%;
+  font-weight:bold;
+}
+.content{padding:25px 28px 45px}
+.section{display:none}
+.section.active{display:block}
+.section-title{
+  font-size:22px;
+  font-weight:900;
+  margin:0 0 7px;
+}
+.section-desc{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:23px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+.card-title{
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:16px;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:22px;
+}
+.stat-card{
+  background:white;
+  padding:19px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.stat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+}
+.stat-icon{
+  width:37px;height:37px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff1df;
+  font-size:18px;
+}
+.stat-number{
+  font-size:25px;
+  font-weight:900;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+.stat-foot{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:17px;
+  margin-bottom:20px;
+}
+.chart-placeholder{
+  min-height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:12px;
+  background:linear-gradient(180deg,#fff,#fafbfe);
+  border-radius:10px;
+}
+.quick-actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.quick-action{
+  border:1px solid var(--border);
+  background:white;
+  padding:16px 10px;
+  border-radius:11px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--text);
+}
+.quick-action span{
+  display:block;
+  font-size:22px;
+  margin-bottom:8px;
+}
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  background:var(--orange);
+  color:white;
+  font-weight:800;
+  font-size:12px;
+}
+.btn:hover{background:#e77b00}
+.btn-secondary{
+  background:#edf0f5;color:var(--text);
+}
+.btn-danger{background:var(--red)}
+.btn-success{background:var(--green)}
+.btn-small{padding:7px 10px;font-size:11px}
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:17px;
+}
+.toolbar-left,.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-bottom:14px;
+}
+.field label{
+  font-size:11px;
+  font-weight:800;
+  color:#536075;
+}
+.field input,.field select,.field textarea,
+.search-input{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #dfe4ec;
+  border-radius:8px;
+  background:white;
+  outline:none;
+  color:var(--text);
+  font-size:12px;
+}
+.field input:focus,.field select:focus,
+.field textarea:focus,.search-input:focus{
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px #ff8a0018;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 14px;
+}
+.table-wrap{
+  overflow-x:auto;
+  width:100%;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap;
+  font-size:12px;
+}
+th{
+  text-align:left;
+  color:#778398;
+  background:#f7f8fb;
+  padding:13px 12px;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+td{
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+}
+.empty-state{
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.badge-status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  background:#edf0f5;
+}
+.badge-green{background:#e3f7ed;color:#128451}
+.badge-red{background:#ffe8e8;color:#c83d3d}
+.badge-orange{background:#fff1df;color:#b76a00}
+.badge-blue{background:#e7f0ff;color:#2868c6}
+.notice{
+  padding:13px 15px;
+  border-radius:9px;
+  background:#fff5e8;
+  color:#94601a;
+  font-size:11px;
+  margin-bottom:15px;
+}
+.mobile-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:40;
+}
+.mobile-overlay.show{display:block}
+@media(max-width:1050px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;width:100%}
+  .topbar{padding:0 14px;height:64px}
+  .content{padding:18px 14px 35px}
+  .dashboard-grid{grid-template-columns:1fr}
+  .stats-grid{gap:10px}
+  .stat-card{padding:14px}
+  .stat-number{font-size:21px}
+  .user-pill{padding:5px}
+  .user-pill .user-name{display:none}
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .quick-actions{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-icon">H</div><div><strong>HAMZA GENERAL<br>TRADING</strong><small>INVENTORY MANAGEMENT</small></div></div>
+  <div class="brand">
+    <span class="brand-logo">H</span>
+    <span class="brand-name">
+      HAMZA GENERAL
+      <small>TRADING MANAGEMENT</small>
+    </span>
+  </div>
+
   <div class="nav-label">MAIN MENU</div>
-  <button class="nav-btn active" onclick="showPage('dashboard',this)"><span class="nav-icon">▦</span>Dashboard</button>
-  <button class="nav-btn" onclick="showPage('inventory',this)"><span class="nav-icon">▤</span>Inventory</button>
-  <button class="nav-btn" onclick="showPage('movement',this)"><span class="nav-icon">⇄</span>Stock In / Out</button>
-  <button class="nav-btn" onclick="showPage('sales',this)"><span class="nav-icon">🛒</span>Sales & Orders</button>
-  <button class="nav-btn" onclick="showPage('customers',this)"><span class="nav-icon">♙</span>Customers</button>
-  <div class="nav-label">MANAGEMENT</div>
-  <button class="nav-btn" onclick="showPage('reports',this)"><span class="nav-icon">▥</span>Reports</button>
-  <button class="nav-btn" onclick="showPage('calculator',this)"><span class="nav-icon">＋</span>Calculator</button>
-  <button class="nav-btn" onclick="showPage('settings',this)"><span class="nav-icon">⚙</span>Settings & Backup</button>
-  <div class="sidebar-bottom">HAMZA GENERAL TRADING<br>Business Inventory System<br>Version 5.1</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">
+      <span class="nav-icon">▦</span> Dashboard
+    </button>
+    <button data-page="inventory">
+      <span class="nav-icon">▣</span> Inventory
+    </button>
+    <button data-page="stock">
+      <span class="nav-icon">⇅</span> Stock In / Out
+    </button>
+    <button data-page="sales">
+      <span class="nav-icon">🛒</span> Sales & Orders
+    </button>
+    <button data-page="customers">
+      <span class="nav-icon">♙</span> Customers
+    </button>
+
+    <div class="nav-label">BUSINESS</div>
+    <button data-page="stores">
+      <span class="nav-icon">🏬</span> Stores
+    </button>
+    <button data-page="reports">
+      <span class="nav-icon">▤</span> Reports
+    </button>
+    <button data-page="calculator">
+      <span class="nav-icon">＋</span> Calculator
+    </button>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <button data-page="notifications">
+      <span class="nav-icon">♢</span> Notifications
+      <span id="notificationCount"></span>
+    </button>
+    <button data-page="settings">
+      <span class="nav-icon">⚙</span> Settings & Backup
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    HAMZA GENERAL TRADING<br>
+    <strong style="color:#ff9d26">VERSION 6.5</strong>
+  </div>
 </aside>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
 <main class="main">
-<header class="topbar">
-  <div class="top-left"><button class="menu-btn" onclick="toggleSidebar()">☰</button><div><h1 class="page-title" id="pageTitle">Dashboard</h1><div class="page-subtitle" id="pageSubtitle">Business overview and performance</div></div></div>
-  <div class="top-right">
-    <div class="date-label" id="todayDate"></div>
-    <button class="btn btn-dark notification-btn" onclick="toggleNotifications()">🔔 Notifications <span class="notification-count" id="notificationCount">0</span></button>
-    <div class="user-chip">MANAGER</div>
-  </div>
-</header>
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div>
+        <div class="page-heading" id="pageHeading">Dashboard</div>
+        <div class="page-subtitle">HAMZA GENERAL TRADING V6.5</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="user-pill">
+        <span class="user-avatar" id="userAvatar">H</span>
+        <span class="user-name" id="userDisplay">Connecting...</span>
+      </div>
+    </div>
+  </header>
 
-<div class="panel hidden" id="notificationPanel" style="margin-bottom:20px">
-  <div class="panel-head"><div><h3 class="panel-title">Manager Notifications</h3><div class="panel-sub">Low stock and confirmed sale alerts</div></div><div class="action-row"><button class="btn btn-light" onclick="markAllNotificationsRead()">Mark all read</button><button class="btn btn-light" onclick="toggleNotifications()">Close</button></div></div>
-  <div id="notificationRows"></div>
-</div>
+  <div class="content">
 
-<section class="page active" id="dashboard">
-  <div class="welcome"><div><h2>Welcome to HAMZA GENERAL TRADING</h2><p>Manage your pumps, stock, sales and customers in one place.</p></div><div class="welcome-mark">HGT</div></div>
-  <div class="stats-grid">
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Pump Models</span><span class="stat-icon">▤</span></div><div class="stat-value" id="dashModels">0</div><div class="stat-note">Different products</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Total Stock</span><span class="stat-icon">📦</span></div><div class="stat-value" id="dashStock">0</div><div class="stat-note">Units available</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Low Stock</span><span class="stat-icon">⚠️</span></div><div class="stat-value" id="dashLow">0</div><div class="stat-note">Need attention</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Total Orders</span><span class="stat-icon">🛒</span></div><div class="stat-value" id="dashOrders">0</div><div class="stat-note">All recorded orders</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Stock Cost Value</span><span class="stat-icon">💰</span></div><div class="stat-value" id="dashValue">0</div><div class="stat-note">Estimated stock cost</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Confirmed Sales</span><span class="stat-icon">📈</span></div><div class="stat-value" id="dashRevenue">0</div><div class="stat-note">Total confirmed sale value</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Outstanding</span><span class="stat-icon">🧾</span></div><div class="stat-value" id="dashDue">0</div><div class="stat-note">Unpaid order balances</div></div>
-    <div class="stat-card"><div class="stat-top"><span class="stat-name">Customers</span><span class="stat-icon">♙</span></div><div class="stat-value" id="dashCustomers">0</div><div class="stat-note">Unique customers</div></div>
-  </div>
-  <div class="content-grid">
-    <div class="panel"><div class="panel-head"><div><h3 class="panel-title">Sales Performance</h3><div class="panel-sub">Monthly confirmed sales</div></div><span class="status status-good">OVERVIEW</span></div><div class="chart-wrap"><canvas id="salesChart"></canvas></div></div>
-    <div class="panel"><div class="panel-head"><div><h3 class="panel-title">Low Stock Alerts</h3><div class="panel-sub">Products that need restocking</div></div><button class="btn btn-light" onclick="showPage('inventory')">View all</button></div><div class="alert-list" id="lowStockList"></div></div>
-  </div>
-  <div class="panel"><div class="panel-head"><div><h3 class="panel-title">Recent Orders</h3><div class="panel-sub">Latest customer orders and sales</div></div><button class="btn btn-primary" onclick="showPage('sales')">View Orders</button></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Product</th><th>Quantity</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
-</section>
+    <!-- DASHBOARD -->
+    <section class="section active" id="page-dashboard">
+      <h1 class="section-title">Business Dashboard</h1>
+      <p class="section-desc">Your business overview at a glance.</p>
 
-<section class="page" id="inventory">
-  <div class="panel"><div class="toolbar"><div><h3 class="panel-title">Pump Inventory</h3><div class="panel-sub">Tap a product value to edit it directly.</div></div><button class="btn btn-primary" onclick="openProductForm()">+ Add Product</button></div>
-    <div class="toolbar"><div class="toolbar-left"><input class="field" id="inventorySearch" placeholder="Search pump model..." oninput="renderInventory()" style="max-width:250px"></div><div class="toolbar-right"><button class="btn btn-light" onclick="exportInventory()">Export CSV</button></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Model</th><th>Category</th><th>Stock</th><th>Minimum</th><th>Cost</th><th>Selling Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
-  </div>
-  <div class="panel section-gap hidden" id="productFormPanel"><div class="panel-head"><h3 class="panel-title" id="productFormTitle">Add Pump Model</h3><button class="btn btn-light" onclick="closeProductForm()">Close</button></div>
-    <form onsubmit="saveProduct(event)"><input type="hidden" id="productId"><div class="form-grid">
-      <div class="form-group"><label>Product Model *</label><input class="field" id="productName" required placeholder="Example: ACM 75"></div>
-      <div class="form-group"><label>Category</label><select class="field" id="productCategory"><option>LEO PUMPS</option><option>ALUMINUM PUMPS</option><option>SILICON ACCESSORIES</option><option>OTHER</option></select></div>
-      <div class="form-group"><label>Quantity *</label><input class="field" id="productQty" type="number" min="0" required value="0"></div>
-      <div class="form-group"><label>Minimum Stock</label><input class="field" id="productMin" type="number" min="0" value="5"></div>
-      <div class="form-group"><label>Cost Price (ETB)</label><input class="field" id="productCost" type="number" min="0" step="0.01" value="0"></div>
-      <div class="form-group"><label>Selling Price (ETB)</label><input class="field" id="productPrice" type="number" min="0" step="0.01" value="0"></div>
-    </div><button class="btn btn-primary" type="submit">Save Product</button> <button class="btn btn-light" type="button" onclick="closeProductForm()">Cancel</button></form>
-  </div>
-</section>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">PUMP MODELS</span>
+            <span class="stat-icon">⚙️</span>
+          </div>
+          <div class="stat-number" id="statModels">0</div>
+          <div class="stat-foot">Registered products</div>
+        </div>
 
-<section class="page" id="movement">
-  <div class="content-grid"><div class="panel"><h3 class="panel-title">Record Stock In / Out</h3><div class="panel-sub">Record received or issued stock</div>
-    <form onsubmit="saveMovement(event)" class="section-gap"><div class="form-group"><label>Product *</label><select class="field" id="moveProduct" required></select></div>
-      <div class="form-grid section-gap"><div class="form-group"><label>Movement Type</label><select class="field" id="moveType"><option value="in">Stock In</option><option value="out">Stock Out</option></select></div><div class="form-group"><label>Quantity *</label><input class="field" id="moveQty" type="number" min="1" required></div></div>
-      <div class="form-group section-gap"><label>Reason / Reference</label><input class="field" id="moveReason" placeholder="Supplier, damaged, transfer..."></div><button class="btn btn-primary section-gap" type="submit">Save Movement</button>
-    </form></div>
-    <div class="panel"><h3 class="panel-title">Stock Summary</h3><div class="stat-value" id="movementTotal">0</div><div class="stat-note">Current total units</div><div class="section-gap"><strong>Important</strong><p class="panel-sub">Stock In increases available quantity. Stock Out decreases it.</p></div></div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">TOTAL STOCK</span>
+            <span class="stat-icon">📦</span>
+          </div>
+          <div class="stat-number" id="statStock">0</div>
+          <div class="stat-foot">Units available</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">LOW STOCK</span>
+            <span class="stat-icon">⚠️</span>
+          </div>
+          <div class="stat-number" id="statLow">0</div>
+          <div class="stat-foot">Need attention</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">TOTAL ORDERS</span>
+            <span class="stat-icon">🧾</span>
+          </div>
+          <div class="stat-number" id="statOrders">0</div>
+          <div class="stat-foot">Recorded orders</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-title">Sales Overview</div>
+          <div class="chart-placeholder" id="salesChart">
+            Sales chart will appear here.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Business Summary</div>
+          <div class="stat-foot">Outstanding Balance</div>
+          <div class="stat-number" id="statBalance">0.00</div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:17px 0">
+          <div class="stat-foot">Stock Cost Value</div>
+          <div class="stat-number" id="statStockValue">0.00</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">Quick Actions</div>
+        <div class="quick-actions">
+          <button class="quick-action" data-goto="inventory">
+            <span>📦</span>Add Product
+          </button>
+          <button class="quick-action" data-goto="stock">
+            <span>⇅</span>Stock Movement
+          </button>
+          <button class="quick-action" data-goto="sales">
+            <span>🧾</span>New Order
+          </button>
+          <button class="quick-action" data-goto="customers">
+            <span>♙</span>Customers
+          </button>
+          <button class="quick-action" data-goto="reports">
+            <span>📊</span>Reports
+          </button>
+          <button class="quick-action" data-goto="calculator">
+            <span>🧮</span>Calculator
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-title">Recent Orders</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrders">
+                <tr><td colspan="4" class="empty-state">
+                  Orders will appear here.
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Low Stock Alerts</div>
+          <div id="lowStockList" class="empty-state">
+            Stock alerts will appear here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER SECTIONS: PARTS 2-8 WILL COMPLETE THESE -->
+    <section class="section" id="page-inventory">
+      <h1 class="section-title">Inventory</h1>
+      <p class="section-desc">Manage pump models, quantities and prices.</p>
+      <div id="inventoryContent"></div>
+    </section>
+
+    <section class="section" id="page-stock">
+      <h1 class="section-title">Stock In / Out</h1>
+      <p class="section-desc">Record received and issued stock.</p>
+      <div id="stockContent"></div>
+    </section>
+
+    <section class="section" id="page-sales">
+      <h1 class="section-title">Sales & Orders</h1>
+      <p class="section-desc">Create orders, confirm sales and record payments.</p>
+      <div id="salesContent"></div>
+    </section>
+
+    <section class="section" id="page-customers">
+      <h1 class="section-title">Customers</h1>
+      <p class="section-desc">Customer information and purchase history.</p>
+      <div id="customersContent"></div>
+    </section>
+
+    <section class="section" id="page-stores">
+      <h1 class="section-title">Stores</h1>
+      <p class="section-desc">Hamida Store, Work Store and Domethan Store.</p>
+      <div id="storesContent"></div>
+    </section>
+
+    <section class="section" id="page-reports">
+      <h1 class="section-title">Reports</h1>
+      <p class="section-desc">Business, stock, sales and payment reports.</p>
+      <div id="reportsContent"></div>
+    </section>
+
+    <section class="section" id="page-calculator">
+      <h1 class="section-title">Calculator</h1>
+      <p class="section-desc">Business calculations.</p>
+      <div id="calculatorContent"></div>
+    </section>
+
+    <section class="section" id="page-notifications">
+      <h1 class="section-title">Notifications</h1>
+      <p class="section-desc">Sales alerts and stock notifications.</p>
+      <div id="notificationsContent"></div>
+    </section>
+
+    <section class="section" id="page-settings">
+      <h1 class="section-title">Settings & Backup</h1>
+      <p class="section-desc">Account, backup and application settings.</p>
+      <div id="settingsContent"></div>
+    </section>
+
+    <!-- NEXT PARTS WILL BE INSERTED HERE -->
+
   </div>
-  <div class="panel section-gap"><div class="panel-head"><h3 class="panel-title">Movement History</h3></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Reason</th></tr></thead><tbody id="movementRows"></tbody></table></div></div>
-</section>
-
-<section class="page" id="sales">
-  <div class="panel"><div class="panel-head"><div><h3 class="panel-title">Sales & Customer Orders</h3><div class="panel-sub">Create orders and confirm sales</div></div><button class="btn btn-primary" onclick="openOrderForm()">+ New Order</button></div>
-    <div class="toolbar"><input class="field" id="orderSearch" placeholder="Search customer or order..." oninput="renderOrders()" style="max-width:260px"><button class="btn btn-light" onclick="exportOrders()">Export CSV</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orderRows"></tbody></table></div>
-  </div>
-  <div class="panel section-gap hidden" id="orderFormPanel"><div class="panel-head"><h3 class="panel-title">Create Customer Order</h3><button class="btn btn-light" onclick="closeOrderForm()">Close</button></div>
-    <form onsubmit="saveOrder(event)"><div class="form-grid">
-      <div class="form-group"><label>Customer Name *</label><input class="field" id="orderCustomer" required></div><div class="form-group"><label>Phone Number</label><input class="field" id="orderPhone"></div>
-      <div class="form-group"><label>Order Date</label><input class="field" id="orderDate" type="date" required></div><div class="form-group"><label>Initial Payment (ETB)</label><input class="field" id="orderPaid" type="number" min="0" step="0.01" value="0"></div>
-    </div><div class="panel-head section-gap"><h3 class="panel-title">Order Items</h3><button type="button" class="btn btn-light" onclick="addOrderItem()">+ Add Item</button></div>
-    <div id="orderItems"></div><div class="form-group section-gap"><label>Notes</label><textarea class="field" id="orderNotes" rows="2"></textarea></div>
-    <button class="btn btn-primary section-gap" type="submit">Save Order</button> <button class="btn btn-light" type="button" onclick="closeOrderForm()">Cancel</button></form>
-  </div>
-</section>
-
-<section class="page" id="customers"><div class="panel"><div class="panel-head"><div><h3 class="panel-title">Customer Overview</h3><div class="panel-sub">Customers from recorded orders</div></div></div>
-  <input class="field" id="customerSearch" placeholder="Search customers..." oninput="renderCustomers()" style="max-width:260px;margin-bottom:15px">
-  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Confirmed Sales</th><th>Total Paid</th><th>Outstanding</th></tr></thead><tbody id="customerRows"></tbody></table></div>
-</div></section>
-
-<section class="page" id="reports"><div class="panel"><h3 class="panel-title">Business Reports</h3>
-  <div class="toolbar section-gap"><select class="field" id="reportType" style="max-width:240px"><option value="stock">Current Stock</option><option value="low">Low Stock</option><option value="sales">Confirmed Sales</option><option value="movement">Stock Movements</option></select>
-  <div class="toolbar-right"><button class="btn btn-dark" onclick="generateReport()">Generate</button><button class="btn btn-light" onclick="window.print()">Print / PDF</button></div></div><div id="reportOutput" class="section-gap"></div>
-</div></section>
-
-<section class="page" id="calculator"><div class="panel" style="max-width:430px"><h3 class="panel-title">Business Calculator</h3>
-  <input class="field section-gap" id="calcDisplay" value="0" readonly style="font-size:26px;text-align:right;font-weight:bold">
-  <div class="stats-grid section-gap" style="grid-template-columns:repeat(4,1fr)">
-    <button class="btn btn-light" onclick="calcClear()">C</button><button class="btn btn-light" onclick="calcAdd('(')">(</button><button class="btn btn-light" onclick="calcAdd(')')">)</button><button class="btn btn-primary" onclick="calcAdd('/')">÷</button>
-    <button class="btn btn-light" onclick="calcAdd('7')">7</button><button class="btn btn-light" onclick="calcAdd('8')">8</button><button class="btn btn-light" onclick="calcAdd('9')">9</button><button class="btn btn-primary" onclick="calcAdd('*')">×</button>
-    <button class="btn btn-light" onclick="calcAdd('4')">4</button><button class="btn btn-light" onclick="calcAdd('5')">5</button><button class="btn btn-light" onclick="calcAdd('6')">6</button><button class="btn btn-primary" onclick="calcAdd('-')">−</button>
-    <button class="btn btn-light" onclick="calcAdd('1')">1</button><button class="btn btn-light" onclick="calcAdd('2')">2</button><button class="btn btn-light" onclick="calcAdd('3')">3</button><button class="btn btn-primary" onclick="calcAdd('+')">+</button>
-    <button class="btn btn-light" onclick="calcAdd('0')">0</button><button class="btn btn-light" onclick="calcAdd('.')">.</button><button class="btn btn-light" onclick="calcBack()">⌫</button><button class="btn btn-success" onclick="calcEqual()">=</button>
-  </div>
-</div></section>
-
-<section class="page" id="settings"><div class="panel"><h3 class="panel-title">Settings & Data Backup</h3><p class="panel-sub">Keep a backup of your business records regularly.</p>
-  <div class="toolbar section-gap"><button class="btn btn-primary" onclick="backupData()">Download Backup</button><label class="btn btn-light">Restore Backup<input type="file" accept=".json,application/json" onchange="restoreData(event)" hidden></label></div>
-  <div class="section-gap"><strong>Data storage information</strong><p class="panel-sub">This version stores data in this browser on this device. It does not automatically sync with other phones or computers. Download backups regularly and keep them safe.</p></div>
-</div></section>
-<div class="footer-note">HAMZA GENERAL TRADING · Inventory Management</div>
 </main>
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-"use strict";
-const DB_KEY="hamza_general_trading_v5";
-let db={products:[],movements:[],orders:[],notifications:[]};
+/* HAMZA GENERAL TRADING V6.5
+   PART 2: DASHBOARD AND NAVIGATION
+*/
 
-function loadDB(){
-  try{
-    const saved=localStorage.getItem(DB_KEY);
-    if(saved){
-      const parsed=JSON.parse(saved);
-      db={
-        products:Array.isArray(parsed.products)?parsed.products:[],
-        movements:Array.isArray(parsed.movements)?parsed.movements:[],
-        orders:Array.isArray(parsed.orders)?parsed.orders:[],
-        notifications:Array.isArray(parsed.notifications)?parsed.notifications:[]
-      };
-    }
-  }catch(e){alert("Could not read saved data. Do not clear browser data.");}
-}
-function saveDB(){
-  try{localStorage.setItem(DB_KEY,JSON.stringify(db));}
-  catch(e){alert("Storage is full or unavailable. Download a backup.");}
-}
-const $=id=>document.getElementById(id);
-const money=n=>"ETB "+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
-const today=()=>new Date().toISOString().slice(0,10);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function totalStock(){return db.products.reduce((s,p)=>s+Number(p.qty||0),0)}
-function productById(id){return db.products.find(p=>p.id===id)}
-function orderTotal(o){return(o.items||[]).reduce((s,i)=>s+Number(i.qty||0)*Number(i.price||0),0)}
-function orderBalance(o){return Math.max(0,orderTotal(o)-Number(o.paid||0))}
-function confirmedOrders(){return db.orders.filter(o=>o.status==="Confirmed")}
-function uniqueCustomers(){return[...new Set(db.orders.map(o=>(o.customer||"").trim().toLowerCase()).filter(Boolean))]}
+window.HGT = window.HGT || {};
 
-/* MANAGER NOTIFICATIONS */
-function pushNotification(title,message,type){
-  db.notifications.unshift({id:uid(),title,message,type,date:new Date().toLocaleString(),read:false});
-  saveDB();
-  renderNotifications();
-}
-function checkLowStockNotifications(){
-  let changed=false;
-  db.products.forEach(p=>{
-    const low=Number(p.qty||0)<=Number(p.min||0);
-    if(low&&!p.lowNotified){
-      db.notifications.unshift({
-        id:uid(),title:"⚠️ LOW STOCK ALERT",
-        message:p.name+" has only "+p.qty+" units left. Minimum stock: "+p.min,
-        type:"low",date:new Date().toLocaleString(),read:false
-      });
-      p.lowNotified=true;
-      changed=true;
-    }else if(!low&&p.lowNotified){
-      p.lowNotified=false;
-      changed=true;
-    }
+HGT.db = HGT.db || {
+  products: [],
+  orders: [],
+  customers: [],
+  payments: [],
+  sales: [],
+  purchases: [],
+  movements: [],
+  notifications: []
+};
+
+HGT.currentPage = "dashboard";
+HGT.salesChart = null;
+
+HGT.money = function(value) {
+  return Number(value || 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
   });
-  if(changed)saveDB();
-  renderNotifications();
-}
-function renderNotifications(){
-  const unread=db.notifications.filter(n=>!n.read).length;
-  $("notificationCount").textContent=unread;
-  $("notificationRows").innerHTML=db.notifications.length
-    ?db.notifications.map(n=>`<div class="notification-row ${n.read?"":"unread"}"><div><strong>${safe(n.title)}</strong><small>${safe(n.message)}</small><small>${safe(n.date)}</small></div><span class="status ${n.read?"status-good":"status-low"}">${n.read?"READ":"NEW"}</span></div>`).join("")
-    :'<div class="empty">No notifications yet.</div>';
-}
-function toggleNotifications(){
-  $("notificationPanel").classList.toggle("hidden");
-  renderNotifications();
-}
-function markAllNotificationsRead(){
-  db.notifications.forEach(n=>n.read=true);
-  saveDB();renderNotifications();
-}
+};
 
-/* NAVIGATION */
-function toggleSidebar(){$("sidebar").classList.toggle("open")}
-function showPage(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  if($(id))$(id).classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
-  else{
-    const match=[...document.querySelectorAll(".nav-btn")].find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
-    if(match)match.classList.add("active");
-  }
-  const titles={
-    dashboard:["Dashboard","Business overview and performance"],
-    inventory:["Inventory","Manage your pump models and stock"],
-    movement:["Stock In / Out","Record stock received and issued"],
-    sales:["Sales & Orders","Manage customer orders and payments"],
-    customers:["Customers","Customer purchase and payment overview"],
-    reports:["Reports","Business performance and stock reports"],
-    calculator:["Calculator","Calculate prices and totals"],
-    settings:["Settings & Backup","Protect your business records"]
+HGT.escape = function(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(c) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c];
+  });
+};
+
+HGT.go = function(page) {
+  const section = document.getElementById("page-" + page);
+  if (!section) return;
+
+  document.querySelectorAll(".section").forEach(function(el) {
+    el.classList.remove("active");
+  });
+
+  section.classList.add("active");
+
+  document.querySelectorAll(".nav button[data-page]").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  const names = {
+    dashboard:"Dashboard",
+    inventory:"Inventory",
+    stock:"Stock In / Out",
+    sales:"Sales & Orders",
+    customers:"Customers",
+    stores:"Stores",
+    reports:"Reports",
+    calculator:"Calculator",
+    notifications:"Notifications",
+    settings:"Settings & Backup"
   };
-  $("pageTitle").textContent=titles[id]?.[0]||"Dashboard";
-  $("pageSubtitle").textContent=titles[id]?.[1]||"";
-  $("sidebar").classList.remove("open");refreshAll();
-}
 
-/* DASHBOARD */
-function renderDashboard(){
-  const low=db.products.filter(p=>Number(p.qty||0)<=Number(p.min||0));
-  const revenue=confirmedOrders().reduce((s,o)=>s+orderTotal(o),0);
-  const due=db.orders.reduce((s,o)=>s+orderBalance(o),0);
-  const stockValue=db.products.reduce((s,p)=>s+Number(p.qty||0)*Number(p.cost||0),0);
-  $("dashModels").textContent=db.products.length;
-  $("dashStock").textContent=totalStock().toLocaleString();
-  $("dashLow").textContent=low.length;
-  $("dashOrders").textContent=db.orders.length;
-  $("dashValue").textContent=money(stockValue);
-  $("dashRevenue").textContent=money(revenue);
-  $("dashDue").textContent=money(due);
-  $("dashCustomers").textContent=uniqueCustomers().length;
-  $("lowStockList").innerHTML=low.length?low.slice(0,6).map(p=>`<div class="alert-item"><div><strong>${safe(p.name)}</strong><small>Available: ${Number(p.qty||0)} · Minimum: ${Number(p.min||0)}</small></div><span class="pill">LOW STOCK</span></div>`).join(""):'<div class="empty">All products have sufficient stock.</div>';
-  const recent=[...db.orders].sort((a,b)=>(b.created||"").localeCompare(a.created||"")).slice(0,7);
-  $("recentOrders").innerHTML=recent.length?recent.map(o=>`<tr><td>${safe(o.customer)}</td><td>${safe((o.items||[]).map(i=>i.name).join(", "))}</td><td>${(o.items||[]).reduce((s,i)=>s+Number(i.qty||0),0)}</td><td>${money(orderTotal(o))}</td><td><span class="status ${o.status==="Confirmed"?"status-done":"status-pending"}">${safe(o.status)}</span></td><td>${safe(o.date||"")}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No orders yet.</td></tr>';
-  drawSalesChart();
-}
-function drawSalesChart(){
-  const canvas=$("salesChart");if(!canvas)return;
-  const ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect();
-  const width=Math.max(280,rect.width),height=230,ratio=window.devicePixelRatio||1;
-  canvas.width=width*ratio;canvas.height=height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
-  const months=[],now=new Date();
-  for(let i=5;i>=0;i--){
-    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
-    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
-    const label=d.toLocaleDateString("en",{month:"short"});
-    const value=confirmedOrders().filter(o=>(o.date||"").startsWith(key)).reduce((s,o)=>s+orderTotal(o),0);
-    months.push({label,value});
+  document.getElementById("pageHeading").textContent =
+    names[page] || "HAMZA GENERAL TRADING";
+
+  HGT.currentPage = page;
+
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("mobileOverlay").classList.remove("show");
+
+  if (page === "dashboard") HGT.renderDashboard();
+  if (typeof HGT.onPageChange === "function") {
+    HGT.onPageChange(page);
   }
-  const max=Math.max(1,...months.map(m=>m.value)),left=45,right=12,top=15,bottom=32,chartW=width-left-right,chartH=height-top-bottom;
-  ctx.font="10px Arial";ctx.fillStyle="#8490a0";ctx.strokeStyle="#edf0f4";
-  for(let i=0;i<=4;i++){const y=top+chartH*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(width-right,y);ctx.stroke();ctx.textAlign="right";const val=max*(1-i/4);ctx.fillText(val>=1000?(val/1000).toFixed(0)+"k":val.toFixed(0),left-7,y+3)}
-  const step=chartW/months.length;
-  months.forEach((m,i)=>{const barW=Math.min(34,step*.52),x=left+i*step+(step-barW)/2,barH=m.value/max*(chartH-5),y=top+chartH-barH;ctx.fillStyle="#ff8a00";ctx.beginPath();ctx.roundRect(x,y,barW,Math.max(2,barH),5);ctx.fill();ctx.fillStyle="#778194";ctx.textAlign="center";ctx.fillText(m.label,x+barW/2,height-10)});
-}
+};
 
-/* INVENTORY */
-function openProductForm(id){
-  $("productFormPanel").classList.remove("hidden");
-  $("productFormTitle").textContent=id?"Edit Pump Model":"Add Pump Model";
-  const p=id?productById(id):null;
-  $("productId").value=p?.id||"";$("productName").value=p?.name||"";
-  $("productCategory").value=p?.category||"LEO PUMPS";$("productQty").value=p?.qty??0;
-  $("productMin").value=p?.min??5;$("productCost").value=p?.cost??0;$("productPrice").value=p?.price??0;
-  $("productFormPanel").scrollIntoView({behavior:"smooth"});
-}
-function closeProductForm(){$("productFormPanel").classList.add("hidden")}
-function saveProduct(event){
-  event.preventDefault();
-  const id=$("productId").value,name=$("productName").value.trim();
-  if(!name)return alert("Enter a product model.");
-  if(db.products.some(p=>p.name.toLowerCase()===name.toLowerCase()&&p.id!==id))return alert("This product model already exists.");
-  const data={id:id||uid(),name,category:$("productCategory").value,qty:Number($("productQty").value),min:Number($("productMin").value),cost:Number($("productCost").value),price:Number($("productPrice").value)};
-  if(id){const index=db.products.findIndex(p=>p.id===id);if(index>=0)db.products[index]={...db.products[index],...data}}
-  else db.products.push(data);
-  checkLowStockNotifications();saveDB();closeProductForm();refreshAll();alert("Product saved successfully.");
-}
-function editProduct(id){openProductForm(id)}
-function deleteProduct(id){
-  const p=productById(id);if(!p)return;
-  if(db.orders.some(o=>(o.items||[]).some(i=>i.productId===id))){if(!confirm("This product appears in order records. Delete it anyway?"))return}
-  else if(!confirm("Delete "+p.name+"?"))return;
-  db.products=db.products.filter(x=>x.id!==id);saveDB();refreshAll();
-}
-function renderInventory(){
-  const q=($("inventorySearch")?.value||"").toLowerCase();
-  const list=db.products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q));
-  $("inventoryRows").innerHTML=list.length?list.map(p=>{
-    const low=Number(p.qty||0)<=Number(p.min||0);
-    return `<tr>
-      <td><strong class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','name',this)">${safe(p.name)} ✎</strong></td>
-      <td><span class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','category',this)">${safe(p.category)} ✎</span></td>
-      <td><span class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','qty',this)">${Number(p.qty||0)} ✎</span></td>
-      <td><span class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','min',this)">${Number(p.min||0)} ✎</span></td>
-      <td><span class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','cost',this)">${money(p.cost)} ✎</span></td>
-      <td><span class="inline-edit" title="Tap to edit" onclick="startInlineEdit('${p.id}','price',this)">${money(p.price)} ✎</span></td>
-      <td><span class="status ${low?"status-low":"status-good"}">${low?"LOW STOCK":"IN STOCK"}</span></td>
-      <td><div class="action-row"><button class="btn btn-light" onclick="editProduct('${p.id}')">Edit Form</button><button class="btn btn-danger" onclick="deleteProduct('${p.id}')">Delete</button></div></td>
-    </tr>`;
-  }).join(""):'<tr><td colspan="8" class="empty">No products found. Add your first pump model.</td></tr>';
-}
-function startInlineEdit(id,field,element){
-  const p=productById(id);if(!p||!element)return;
-  const original=p[field]??"";
-  const input=document.createElement(field==="category"?"select":"input");
-  if(field==="category"){
-    ["LEO PUMPS","ALUMINUM PUMPS","SILICON ACCESSORIES","OTHER"].forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;input.appendChild(option)});
-    input.value=original;
-  }else{
-    input.type=["qty","min","cost","price"].includes(field)?"number":"text";
-    input.value=original;
-    if(["qty","min","cost","price"].includes(field)){input.min="0";input.step=["cost","price"].includes(field)?"0.01":"1"}
-  }
-  input.className="field";input.style.minWidth="85px";element.replaceWith(input);input.focus();
-  if(input.select)input.select();
-  let finished=false;
-  function finish(save){
-    if(finished)return;finished=true;
-    if(save){
-      let value=input.value.trim();
-      if(field==="name"&&!value){alert("Product name cannot be empty.");refreshAll();return}
-      if(field==="name"&&db.products.some(x=>x.id!==id&&x.name.toLowerCase()===value.toLowerCase())){alert("This product already exists.");refreshAll();return}
-      if(["qty","min","cost","price"].includes(field)){
-        value=Number(value);
-        if(!Number.isFinite(value)||value<0||(["qty","min"].includes(field)&&!Number.isInteger(value))){alert("Enter a valid quantity or price.");refreshAll();return}
-      }
-      p[field]=value;
-      checkLowStockNotifications();saveDB();
-    }
-    refreshAll();
-  }
-  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish(true)}if(e.key==="Escape")finish(false)});
-  input.addEventListener("blur",()=>finish(true));
-  if(field==="category")input.addEventListener("change",()=>finish(true));
-}
-
-/* STOCK MOVEMENTS */
-function updateProductOptions(){
-  $("moveProduct").innerHTML=db.products.map(p=>`<option value="${p.id}">${safe(p.name)} (Stock: ${p.qty})</option>`).join("")||'<option value="">Add products first</option>';
-}
-function saveMovement(event){
-  event.preventDefault();
-  const p=productById($("moveProduct").value),qty=Number($("moveQty").value),type=$("moveType").value;
-  if(!p)return alert("Choose a product.");
-  if(!Number.isInteger(qty)||qty<=0)return alert("Enter a valid quantity.");
-  if(type==="out"&&qty>p.qty)return alert("Not enough stock available.");
-  p.qty+=type==="in"?qty:-qty;
-  db.movements.unshift({id:uid(),productId:p.id,name:p.name,type,qty,reason:$("moveReason").value.trim(),date:today()});
-  checkLowStockNotifications();saveDB();$("moveQty").value="";$("moveReason").value="";refreshAll();alert("Stock movement saved.");
-}
-function renderMovements(){
-  $("movementTotal").textContent=totalStock();
-  $("movementRows").innerHTML=db.movements.length?db.movements.map(m=>`<tr><td>${safe(m.date)}</td><td>${safe(m.name)}</td><td><span class="status ${m.type==="in"?"status-good":"status-low"}">${m.type==="in"?"STOCK IN":"STOCK OUT"}</span></td><td>${m.qty}</td><td>${safe(m.reason)}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No stock movements recorded.</td></tr>';
-}
-
-/* ORDERS */
-function openOrderForm(){
-  if(!db.products.length)return alert("Add products to inventory first.");
-  $("orderFormPanel").classList.remove("hidden");$("orderCustomer").value="";$("orderPhone").value="";
-  $("orderDate").value=today();$("orderPaid").value=0;$("orderNotes").value="";$("orderItems").innerHTML="";
-  addOrderItem();$("orderFormPanel").scrollIntoView({behavior:"smooth"});
-}
-function closeOrderForm(){$("orderFormPanel").classList.add("hidden")}
-function addOrderItem(){
-  const row=document.createElement("div");row.className="form-grid order-item";
-  row.style.cssText="padding:12px;background:#f7f8fa;border-radius:9px;margin-bottom:10px";
-  row.innerHTML=`<div class="form-group"><label>Product</label><select class="field item-product" required>${db.products.map(p=>`<option value="${p.id}">${safe(p.name)} · Stock ${p.qty}</option>`).join("")}</select></div>
-  <div class="form-group"><label>Quantity</label><input class="field item-qty" type="number" min="1" value="1" required></div>
-  <div class="form-group"><label>Unit Selling Price (ETB)</label><input class="field item-price" type="number" min="0" step="0.01" value="${db.products[0]?.price||0}" required></div>
-  <div class="form-group" style="display:flex;align-items:end"><button type="button" class="btn btn-danger" onclick="this.closest('.order-item').remove()">Remove Item</button></div>`;
-  const select=row.querySelector(".item-product");
-  select.addEventListener("change",()=>{const p=productById(select.value);row.querySelector(".item-price").value=p?.price||0});
-  $("orderItems").appendChild(row);
-}
-function saveOrder(event){
-  event.preventDefault();
-  const items=[...document.querySelectorAll(".order-item")].map(row=>{
-    const p=productById(row.querySelector(".item-product").value);
-    return p?{productId:p.id,name:p.name,qty:Number(row.querySelector(".item-qty").value),price:Number(row.querySelector(".item-price").value)}:null;
-  }).filter(Boolean);
-  if(!items.length)return alert("Add at least one order item.");
-  if(items.some(i=>!Number.isInteger(i.qty)||i.qty<=0||!Number.isFinite(i.price)||i.price<0))return alert("Check item quantities and prices.");
-  const total=items.reduce((s,i)=>s+i.qty*i.price,0),paid=Number($("orderPaid").value||0);
-  if(paid<0||paid>total)return alert("Initial payment cannot exceed the order total.");
-  db.orders.unshift({id:uid(),number:"HGT-"+Date.now().toString().slice(-7),customer:$("orderCustomer").value.trim(),phone:$("orderPhone").value.trim(),date:$("orderDate").value||today(),created:new Date().toISOString(),items,paid,notes:$("orderNotes").value.trim(),status:"Pending"});
-  saveDB();closeOrderForm();refreshAll();alert("Order saved as PENDING. Stock has not been reduced.");
-}
-function renderOrders(){
-  const q=($("orderSearch")?.value||"").toLowerCase();
-  const list=db.orders.filter(o=>(o.customer+" "+o.number+" "+o.phone).toLowerCase().includes(q));
-  $("orderRows").innerHTML=list.length?list.map(o=>`<tr><td>${safe(o.number)}</td><td>${safe(o.customer)}<br><small>${safe(o.phone)}</small></td><td>${(o.items||[]).map(i=>safe(i.name)+" × "+i.qty).join("<br>")}</td><td>${money(orderTotal(o))}</td><td>${money(o.paid)}</td><td>${money(orderBalance(o))}</td><td><span class="status ${o.status==="Confirmed"?"status-done":"status-pending"}">${safe(o.status)}</span></td><td><div class="action-row">${o.status==="Pending"?`<button class="btn btn-success" onclick="confirmOrder('${o.id}')">Confirm</button>`:""}<button class="btn btn-light" onclick="addPayment('${o.id}')">Payment</button><button class="btn btn-light" onclick="printOrder('${o.id}')">Print</button><button class="btn btn-danger" onclick="deleteOrder('${o.id}')">Delete</button></div></td></tr>`).join(""):'<tr><td colspan="8" class="empty">No orders found.</td></tr>';
-}
-function confirmOrder(id){
-  const o=db.orders.find(x=>x.id===id);if(!o||o.status!=="Pending")return;
-  for(const item of o.items){const p=productById(item.productId);if(!p||p.qty<item.qty)return alert("Not enough stock for "+item.name+". Please check inventory.")}
-  if(!confirm("Confirm this sale? Stock will be reduced."))return;
-  o.items.forEach(item=>{const p=productById(item.productId);p.qty-=item.qty;db.movements.unshift({id:uid(),productId:p.id,name:p.name,type:"out",qty:item.qty,reason:"Confirmed sale "+o.number,date:today()})});
-  o.status="Confirmed";o.confirmedDate=today();
-  pushNotification("🛒 NEW SALE","Order "+o.number+" | Customer: "+o.customer+" | Products: "+o.items.map(i=>i.name+" × "+i.qty).join(", ")+" | Total: "+money(orderTotal(o)),"sale");
-  checkLowStockNotifications();saveDB();refreshAll();alert("Sale confirmed. Stock has been reduced.");
-}
-function addPayment(id){
-  const o=db.orders.find(x=>x.id===id);if(!o)return;
-  const balance=orderBalance(o);if(balance<=0)return alert("This order has no outstanding balance.");
-  const value=prompt("Outstanding balance: "+money(balance)+"\nEnter new payment amount (ETB):");if(value===null)return;
-  const amount=Number(value);if(!Number.isFinite(amount)||amount<=0||amount>balance)return alert("Enter a valid amount not greater than the balance.");
-  o.paid=Number(o.paid||0)+amount;saveDB();refreshAll();alert("Payment recorded.");
-}
-function deleteOrder(id){
-  const o=db.orders.find(x=>x.id===id);if(!o)return;
-  const message=o.status==="Confirmed"?"This is a confirmed sale. Deleting it will NOT return stock to inventory. Continue?":"Delete this pending order?";
-  if(!confirm(message))return;db.orders=db.orders.filter(x=>x.id!==id);saveDB();refreshAll();
-}
-function printOrder(id){
-  const o=db.orders.find(x=>x.id===id);if(!o)return;
-  const rows=o.items.map(i=>`<tr><td>${safe(i.name)}</td><td>${i.qty}</td></tr>`).join("");
-  const w=window.open("","_blank");if(!w)return alert("Allow pop-ups to print the order.");
-  w.document.write(`<!DOCTYPE html><html><head><title>Customer Order</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{border:1px solid #ddd;padding:12px;text-align:left}.muted{color:#777}</style></head><body><h2>HAMZA GENERAL TRADING</h2><p class="muted">Customer Order Receipt</p><p><b>Order:</b> ${safe(o.number)}<br><b>Date:</b> ${safe(o.date)}<br><b>Customer:</b> ${safe(o.customer)}<br><b>Phone:</b> ${safe(o.phone)}</p><table><thead><tr><th>Product</th><th>Quantity</th></tr></thead><tbody>${rows}</tbody></table><p><b>Status:</b> ${safe(o.status)}</p><p>Thank you for your business.</p><script>window.onload=()=>window.print();<\/script></body></html>`);
-  w.document.close();
-}
-
-/* CUSTOMERS */
-function renderCustomers(){
-  const q=($("customerSearch")?.value||"").toLowerCase(),map={};
-  db.orders.forEach(o=>{
-    const key=(o.customer||"").trim().toLowerCase();if(!key)return;
-    if(!map[key])map[key]={name:o.customer,phone:o.phone,orders:0,sales:0,paid:0,due:0};
-    const c=map[key];c.orders++;c.paid+=Number(o.paid||0);c.due+=orderBalance(o);if(o.status==="Confirmed")c.sales+=orderTotal(o);
+document.querySelectorAll(".nav button[data-page]").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    HGT.go(btn.dataset.page);
   });
-  const list=Object.values(map).filter(c=>(c.name+" "+c.phone).toLowerCase().includes(q));
-  $("customerRows").innerHTML=list.length?list.sort((a,b)=>b.sales-a.sales).map(c=>`<tr><td><strong>${safe(c.name)}</strong></td><td>${safe(c.phone)}</td><td>${c.orders}</td><td>${money(c.sales)}</td><td>${money(c.paid)}</td><td>${money(c.due)}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No customers found.</td></tr>';
-}
+});
 
-/* REPORTS */
-function generateReport(){
-  const type=$("reportType").value;let html="";
-  if(type==="stock"||type==="low"){
-    const list=type==="low"?db.products.filter(p=>Number(p.qty)<=Number(p.min)):db.products;
-    html='<div class="table-wrap"><table><thead><tr><th>Model</th><th>Category</th><th>Quantity</th><th>Cost</th><th>Stock Value</th></tr></thead><tbody>';
-    html+=list.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.category)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${money(p.qty*p.cost)}</td></tr>`).join("");
-    html+='</tbody></table></div><p><b>Products:</b> '+list.length+' · <b>Units:</b> '+list.reduce((s,p)=>s+Number(p.qty||0),0)+' · <b>Stock Cost:</b> '+money(list.reduce((s,p)=>s+Number(p.qty||0)*Number(p.cost||0),0))+'</p>';
-  }else if(type==="sales"){
-    const list=confirmedOrders();html='<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead><tbody>';
-    html+=list.map(o=>`<tr><td>${safe(o.number)}</td><td>${safe(o.customer)}</td><td>${safe(o.date)}</td><td>${money(orderTotal(o))}</td><td>${money(o.paid)}</td><td>${money(orderBalance(o))}</td></tr>`).join("");
-    html+='</tbody></table></div><p><b>Confirmed sales:</b> '+money(list.reduce((s,o)=>s+orderTotal(o),0))+'</p>';
-  }else{
-    html='<div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Movement</th><th>Quantity</th><th>Reason</th></tr></thead><tbody>';
-    html+=db.movements.map(m=>`<tr><td>${safe(m.date)}</td><td>${safe(m.name)}</td><td>${m.type==="in"?"Stock In":"Stock Out"}</td><td>${m.qty}</td><td>${safe(m.reason)}</td></tr>`).join("");
-    html+='</tbody></table></div>';
+document.querySelectorAll("[data-goto]").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    HGT.go(btn.dataset.goto);
+  });
+});
+
+document.getElementById("menuBtn").addEventListener("click", function() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("mobileOverlay").classList.toggle("show");
+});
+
+document.getElementById("mobileOverlay").addEventListener("click", function() {
+  document.getElementById("sidebar").classList.remove("open");
+  this.classList.remove("show");
+});
+
+HGT.renderDashboard = function() {
+  const products = HGT.db.products || [];
+  const orders = HGT.db.orders || [];
+  const payments = HGT.db.payments || [];
+
+  const totalModels = products.length;
+
+  const totalStock = products.reduce(function(sum, p) {
+    return sum + Number(p.stock ?? p.qty ?? 0);
+  }, 0);
+
+  const lowProducts = products.filter(function(p) {
+    return Number(p.stock ?? p.qty ?? 0) <=
+      Number(p.minimum_stock ?? p.min ?? 5);
+  });
+
+  const totalOrders = orders.length;
+
+  const balance = orders.reduce(function(sum, o) {
+    return sum + Number(o.balance || 0);
+  }, 0);
+
+  const stockValue = products.reduce(function(sum, p) {
+    const qty = Number(p.stock ?? p.qty ?? 0);
+    const cost = Number(p.cost ?? p.unit_cost ?? 0);
+    return sum + qty * cost;
+  }, 0);
+
+  document.getElementById("statModels").textContent = totalModels;
+  document.getElementById("statStock").textContent = totalStock;
+  document.getElementById("statLow").textContent = lowProducts.length;
+  document.getElementById("statOrders").textContent = totalOrders;
+  document.getElementById("statBalance").textContent =
+    HGT.money(balance);
+  document.getElementById("statStockValue").textContent =
+    HGT.money(stockValue);
+
+  HGT.renderRecentOrders(orders);
+  HGT.renderLowStock(lowProducts);
+  HGT.renderSalesChart(orders, payments);
+};
+
+HGT.renderRecentOrders = function(orders) {
+  const target = document.getElementById("recentOrders");
+
+  const recent = [...orders].sort(function(a, b) {
+    return new Date(b.created_at || b.date || 0) -
+      new Date(a.created_at || a.date || 0);
+  }).slice(0, 7);
+
+  if (!recent.length) {
+    target.innerHTML =
+      '<tr><td colspan="4" class="empty-state">No orders recorded yet.</td></tr>';
+    return;
   }
-  $("reportOutput").innerHTML=html;
+
+  target.innerHTML = recent.map(function(o) {
+    const customer = HGT.escape(o.customer || "Unknown customer");
+    const date = o.created_at || o.date;
+    const total = HGT.money(o.total_amount || o.total || 0);
+    const status = String(o.order_status || o.status || "Pending");
+
+    let badge = "badge-orange";
+    if (status.toLowerCase() === "confirmed" ||
+        status.toLowerCase() === "completed") {
+      badge = "badge-green";
+    }
+
+    return `
+      <tr>
+        <td>${customer}</td>
+        <td>${date ? new Date(date).toLocaleDateString() : "-"}</td>
+        <td>${total}</td>
+        <td><span class="badge-status ${badge}">${HGT.escape(status)}</span></td>
+      </tr>
+    `;
+  }).join("");
+};
+
+HGT.renderLowStock = function(products) {
+  const target = document.getElementById("lowStockList");
+
+  if (!products.length) {
+    target.innerHTML =
+      '<div class="empty-state">No low-stock products.</div>';
+    return;
+  }
+
+  target.innerHTML = products.slice(0, 8).map(function(p) {
+    const name = HGT.escape(p.name || p.model_name || "Product");
+    const stock = Number(p.stock ?? p.qty ?? 0);
+    const min = Number(p.minimum_stock ?? p.min ?? 5);
+
+    return `
+      <div style="display:flex;justify-content:space-between;gap:10px;
+        padding:11px 2px;border-bottom:1px solid var(--border)">
+        <strong style="font-size:12px">${name}</strong>
+        <span class="badge-status badge-red">
+          ${stock} / Min ${min}
+        </span>
+      </div>
+    `;
+  }).join("");
+};
+
+HGT.renderSalesChart = function(orders, payments) {
+  const target = document.getElementById("salesChart");
+
+  if (typeof Chart === "undefined") {
+    target.textContent = "Chart library unavailable.";
+    return;
+  }
+
+  const labels = [];
+  const values = [];
+
+  for (let i = 5; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(1);
+    date.setMonth(date.getMonth() - i);
+
+    const month = date.getMonth();
+    const year = date.getFullYear();
+
+    labels.push(date.toLocaleDateString("en-US", {
+      month:"short",
+      year:"2-digit"
+    }));
+
+    const monthlyTotal = orders.reduce(function(sum, o) {
+      const status = String(o.order_status || o.status || "").toLowerCase();
+      if (status !== "confirmed" && status !== "completed") return sum;
+
+      const created = new Date(o.confirmed_at || o.created_at || o.date);
+      if (created.getMonth() === month &&
+          created.getFullYear() === year) {
+        return sum + Number(o.total_amount || o.total || 0);
+      }
+      return sum;
+    }, 0);
+
+    values.push(monthlyTotal);
+  }
+
+  target.innerHTML =
+    '<canvas id="hgtSalesCanvas" style="width:100%;height:210px"></canvas>';
+
+  const canvas = document.getElementById("hgtSalesCanvas");
+
+  if (HGT.salesChart) HGT.salesChart.destroy();
+
+  HGT.salesChart = new Chart(canvas, {
+    type:"line",
+    data:{
+      labels:labels,
+      datasets:[{
+        label:"Confirmed Sales",
+        data:values,
+        borderColor:"#ff8a00",
+        backgroundColor:"rgba(255,138,0,.12)",
+        fill:true,
+        tension:.35,
+        pointRadius:4,
+        pointBackgroundColor:"#ff8a00"
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false}
+      },
+      scales:{
+        y:{
+          beginAtZero:true,
+          ticks:{
+            callback:function(value) {
+              return Number(value).toLocaleString();
+            }
+          }
+        }
+      }
+    }
+  });
+};
+
+HGT.refreshDashboard = function() {
+  HGT.renderDashboard();
+};
+
+HGT.renderDashboard();
+
+/* =====================================================
+   PART 3 — INVENTORY AND STOCK MANAGEMENT
+===================================================== */
+
+HGT.db.products = HGT.db.products || [];
+HGT.db.movements = HGT.db.movements || [];
+
+HGT.renderInventory = function () {
+  const area = document.getElementById("inventoryContent");
+  if (!area) return;
+
+  const products = HGT.db.products;
+  const search = (
+    document.getElementById("inventorySearch")?.value || ""
+  ).toLowerCase();
+
+  const filtered = products.filter(p =>
+    String(p.name || "").toLowerCase().includes(search)
+  );
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>LEO PUMPS INVENTORY</h3>
+      <p>Manage pump models, quantities and prices.</p>
+
+      <div class="form-grid">
+        <input id="invName" placeholder="Pump model name">
+        <input id="invCategory" placeholder="Category">
+        <input id="invQty" type="number" min="0" placeholder="Opening stock">
+        <input id="invMin" type="number" min="0" value="5" placeholder="Minimum stock">
+        <input id="invCost" type="number" min="0" step="0.01" placeholder="Cost price">
+        <input id="invPrice" type="number" min="0" step="0.01" placeholder="Selling price">
+      </div>
+
+      <button class="btn btn-primary" onclick="HGT.addProduct()">
+        + Add Pump Model
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h3>All Pump Models (${products.length})</h3>
+        <input id="inventorySearch"
+          placeholder="Search pump model..."
+          oninput="HGT.renderInventory()">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Stock</th>
+              <th>Minimum</th>
+              <th>Cost</th>
+              <th>Selling Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(p => {
+              const low = Number(p.qty || 0) <= Number(p.min || 5);
+              return `
+                <tr>
+                  <td><strong>${HGT.escape(p.name)}</strong></td>
+                  <td>${Number(p.qty || 0)}</td>
+                  <td>${Number(p.min || 5)}</td>
+                  <td>${HGT.money(p.cost || 0)}</td>
+                  <td>${HGT.money(p.price || 0)}</td>
+                  <td>
+                    <span class="badge ${low ? "badge-danger" : "badge-success"}">
+                      ${low ? "LOW STOCK" : "IN STOCK"}
+                    </span>
+                  </td>
+                  <td>
+                    <button class="btn btn-small"
+                      onclick="HGT.editProduct('${p.id}')">Edit</button>
+                    <button class="btn btn-small"
+                      onclick="HGT.adjustStock('${p.id}')">Stock</button>
+                    <button class="btn btn-small btn-danger"
+                      onclick="HGT.deleteProduct('${p.id}')">Delete</button>
+                  </td>
+                </tr>`;
+            }).join("") || `
+              <tr><td colspan="7">No pump models found.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const searchBox = document.getElementById("inventorySearch");
+  if (searchBox) {
+    searchBox.value = search;
+    searchBox.focus();
+  }
+};
+
+HGT.addProduct = function () {
+  const name = document.getElementById("invName").value.trim();
+  const category = document.getElementById("invCategory").value.trim();
+  const qty = Number(document.getElementById("invQty").value);
+  const min = Number(document.getElementById("invMin").value || 5);
+  const cost = Number(document.getElementById("invCost").value || 0);
+  const price = Number(document.getElementById("invPrice").value || 0);
+
+  if (!name) {
+    alert("Please enter the pump model name.");
+    return;
+  }
+
+  if ([qty, min, cost, price].some(v =>
+    !Number.isFinite(v) || v < 0
+  )) {
+    alert("Please enter valid non-negative numbers.");
+    return;
+  }
+
+  if (HGT.db.products.some(p =>
+    String(p.name).toLowerCase() === name.toLowerCase()
+  )) {
+    alert("This pump model already exists.");
+    return;
+  }
+
+  HGT.db.products.push({
+    id: "pump_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+    name,
+    category,
+    qty,
+    min,
+    cost,
+    price
+  });
+
+  HGT.saveLocal?.();
+  HGT.renderInventory();
+  HGT.renderDashboard?.();
+  alert("Pump model added.");
+};
+
+HGT.editProduct = function (id) {
+  const p = HGT.db.products.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  const name = prompt("Pump model name:", p.name);
+  if (name === null) return;
+  if (!name.trim()) {
+    alert("Model name cannot be empty.");
+    return;
+  }
+
+  const category = prompt("Category:", p.category || "");
+  if (category === null) return;
+
+  const min = prompt("Minimum stock:", p.min ?? 5);
+  if (min === null) return;
+
+  const cost = prompt("Cost price:", p.cost ?? 0);
+  if (cost === null) return;
+
+  const price = prompt("Selling price:", p.price ?? 0);
+  if (price === null) return;
+
+  const values = [Number(min), Number(cost), Number(price)];
+
+  if (values.some(v => !Number.isFinite(v) || v < 0)) {
+    alert("Please enter valid non-negative numbers.");
+    return;
+  }
+
+  p.name = name.trim();
+  p.category = category.trim();
+  p.min = values[0];
+  p.cost = values[1];
+  p.price = values[2];
+
+  HGT.saveLocal?.();
+  HGT.renderInventory();
+  HGT.renderDashboard?.();
+  alert("Pump model updated.");
+};
+
+HGT.adjustStock = function (id) {
+  const p = HGT.db.products.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  const action = prompt("Type IN to receive stock or OUT to issue stock:");
+  if (action === null) return;
+
+  const direction = action.trim().toUpperCase();
+
+  if (direction !== "IN" && direction !== "OUT") {
+    alert("Please type IN or OUT.");
+    return;
+  }
+
+  const quantity = Number(prompt("Enter quantity:", "1"));
+
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    alert("Enter a whole number greater than zero.");
+    return;
+  }
+
+  const current = Number(p.qty || 0);
+
+  if (direction === "OUT" && quantity > current) {
+    alert("Not enough stock available.");
+    return;
+  }
+
+  p.qty = direction === "IN"
+    ? current + quantity
+    : current - quantity;
+
+  HGT.db.movements.push({
+    id: "move_" + Date.now(),
+    product_id: p.id,
+    product_name: p.name,
+    type: direction,
+    quantity,
+    created_at: new Date().toISOString()
+  });
+
+  HGT.saveLocal?.();
+  HGT.renderInventory();
+  HGT.renderDashboard?.();
+  alert("Stock updated.");
+};
+
+HGT.deleteProduct = function (id) {
+  const p = HGT.db.products.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  if (!confirm("Delete " + p.name + "?")) return;
+
+  HGT.db.products = HGT.db.products.filter(
+    x => String(x.id) !== String(id)
+  );
+
+  HGT.saveLocal?.();
+  HGT.renderInventory();
+  HGT.renderDashboard?.();
+  alert("Product removed from this local inventory.");
+};
+
+/* Refresh inventory when its page is opened */
+document.querySelectorAll('[data-page="inventory"]').forEach(button => {
+  button.addEventListener("click", () => HGT.renderInventory());
+});
+
+/* =====================================================
+   PART 4 — SALES, ORDERS AND PAYMENTS
+===================================================== */
+
+HGT.db.orders = HGT.db.orders || [];
+HGT.db.payments = HGT.db.payments || [];
+
+HGT.salesItemCount = 0;
+
+HGT.salesProductOptions = function () {
+  return HGT.db.products.map(p => `
+    <option value="${HGT.escape(p.id)}">
+      ${HGT.escape(p.name)} — Stock: ${Number(p.qty || 0)}
+    </option>
+  `).join("");
+};
+
+HGT.addOrderItemRow = function () {
+  const area = document.getElementById("orderItems");
+  if (!area) return;
+
+  const rowId = "order_item_" + (++HGT.salesItemCount);
+
+  area.insertAdjacentHTML("beforeend", `
+    <div class="form-grid order-item-row" id="${rowId}">
+      <select class="order-product">
+        <option value="">Select pump model</option>
+        ${HGT.salesProductOptions()}
+      </select>
+
+      <input class="order-quantity" type="number"
+        min="1" value="1" placeholder="Quantity">
+
+      <button type="button" class="btn btn-danger"
+        onclick="document.getElementById('${rowId}').remove()">
+        Remove
+      </button>
+    </div>
+  `);
+};
+
+HGT.renderSales = function () {
+  const area = document.getElementById("salesContent");
+  if (!area) return;
+
+  const orders = [...HGT.db.orders].reverse();
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>NEW CUSTOMER ORDER</h3>
+
+      <div class="form-grid">
+        <input id="orderCustomer" placeholder="Customer full name">
+        <input id="orderPhone" placeholder="Customer phone number">
+        <input id="orderDate" type="date"
+          value="${new Date().toISOString().slice(0, 10)}">
+      </div>
+
+      <h4>Pump Models</h4>
+      <div id="orderItems"></div>
+
+      <button type="button" class="btn"
+        onclick="HGT.addOrderItemRow()">
+        + Add Another Pump
+      </button>
+
+      <hr>
+
+      <div class="form-grid">
+        <select id="orderPaymentMethod">
+          <option value="Cash">Cash</option>
+          <option value="Credit">Credit</option>
+          <option value="Partial">Partial Payment</option>
+        </select>
+
+        <input id="orderAmountPaid" type="number"
+          min="0" step="0.01" value="0"
+          placeholder="Amount paid">
+      </div>
+
+      <textarea id="orderNotes"
+        placeholder="Order notes (optional)"></textarea>
+
+      <button type="button" class="btn btn-primary"
+        onclick="HGT.createOrder()">
+        Save Customer Order
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>SALES & ORDERS (${orders.length})</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orders.map(o => `
+              <tr>
+                <td>${HGT.escape(o.customer)}</td>
+                <td>${HGT.escape(o.date)}</td>
+                <td>${(o.items || []).length} models</td>
+                <td>${HGT.money(o.total)}</td>
+                <td>${HGT.money(o.paid)}</td>
+                <td>${HGT.money(o.balance)}</td>
+                <td>
+                  <span class="badge ${
+                    o.status === "Confirmed"
+                      ? "badge-success"
+                      : "badge-warning"
+                  }">
+                    ${HGT.escape(o.status)}
+                  </span>
+                </td>
+                <td>
+                  <button class="btn btn-small"
+                    onclick="HGT.viewOrder('${o.id}')">
+                    View
+                  </button>
+                  ${o.status !== "Confirmed" ? `
+                    <button class="btn btn-small btn-primary"
+                      onclick="HGT.confirmOrder('${o.id}')">
+                      Confirm Sale
+                    </button>
+                  ` : ""}
+                  <button class="btn btn-small"
+                    onclick="HGT.addOrderPayment('${o.id}')">
+                    Add Payment
+                  </button>
+                </td>
+              </tr>
+            `).join("") || `
+              <tr><td colspan="8">No orders recorded yet.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  HGT.addOrderItemRow();
+};
+
+HGT.createOrder = function () {
+  const customer = document.getElementById("orderCustomer").value.trim();
+  const phone = document.getElementById("orderPhone").value.trim();
+  const date = document.getElementById("orderDate").value;
+  const method = document.getElementById("orderPaymentMethod").value;
+  const amountPaid = Number(
+    document.getElementById("orderAmountPaid").value || 0
+  );
+  const notes = document.getElementById("orderNotes").value.trim();
+
+  if (!customer) {
+    alert("Please enter the customer name.");
+    return;
+  }
+
+  if (!date) {
+    alert("Please select the order date.");
+    return;
+  }
+
+  if (!Number.isFinite(amountPaid) || amountPaid < 0) {
+    alert("Enter a valid payment amount.");
+    return;
+  }
+
+  const rows = [...document.querySelectorAll(".order-item-row")];
+  const items = [];
+
+  for (const row of rows) {
+    const productId = row.querySelector(".order-product").value;
+    const quantity = Number(
+      row.querySelector(".order-quantity").value
+    );
+
+    if (!productId) {
+      alert("Please select a pump model for every order row.");
+      return;
+    }
+
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      alert("Enter a valid whole-number quantity.");
+      return;
+    }
+
+    const product = HGT.db.products.find(
+      p => String(p.id) === String(productId)
+    );
+
+    if (!product) {
+      alert("A selected pump model could not be found.");
+      return;
+    }
+
+    items.push({
+      product_id: product.id,
+      name: product.name,
+      quantity,
+      unit_price: Number(product.price || 0),
+      unit_cost: Number(product.cost || 0)
+    });
+  }
+
+  if (!items.length) {
+    alert("Add at least one pump model.");
+    return;
+  }
+
+  const total = items.reduce(
+    (sum, item) => sum + item.quantity * item.unit_price, 0
+  );
+
+  if (amountPaid > total) {
+    alert("Payment cannot be greater than the order total.");
+    return;
+  }
+
+  if (method === "Cash" && amountPaid !== total) {
+    alert("For Cash, enter the full order amount as paid.");
+    return;
+  }
+
+  if (method === "Credit" && amountPaid !== 0) {
+    alert("For Credit, enter zero as the amount paid.");
+    return;
+  }
+
+  if (method === "Partial" && (amountPaid <= 0 || amountPaid >= total)) {
+    alert("Partial payment must be greater than zero and less than the total.");
+    return;
+  }
+
+  const order = {
+    id: "order_" + Date.now(),
+    customer,
+    phone,
+    date,
+    items,
+    total,
+    paid: amountPaid,
+    balance: total - amountPaid,
+    payment_method: method,
+    notes,
+    status: "Pending",
+    created_at: new Date().toISOString(),
+    payments: amountPaid > 0 ? [{
+      amount: amountPaid,
+      method,
+      date: new Date().toISOString()
+    }] : [],
+    stock_deducted: false
+  };
+
+  HGT.db.orders.push(order);
+
+  HGT.saveLocal?.();
+  HGT.renderSales();
+  HGT.renderDashboard?.();
+
+  alert("Order saved as PENDING. Stock has not been deducted.");
+};
+
+HGT.confirmOrder = function (id) {
+  const order = HGT.db.orders.find(o => String(o.id) === String(id));
+  if (!order || order.status === "Confirmed") return;
+
+  for (const item of order.items) {
+    const product = HGT.db.products.find(
+      p => String(p.id) === String(item.product_id)
+    );
+
+    if (!product || Number(product.qty || 0) < item.quantity) {
+      alert("Not enough stock for " + item.name + ". Sale not confirmed.");
+      return;
+    }
+  }
+
+  if (!confirm("Confirm this sale and deduct stock?")) return;
+
+  if (order.stock_deducted) {
+    alert("Stock was already deducted for this order.");
+    return;
+  }
+
+  for (const item of order.items) {
+    const product = HGT.db.products.find(
+      p => String(p.id) === String(item.product_id)
+    );
+    product.qty = Number(product.qty || 0) - item.quantity;
+  }
+
+  order.stock_deducted = true;
+  order.status = "Confirmed";
+  order.confirmed_at = new Date().toISOString();
+
+  HGT.saveLocal?.();
+  HGT.renderSales();
+  HGT.renderDashboard?.();
+
+  alert("Sale confirmed and stock deducted.");
+};
+
+HGT.addOrderPayment = function (id) {
+  const order = HGT.db.orders.find(o => String(o.id) === String(id));
+  if (!order) return;
+
+  if (order.balance <= 0) {
+    alert("This order has no outstanding balance.");
+    return;
+  }
+
+  const amount = Number(prompt(
+    "Outstanding balance: " + HGT.money(order.balance) +
+    "\nEnter new payment amount:"
+  ));
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a valid payment amount.");
+    return;
+  }
+
+  if (amount > order.balance) {
+    alert("Payment cannot exceed the outstanding balance.");
+    return;
+  }
+
+  const method = prompt("Payment method (Cash or Bank):", "Cash");
+  if (method === null || !method.trim()) return;
+
+  order.paid += amount;
+  order.balance = order.total - order.paid;
+
+  order.payments = order.payments || [];
+  order.payments.push({
+    amount,
+    method: method.trim(),
+    date: new Date().toISOString()
+  });
+
+  HGT.db.payments.push({
+    id: "payment_" + Date.now(),
+    order_id: order.id,
+    amount,
+    method: method.trim(),
+    created_at: new Date().toISOString()
+  });
+
+  HGT.saveLocal?.();
+  HGT.renderSales();
+  HGT.renderDashboard?.();
+
+  alert("Payment recorded successfully.");
+};
+
+HGT.viewOrder = function (id) {
+  const order = HGT.db.orders.find(o => String(o.id) === String(id));
+  if (!order) return;
+
+  const itemDetails = order.items.map(item =>
+    item.name + " × " + item.quantity +
+    " = " + HGT.money(item.quantity * item.unit_price)
+  ).join("\n");
+
+  const paymentDetails = (order.payments || []).map(payment =>
+    HGT.money(payment.amount) + " — " +
+    payment.method + " — " +
+    new Date(payment.date).toLocaleString()
+  ).join("\n");
+
+  alert(
+    "CUSTOMER: " + order.customer +
+    "\nPHONE: " + (order.phone || "-") +
+    "\n\nITEMS:\n" + itemDetails +
+    "\n\nTOTAL: " + HGT.money(order.total) +
+    "\nPAID: " + HGT.money(order.paid) +
+    "\nBALANCE: " + HGT.money(order.balance) +
+    "\nSTATUS: " + order.status +
+    "\n\nPAYMENT HISTORY:\n" + (paymentDetails || "No payments")
+  );
+};
+
+/* Refresh Sales & Orders page when opened */
+document.querySelectorAll('[data-page="sales"]').forEach(button => {
+  button.addEventListener("click", () => HGT.renderSales());
+});
+
+/* =====================================================
+   PART 5 — CUSTOMERS AND CUSTOMER HISTORY
+===================================================== */
+
+HGT.db.customers = HGT.db.customers || [];
+
+HGT.getCustomers = function () {
+  const map = new Map();
+
+  // Include customers already saved in the customer list.
+  HGT.db.customers.forEach(c => {
+    const key = (c.phone || c.full_name || "").trim().toLowerCase();
+    if (key) {
+      map.set(key, {
+        name: c.full_name || c.name || "",
+        phone: c.phone || "",
+        orders: []
+      });
+    }
+  });
+
+  // Also include customers found in existing orders.
+  HGT.db.orders.forEach(order => {
+    const key = (order.phone || order.customer || "")
+      .trim().toLowerCase();
+
+    if (!key) return;
+
+    if (!map.has(key)) {
+      map.set(key, {
+        name: order.customer || "",
+        phone: order.phone || "",
+        orders: []
+      });
+    }
+
+    map.get(key).orders.push(order);
+  });
+
+  return [...map.values()].map(customer => {
+    const total = customer.orders.reduce(
+      (sum, o) => sum + Number(o.total || 0), 0
+    );
+
+    const paid = customer.orders.reduce(
+      (sum, o) => sum + Number(o.paid || 0), 0
+    );
+
+    const balance = customer.orders.reduce(
+      (sum, o) => sum + Number(o.balance || 0), 0
+    );
+
+    return {
+      ...customer,
+      total,
+      paid,
+      balance,
+      orderCount: customer.orders.length
+    };
+  });
+};
+
+HGT.renderCustomers = function () {
+  const area = document.getElementById("customersContent");
+  if (!area) return;
+
+  const customers = HGT.getCustomers();
+  const search = (
+    document.getElementById("customerSearch")?.value || ""
+  ).toLowerCase();
+
+  const filtered = customers.filter(c =>
+    c.name.toLowerCase().includes(search) ||
+    c.phone.toLowerCase().includes(search)
+  );
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>CUSTOMER MANAGEMENT</h3>
+      <p>Customer records and purchase history.</p>
+
+      <div class="form-grid">
+        <input id="newCustomerName"
+          placeholder="Customer full name">
+        <input id="newCustomerPhone"
+          placeholder="Phone number">
+      </div>
+
+      <button class="btn btn-primary"
+        onclick="HGT.addCustomer()">
+        + Save Customer
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h3>Customers (${customers.length})</h3>
+        <input id="customerSearch"
+          placeholder="Search name or phone..."
+          oninput="HGT.renderCustomers()">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Orders</th>
+              <th>Total Purchases</th>
+              <th>Paid</th>
+              <th>Outstanding</th>
+              <th>History</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((c, index) => `
+              <tr>
+                <td><strong>${HGT.escape(c.name)}</strong></td>
+                <td>${HGT.escape(c.phone || "-")}</td>
+                <td>${c.orderCount}</td>
+                <td>${HGT.money(c.total)}</td>
+                <td>${HGT.money(c.paid)}</td>
+                <td>${HGT.money(c.balance)}</td>
+                <td>
+                  <button class="btn btn-small"
+                    onclick="HGT.viewCustomerHistory(${index}, '${HGT.escape(c.phone)}')">
+                    View History
+                  </button>
+                </td>
+              </tr>
+            `).join("") || `
+              <tr><td colspan="7">No customers found.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="customerHistoryArea"></div>
+  `;
+
+  const searchBox = document.getElementById("customerSearch");
+  if (searchBox) {
+    searchBox.value = search;
+  }
+};
+
+HGT.addCustomer = function () {
+  const name = document.getElementById("newCustomerName").value.trim();
+  const phone = document.getElementById("newCustomerPhone").value.trim();
+
+  if (!name) {
+    alert("Please enter the customer name.");
+    return;
+  }
+
+  const existing = HGT.db.customers.find(c =>
+    (c.phone || "").trim() === phone && phone !== ""
+  );
+
+  if (existing) {
+    alert("This phone number is already saved.");
+    return;
+  }
+
+  HGT.db.customers.push({
+    id: "customer_" + Date.now(),
+    full_name: name,
+    phone,
+    created_at: new Date().toISOString()
+  });
+
+  HGT.saveLocal?.();
+  HGT.renderCustomers();
+
+  alert("Customer saved.");
+};
+
+HGT.viewCustomerHistory = function (index, phone) {
+  const customers = HGT.getCustomers();
+
+  const customer = customers.find(c =>
+    c.phone === phone
+  ) || customers[index];
+
+  if (!customer) return;
+
+  const area = document.getElementById("customerHistoryArea");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>CUSTOMER HISTORY</h3>
+
+      <p><strong>Name:</strong> ${HGT.escape(customer.name)}</p>
+      <p><strong>Phone:</strong> ${HGT.escape(customer.phone || "-")}</p>
+
+      <div class="form-grid">
+        <div>
+          <p>Total purchases</p>
+          <h3>${HGT.money(customer.total)}</h3>
+        </div>
+        <div>
+          <p>Total paid</p>
+          <h3>${HGT.money(customer.paid)}</h3>
+        </div>
+        <div>
+          <p>Outstanding balance</p>
+          <h3>${HGT.money(customer.balance)}</h3>
+        </div>
+      </div>
+
+      <h4>Order History</h4>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Order Items</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${customer.orders.map(o => `
+              <tr>
+                <td>${HGT.escape(o.date || "-")}</td>
+                <td>
+                  ${(o.items || []).map(item =>
+                    HGT.escape(item.name) + " × " + item.quantity
+                  ).join("<br>")}
+                </td>
+                <td>${HGT.money(o.total)}</td>
+                <td>${HGT.money(o.paid)}</td>
+                <td>${HGT.money(o.balance)}</td>
+                <td>${HGT.escape(o.status)}</td>
+              </tr>
+            `).join("") || `
+              <tr><td colspan="6">No orders yet.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Payment History</h4>
+
+      ${customer.orders.map(o => `
+        <p><strong>${HGT.escape(o.date || "")}</strong></p>
+        ${(o.payments || []).map(payment => `
+          <p>
+            ${HGT.money(payment.amount)}
+            — ${HGT.escape(payment.method)}
+            — ${HGT.escape(new Date(payment.date).toLocaleString())}
+          </p>
+        `).join("")}
+      `).join("")}
+
+      <button class="btn"
+        onclick="document.getElementById('customerHistoryArea').innerHTML=''">
+        Close History
+      </button>
+    </div>
+  `;
+
+  area.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+/* Refresh customer page when opened */
+document.querySelectorAll('[data-page="customers"]').forEach(button => {
+  button.addEventListener("click", () => HGT.renderCustomers());
+});
+
+/* =====================================================
+   PART 6 — WORK STORE ONLY
+===================================================== */
+
+HGT.storeNames = ["Work Store"];
+
+HGT.db.stores = HGT.db.stores || {};
+HGT.db.storeMovements = HGT.db.storeMovements || [];
+HGT.db.storeSales = HGT.db.storeSales || [];
+
+if (!HGT.db.stores["Work Store"]) {
+  HGT.db.stores["Work Store"] = { stock: {}, sales: [] };
 }
 
-/* CSV EXPORT */
-function downloadCSV(filename,rows){
-  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
-}
-function exportInventory(){downloadCSV("HAMZA_inventory.csv",[["Model","Category","Quantity","Minimum","Cost","Selling Price"],...db.products.map(p=>[p.name,p.category,p.qty,p.min,p.cost,p.price])])}
-function exportOrders(){downloadCSV("HAMZA_orders.csv",[["Order","Customer","Phone","Date","Items","Total","Paid","Balance","Status"],...db.orders.map(o=>[o.number,o.customer,o.phone,o.date,o.items.map(i=>i.name+" x "+i.qty).join("; "),orderTotal(o),o.paid,orderBalance(o),o.status])])}
+HGT.renderStores = function () {
+  const area = document.getElementById("storesContent");
+  if (!area) return;
+
+  const store = HGT.db.stores["Work Store"];
+  const totalUnits = Object.values(store.stock).reduce(
+    (sum, qty) => sum + Number(qty || 0), 0
+  );
+
+  const totalSales = store.sales.reduce(
+    (sum, sale) => sum + Number(sale.total || 0), 0
+  );
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>WORK STORE</h3>
+      <p>Separate store stock and sales management.</p>
+      <div class="form-grid">
+        <div>
+          <p>Total Store Stock</p>
+          <h3>${totalUnits}</h3>
+        </div>
+        <div>
+          <p>Total Sales</p>
+          <h3>${HGT.money(totalSales)}</h3>
+        </div>
+      </div>
+      <button class="btn btn-primary"
+        onclick="HGT.viewWorkStore()">
+        Open Work Store
+      </button>
+    </div>
+    <div id="workStoreDetails"></div>
+  `;
+};
+
+HGT.viewWorkStore = function () {
+  const store = HGT.db.stores["Work Store"];
+  const area = document.getElementById("workStoreDetails");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>TRANSFER MAIN STOCK TO WORK STORE</h3>
+      <p>Transferred quantities will be deducted from main inventory.</p>
+
+      <div class="form-grid">
+        <select id="workTransferProduct">
+          <option value="">Select pump model</option>
+          ${HGT.db.products.map(p => `
+            <option value="${HGT.escape(p.id)}">
+              ${HGT.escape(p.name)} — Main stock: ${Number(p.qty || 0)}
+            </option>
+          `).join("")}
+        </select>
+
+        <input id="workTransferQty" type="number"
+          min="1" placeholder="Transfer quantity">
+      </div>
+
+      <button class="btn btn-primary"
+        onclick="HGT.transferToWorkStore()">
+        Transfer Stock
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>RECORD WORK STORE SALE</h3>
+
+      <div class="form-grid">
+        <select id="workSaleProduct">
+          <option value="">Select pump model</option>
+          ${HGT.db.products.map(p => `
+            <option value="${HGT.escape(p.id)}">
+              ${HGT.escape(p.name)} — Store stock:
+              ${Number(store.stock[p.id] || 0)}
+            </option>
+          `).join("")}
+        </select>
+
+        <input id="workSaleQty" type="number"
+          min="1" placeholder="Quantity sold">
+
+        <input id="workSaleCustomer"
+          placeholder="Customer name">
+      </div>
+
+      <button class="btn btn-primary"
+        onclick="HGT.recordWorkSale()">
+        Record Sale
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>WORK STORE CURRENT STOCK</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pump Model</th>
+              <th>Work Store Stock</th>
+              <th>Main Inventory Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${HGT.db.products.map(p => `
+              <tr>
+                <td>${HGT.escape(p.name)}</td>
+                <td>${Number(store.stock[p.id] || 0)}</td>
+                <td>${Number(p.qty || 0)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>WORK STORE SALES HISTORY</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Pump</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${[...store.sales].reverse().map(s => `
+              <tr>
+                <td>${HGT.escape(s.date)}</td>
+                <td>${HGT.escape(s.customer || "-")}</td>
+                <td>${HGT.escape(s.product_name)}</td>
+                <td>${s.quantity}</td>
+                <td>${HGT.money(s.unit_price)}</td>
+                <td>${HGT.money(s.total)}</td>
+              </tr>
+            `).join("") || `
+              <tr><td colspan="6">No sales recorded.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  area.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+HGT.transferToWorkStore = function () {
+  const productId = document.getElementById("workTransferProduct").value;
+  const quantity = Number(
+    document.getElementById("workTransferQty").value
+  );
+
+  const product = HGT.db.products.find(
+    p => String(p.id) === String(productId)
+  );
+
+  if (!product) {
+    alert("Please select a pump model.");
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    alert("Enter a valid whole-number quantity.");
+    return;
+  }
+
+  if (quantity > Number(product.qty || 0)) {
+    alert("Not enough stock in main inventory.");
+    return;
+  }
+
+  if (!confirm(
+    "Transfer " + quantity + " × " + product.name +
+    " to Work Store?"
+  )) return;
+
+  const store = HGT.db.stores["Work Store"];
+
+  product.qty = Number(product.qty || 0) - quantity;
+  store.stock[productId] =
+    Number(store.stock[productId] || 0) + quantity;
+
+  HGT.db.storeMovements.push({
+    id: "worktransfer_" + Date.now(),
+    type: "TRANSFER",
+    product_id: productId,
+    product_name: product.name,
+    quantity,
+    date: new Date().toISOString()
+  });
+
+  HGT.saveLocal?.();
+  HGT.viewWorkStore();
+  HGT.renderDashboard?.();
+
+  alert("Stock transferred to Work Store.");
+};
+
+HGT.recordWorkSale = function () {
+  const store = HGT.db.stores["Work Store"];
+  const productId = document.getElementById("workSaleProduct").value;
+  const quantity = Number(
+    document.getElementById("workSaleQty").value
+  );
+  const customer = document.getElementById("workSaleCustomer")
+    .value.trim();
+
+  const product = HGT.db.products.find(
+    p => String(p.id) === String(productId)
+  );
+
+  if (!product) {
+    alert("Please select a pump model.");
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    alert("Enter a valid whole-number quantity.");
+    return;
+  }
+
+  const available = Number(store.stock[productId] || 0);
+
+  if (quantity > available) {
+    alert("Not enough stock in Work Store. Available: " + available);
+    return;
+  }
+
+  if (!confirm(
+    "Record Work Store sale of " + quantity +
+    " × " + product.name + "?"
+  )) return;
+
+  const unitPrice = Number(product.price || 0);
+  const total = unitPrice * quantity;
+
+  store.stock[productId] = available - quantity;
+
+  const sale = {
+    id: "worksale_" + Date.now(),
+    store: "Work Store",
+    customer,
+    product_id: productId,
+    product_name: product.name,
+    quantity,
+    unit_price: unitPrice,
+    total,
+    date: new Date().toISOString()
+  };
+
+  store.sales.push(sale);
+  HGT.db.storeSales.push(sale);
+
+  HGT.db.storeMovements.push({
+    id: "worksale_move_" + Date.now(),
+    type: "SALE",
+    product_id: productId,
+    product_name: product.name,
+    quantity,
+    date: new Date().toISOString()
+  });
+
+  HGT.saveLocal?.();
+  HGT.viewWorkStore();
+  HGT.renderDashboard?.();
+
+  alert("Work Store sale recorded. Total: " + HGT.money(total));
+};
+
+/* Refresh Work Store page when opened */
+document.querySelectorAll('[data-page="stores"]').forEach(button => {
+  button.addEventListener("click", () => HGT.renderStores());
+});
+
+/* =====================================================
+   PART 7 — REPORTS, CALCULATOR & A4 PRINTING
+===================================================== */
+
+HGT.renderReports = function () {
+  const area = document.getElementById("reportsContent");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="card">
+      <h3>BUSINESS REPORTS</h3>
+      <div class="form-grid">
+        <select id="hgtReportType">
+          <option value="stock">Current Stock</option>
+          <option value="low">Low Stock</option>
+          <option value="in">Stock In</option>
+          <option value="out">Stock Out</option>
+          <option value="sales">Sales</option>
+          <option value="payments">Payments</option>
+        </select>
+        <button class="btn btn-primary"
+          onclick="HGT.showReport()">
+          Generate Report
+        </button>
+        <button class="btn"
+          onclick="HGT.printReport()">
+          Print Report
+        </button>
+        <button class="btn"
+          onclick="HGT.exportReportCSV()">
+          Export CSV
+        </button>
+      </div>
+      <div id="hgtReportResult"></div>
+    </div>
+  `;
+
+  HGT.showReport();
+};
+
+HGT.reportRows = [];
+
+HGT.showReport = function () {
+  const type = document.getElementById("hgtReportType")?.value || "stock";
+  const result = document.getElementById("hgtReportResult");
+  if (!result) return;
+
+  let rows = [];
+
+  if (type === "stock" || type === "low") {
+    rows = HGT.db.products
+      .filter(p => type !== "low" ||
+        Number(p.qty || 0) <= Number(p.min || 5))
+      .map(p => ({
+        Model: p.name,
+        Quantity: Number(p.qty || 0),
+        Minimum: Number(p.min || 5),
+        Cost: Number(p.cost || 0),
+        Price: Number(p.price || 0)
+      }));
+  }
+
+  if (type === "in" || type === "out") {
+    rows = (HGT.db.movements || [])
+      .filter(m => type === "in"
+        ? ["IN", "PURCHASE", "STOCK IN"].includes(String(m.type).toUpperCase())
+        : ["OUT", "ISSUE", "STOCK OUT"].includes(String(m.type).toUpperCase()))
+      .map(m => ({
+        Date: m.date || "",
+        Model: m.product_name || "",
+        Type: m.type || "",
+        Quantity: m.quantity || 0
+      }));
+  }
+
+  if (type === "sales") {
+    rows = (HGT.db.orders || [])
+      .filter(o => o.status === "confirmed")
+      .map(o => ({
+        Date: o.date || "",
+        Order: o.number || o.id,
+        Customer: o.customer || "",
+        Total: Number(o.total || 0),
+        Paid: Number(o.paid || 0),
+        Balance: Math.max(0,
+          Number(o.total || 0) - Number(o.paid || 0))
+      }));
+  }
+
+  if (type === "payments") {
+    rows = (HGT.db.payments || []).map(p => ({
+      Date: p.date || "",
+      Order: p.order_id || "",
+      Amount: Number(p.amount || 0),
+      Method: p.method || ""
+    }));
+  }
+
+  HGT.reportRows = rows;
+
+  if (!rows.length) {
+    result.innerHTML = "<p>No records found for this report.</p>";
+    return;
+  }
+
+  const columns = Object.keys(rows[0]);
+
+  result.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>${columns.map(c => `<th>${HGT.escape(c)}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${rows.map(row => `
+            <tr>
+              ${columns.map(c => `
+                <td>${HGT.escape(String(row[c] ?? ""))}</td>
+              `).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Total records:</strong> ${rows.length}</p>
+  `;
+};
+
+HGT.exportReportCSV = function () {
+  const rows = HGT.reportRows || [];
+  if (!rows.length) {
+    alert("Generate a report first.");
+    return;
+  }
+
+  const columns = Object.keys(rows[0]);
+  const csv = [
+    columns.join(","),
+    ...rows.map(row => columns.map(c =>
+      '"' + String(row[c] ?? "").replace(/"/g, '""') + '"'
+    ).join(","))
+  ].join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "HAMZA_GENERAL_TRADING_Report.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+};
+
+HGT.printReport = function () {
+  const rows = HGT.reportRows || [];
+  if (!rows.length) {
+    alert("Generate a report first.");
+    return;
+  }
+
+  const columns = Object.keys(rows[0]);
+
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Allow pop-ups to print the report.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>HAMZA GENERAL TRADING Report</title>
+      <style>
+        body{font-family:Arial;padding:25px;color:#172033}
+        h1{text-align:center}
+        table{width:100%;border-collapse:collapse;margin-top:20px}
+        th,td{border:1px solid #bbb;padding:8px;text-align:left}
+        th{background:#eee}
+      </style>
+    </head>
+    <body>
+      <h1>HAMZA GENERAL TRADING</h1>
+      <h3>Business Report</h3>
+      <p>Date: ${new Date().toLocaleString()}</p>
+      <table>
+        <thead><tr>${columns.map(c => `<th>${HGT.escape(c)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${rows.map(row => `<tr>${columns.map(c =>
+            `<td>${HGT.escape(String(row[c] ?? ""))}</td>`
+          ).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+      <script>window.onload=function(){window.print();}<\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+};
 
 /* CALCULATOR */
-function calcAdd(v){const d=$("calcDisplay");d.value=d.value==="0"?v:d.value+v}
-function calcClear(){$("calcDisplay").value="0"}
-function calcBack(){const d=$("calcDisplay");d.value=d.value.length>1?d.value.slice(0,-1):"0"}
-function calcEqual(){
-  const input=$("calcDisplay").value;if(!/^[0-9+\-*/().\s]+$/.test(input))return alert("Invalid calculation.");
-  try{const result=parseMath(input);if(!Number.isFinite(result))throw Error();$("calcDisplay").value=String(Number(result.toFixed(8)))}catch(e){alert("Invalid calculation.")}
-}
-function parseMath(input){
-  const tokens=input.match(/\d*\.?\d+|[()+\-*/]/g)||[];if(tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid");let pos=0;
-  function expression(){let value=term();while(tokens[pos]==="+"||tokens[pos]==="-"){const op=tokens[pos++],right=term();value=op==="+"?value+right:value-right}return value}
-  function term(){let value=factor();while(tokens[pos]==="*"||tokens[pos]==="/"){const op=tokens[pos++],right=factor();value=op==="*"?value*right:value/right}return value}
-  function factor(){if(tokens[pos]==="+"){pos++;return factor()}if(tokens[pos]==="-"){pos++;return-factor()}if(tokens[pos]==="("){pos++;const value=expression();if(tokens[pos++]!==")")throw Error("Bracket");return value}const t=tokens[pos++];if(t===undefined||!/^(\d*\.?\d+)$/.test(t))throw Error("Number");return Number(t)}
-  const result=expression();if(pos!==tokens.length)throw Error("Extra");return result;
-}
 
-/* BACKUP AND RESTORE */
-function backupData(){
-  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="HAMZA_GENERAL_TRADING_BACKUP_"+today()+".json";a.click();URL.revokeObjectURL(url);
-}
-function restoreData(event){
-  const file=event.target.files?.[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const data=JSON.parse(reader.result);
-      if(!data||!Array.isArray(data.products)||!Array.isArray(data.orders)||!Array.isArray(data.movements))throw Error("Invalid backup");
-      if(!confirm("Restore this backup? It will replace the data currently stored in this browser."))return;
-      db={products:data.products,orders:data.orders,movements:data.movements,notifications:Array.isArray(data.notifications)?data.notifications:[]};
-      checkLowStockNotifications();saveDB();refreshAll();alert("Backup restored.");
-    }catch(e){alert("This backup file is not valid.")}
-    event.target.value="";
+HGT.renderCalculator = function () {
+  const area = document.getElementById("calculatorContent");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="card" style="max-width:420px">
+      <h3>BUSINESS CALCULATOR</h3>
+      <input id="hgtCalcDisplay" readonly
+        placeholder="0"
+        style="font-size:28px;text-align:right;width:100%;margin-bottom:12px">
+
+      <div class="form-grid"
+        style="grid-template-columns:repeat(4,1fr);gap:8px">
+        ${["7","8","9","/","4","5","6","*",
+           "1","2","3","-","0",".","C","+","(",")","%","="]
+          .map(key => `
+            <button class="btn"
+              onclick="HGT.calcPress('${key}')">
+              ${key}
+            </button>
+          `).join("")}
+      </div>
+    </div>
+  `;
+};
+
+HGT.calcPress = function (key) {
+  const display = document.getElementById("hgtCalcDisplay");
+  if (!display) return;
+
+  if (key === "C") {
+    display.value = "";
+    return;
+  }
+
+  if (key === "=") {
+    try {
+      const expression = display.value;
+      if (!expression ||
+          !/^[0-9+\-*/().% ]+$/.test(expression)) {
+        throw new Error("Invalid");
+      }
+      const answer = Function(
+        '"use strict";return (' + expression + ')'
+      )();
+      if (!Number.isFinite(answer)) throw new Error("Invalid");
+      display.value = String(answer);
+    } catch {
+      display.value = "Error";
+    }
+    return;
+  }
+
+  if (display.value === "Error") display.value = "";
+  display.value += key;
+};
+
+/* A4 CUSTOMER ORDER PRINT — WITHOUT PRICES */
+
+HGT.printCustomerOrder = function (orderId) {
+  const order = (HGT.db.orders || []).find(
+    o => String(o.id) === String(orderId)
+  );
+
+  if (!order) {
+    alert("Order not found.");
+    return;
+  }
+
+  const items = order.items || [];
+
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Allow pop-ups to print the order.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>LEO PUMPS Customer Order</title>
+      <style>
+        @page{size:A4;margin:18mm}
+        body{font-family:Arial,sans-serif;color:#172033}
+        h1{text-align:center;margin-bottom:4px}
+        h2{text-align:center;margin-top:0;color:#e87900}
+        .line{border-bottom:1px solid #333;margin:12px 0}
+        .info{display:flex;justify-content:space-between;gap:20px}
+        table{width:100%;border-collapse:collapse;margin-top:25px}
+        th,td{border:1px solid #777;padding:11px;text-align:left}
+        th{background:#f1f1f1}
+        .signatures{display:flex;justify-content:space-between;margin-top:70px}
+      </style>
+    </head>
+    <body>
+      <h1>HAMZA GENERAL TRADING</h1>
+      <h2>LEO PUMPS</h2>
+      <div class="line"></div>
+
+      <div class="info">
+        <div>
+          <strong>Customer:</strong> ${HGT.escape(order.customer || "")}<br>
+          <strong>Phone:</strong> ${HGT.escape(order.phone || "")}
+        </div>
+        <div>
+          <strong>Order No:</strong> ${HGT.escape(order.number || order.id)}<br>
+          <strong>Date:</strong> ${HGT.escape(order.date || "")}
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Pump Model</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items.map((item, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${HGT.escape(item.name || item.product_name || "")}</td>
+              <td>${Number(item.qty || item.quantity || 0)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+
+      <div class="signatures">
+        <div>Customer Signature: ______________</div>
+        <div>Authorized Signature: ______________</div>
+      </div>
+
+      <script>window.onload=function(){window.print();}<\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+};
+
+/* END PART 7 */
+
+/* =====================================================
+   PART 8B-2 — SUPABASE CONNECTION & LOGIN
+===================================================== */
+
+HGT.supabase = window.supabase.createClient(
+  "https://kgfzroppyjozjepkswmb.supabase.co",
+  "sb_publishable_ozP48uaDtSzikAl64KoCGA_HD4rrpP-"
+);
+
+HGT.currentUser = null;
+HGT.currentProfile = null;
+
+/* LOGIN SCREEN DESIGN */
+
+(function () {
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #hgtLoginScreen {
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:#f3f5f9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    #hgtLoginBox {
+      background:white;
+      width:100%;
+      max-width:390px;
+      padding:28px;
+      border-radius:18px;
+      box-shadow:0 10px 40px rgba(0,0,0,.12);
+    }
+
+    #hgtLoginBox h2 {
+      color:#172033;
+      text-align:center;
+      margin-bottom:5px;
+    }
+
+    #hgtLoginBox input {
+      width:100%;
+      box-sizing:border-box;
+      padding:13px;
+      margin:9px 0;
+      border:1px solid #ddd;
+      border-radius:9px;
+      font-size:16px;
+    }
+
+    #hgtLoginBox button {
+      width:100%;
+      padding:14px;
+      margin-top:12px;
+      background:#ff8a00;
+      color:white;
+      border:0;
+      border-radius:9px;
+      font-weight:bold;
+      font-size:16px;
+    }
+
+    #hgtLoginMessage {
+      color:#c0392b;
+      font-size:13px;
+      margin-top:12px;
+      text-align:center;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const screen = document.createElement("div");
+  screen.id = "hgtLoginScreen";
+
+  screen.innerHTML = `
+    <div id="hgtLoginBox">
+      <h2>HAMZA GENERAL TRADING</h2>
+      <p style="text-align:center;color:#777">
+        V6.5 — Secure Login
+      </p>
+
+      <form id="hgtLoginForm">
+        <input id="hgtLoginEmail"
+          type="email"
+          placeholder="Email address"
+          autocomplete="username"
+          required>
+
+        <input id="hgtLoginPassword"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required>
+
+        <button type="submit" id="hgtLoginButton">
+          LOGIN
+        </button>
+      </form>
+
+      <div id="hgtLoginMessage"></div>
+    </div>
+  `;
+
+  document.body.appendChild(screen);
+})();
+
+/* LOAD PROFILE */
+
+HGT.loadProfile = async function (user) {
+  const { data, error } = await HGT.supabase
+    .from("profiles")
+    .select("id,full_name,role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !data) {
+    throw new Error(
+      "Your profile was not found. Contact the manager."
+    );
+  }
+
+  const role = String(data.role || "").toLowerCase();
+
+  if (!["manager", "employee"].includes(role)) {
+    throw new Error("Your account role is not valid.");
+  }
+
+  HGT.currentUser = user;
+  HGT.currentProfile = data;
+
+  return data;
+};
+
+/* UPDATE LOGIN DISPLAY */
+
+HGT.showLoggedInUser = function () {
+  const profile = HGT.currentProfile;
+  if (!profile) return;
+
+  const header = document.querySelector("header");
+
+  if (header) {
+    let userInfo = document.getElementById("hgtUserInfo");
+
+    if (!userInfo) {
+      userInfo = document.createElement("div");
+      userInfo.id = "hgtUserInfo";
+      userInfo.style.cssText =
+        "display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;";
+      header.appendChild(userInfo);
+    }
+
+    userInfo.innerHTML = `
+      <span>
+        ${HGT.escape(profile.full_name || "User")}
+        — ${HGT.escape(profile.role.toUpperCase())}
+      </span>
+      <button class="btn"
+        onclick="HGT.logout()">
+        LOG OUT
+      </button>
+    `;
+  }
+};
+
+/* LOGIN */
+
+document.getElementById("hgtLoginForm")
+  .addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById("hgtLoginMessage");
+    const button = document.getElementById("hgtLoginButton");
+
+    const email = document.getElementById("hgtLoginEmail")
+      .value.trim();
+
+    const password = document.getElementById("hgtLoginPassword")
+      .value;
+
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+    message.textContent = "";
+
+    try {
+      const { data, error } = await HGT.supabase.auth
+        .signInWithPassword({ email, password });
+
+      if (error) throw error;
+
+      await HGT.loadProfile(data.user);
+
+      document.getElementById("hgtLoginScreen").remove();
+
+      HGT.showLoggedInUser();
+
+      HGT.renderDashboard?.();
+
+    } catch (error) {
+      message.textContent = error.message ||
+        "Login failed. Please try again.";
+
+      await HGT.supabase.auth.signOut();
+
+      HGT.currentUser = null;
+      HGT.currentProfile = null;
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "LOGIN";
+    }
+  });
+
+/* CHECK EXISTING SESSION */
+
+HGT.checkLogin = async function () {
+  try {
+    const { data, error } =
+      await HGT.supabase.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) return;
+
+    await HGT.loadProfile(data.session.user);
+
+    document.getElementById("hgtLoginScreen")?.remove();
+
+    HGT.showLoggedInUser();
+    HGT.renderDashboard?.();
+
+  } catch (error) {
+    console.error("Login check:", error.message);
+
+    await HGT.supabase.auth.signOut();
+
+    HGT.currentUser = null;
+    HGT.currentProfile = null;
+  }
+};
+
+/* LOG OUT */
+
+HGT.logout = async function () {
+  if (!confirm("Are you sure you want to log out?")) return;
+
+  const { error } = await HGT.supabase.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  location.reload();
+};
+
+/* START LOGIN CHECK */
+
+HGT.checkLogin();
+
+/* =====================================================
+   PART 8B-3 — SHARED SUPABASE DATA LOADING
+===================================================== */
+
+HGT.loadSharedData = async function () {
+  if (!HGT.currentUser || !HGT.currentProfile) {
+    throw new Error("Please log in first.");
+  }
+
+  const db = HGT.supabase;
+
+  // PRODUCTS AND PRICES
+  const [productsResult, pricesResult] = await Promise.all([
+    db.from("hgt_products").select("*"),
+    db.from("hgt_prices").select("*")
+  ]);
+
+  if (productsResult.error) throw productsResult.error;
+  if (pricesResult.error) throw pricesResult.error;
+
+  const prices = {};
+  (pricesResult.data || []).forEach(p => {
+    prices[p.product_id] = p;
+  });
+
+  HGT.db.products = (productsResult.data || []).map(p => {
+    const price = prices[p.id] || {};
+
+    return {
+      id: p.id,
+      name: p.name,
+      qty: Number(p.stock || 0),
+      min: Number(p.minimum_stock ?? 5),
+      cost: Number(price.cost || 0),
+      price: Number(price.price || 0)
+    };
+  });
+
+  // CUSTOMERS
+  const customersResult = await db
+    .from("hgt_customers")
+    .select("*")
+    .order("full_name");
+
+  if (customersResult.error) throw customersResult.error;
+
+  HGT.db.customers = (customersResult.data || []).map(c => ({
+    id: c.id,
+    name: c.full_name,
+    phone: c.phone || "",
+    created_by: c.created_by
+  }));
+
+  // ORDERS
+  const ordersResult = await db
+    .from("hgt_orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (ordersResult.error) throw ordersResult.error;
+
+  const orderIds = (ordersResult.data || []).map(o => o.id);
+
+  let items = [];
+
+  if (orderIds.length) {
+    const itemsResult = await db
+      .from("hgt_order_items")
+      .select("*")
+      .in("order_id", orderIds);
+
+    if (itemsResult.error) throw itemsResult.error;
+    items = itemsResult.data || [];
+  }
+
+  HGT.db.orders = (ordersResult.data || []).map(o => {
+    const orderItems = items
+      .filter(i => i.order_id === o.id)
+      .map(i => {
+        const product = HGT.db.products.find(
+          p => p.id === i.product_id
+        );
+
+        return {
+          product_id: i.product_id,
+          name: product?.name || "Unknown product",
+          qty: Number(i.quantity || 0),
+          quantity: Number(i.quantity || 0)
+        };
+      });
+
+    return {
+      id: o.id,
+      number: o.id,
+      customer: o.customer || "",
+      phone: o.phone || "",
+      date: o.created_at,
+      created: o.created_at,
+      items: orderItems,
+      total: Number(o.total_amount || 0),
+      paid: Number(o.amount_paid || 0),
+      balance: Number(o.balance || 0),
+      status: o.confirmed_at ? "confirmed" : "pending",
+      order_status: o.order_status,
+      confirmed_at: o.confirmed_at,
+      customer_id: o.customer_id
+    };
+  });
+
+  // PAYMENTS
+  const paymentsResult = await db
+    .from("hgt_payments")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (paymentsResult.error) throw paymentsResult.error;
+
+  HGT.db.payments = (paymentsResult.data || []).map(p => ({
+    id: p.id,
+    order_id: p.order_id,
+    amount: Number(p.amount || 0),
+    method: p.payment_method || "",
+    notes: p.notes || "",
+    date: p.created_at
+  }));
+
+  // SAVE ONLY THE LOADED DATA LOCALLY
+  HGT.saveLocal?.();
+
+  HGT.renderDashboard?.();
+
+  console.log("HAMZA GENERAL TRADING shared data loaded.");
+};
+
+/* LOAD DATA AFTER AUTHENTICATION */
+
+HGT.supabase.auth.onAuthStateChange((event, session) => {
+  if (
+    session &&
+    ["INITIAL_SESSION", "SIGNED_IN", "TOKEN_REFRESHED"].includes(event)
+  ) {
+    setTimeout(() => {
+      HGT.loadSharedData().catch(error => {
+        console.error("Shared data loading failed:", error.message);
+        alert("Could not load shared data: " + error.message);
+      });
+    }, 0);
+  }
+});
+
+/* END PART 8B-3 */
+
+/* =====================================================
+   PART 8B-4 — SAVE SHARED INVENTORY, PRICES & CUSTOMERS
+===================================================== */
+
+HGT.requireLogin = function () {
+  if (!HGT.currentUser || !HGT.currentProfile) {
+    throw new Error("Please log in first.");
+  }
+};
+
+HGT.requireManager = function () {
+  HGT.requireLogin();
+
+  if (String(HGT.currentProfile.role).toLowerCase() !== "manager") {
+    throw new Error("Only the manager can perform this action.");
+  }
+};
+
+/* SAVE OR UPDATE PRODUCT */
+
+HGT.saveProductToSupabase = async function (product) {
+  HGT.requireManager();
+
+  if (!product.name || !String(product.name).trim()) {
+    throw new Error("Enter a product name.");
+  }
+
+  const payload = {
+    name: String(product.name).trim(),
+    stock: Math.max(0, Number(product.qty || 0)),
+    minimum_stock: Math.max(0, Number(product.min ?? 5))
   };
-  reader.readAsText(file);
-}
 
-/* REFRESH AND START */
-function refreshAll(){
-  renderDashboard();renderInventory();renderMovements();renderOrders();renderCustomers();updateProductOptions();renderNotifications();
-}
-function startApp(){
-  loadDB();
-  $("todayDate").textContent=new Date().toLocaleDateString("en",{weekday:"short",year:"numeric",month:"short",day:"numeric"});
-  $("orderDate").value=today();
-  checkLowStockNotifications();
-  refreshAll();
-}
-window.addEventListener("resize",()=>{if($("dashboard").classList.contains("active"))drawSalesChart()});
-startApp();
+  if (!Number.isInteger(payload.stock) ||
+      !Number.isInteger(payload.minimum_stock)) {
+    throw new Error("Stock quantities must be whole numbers.");
+  }
+
+  let result;
+
+  if (product.id) {
+    result = await HGT.supabase
+      .from("hgt_products")
+      .update(payload)
+      .eq("id", product.id)
+      .select()
+      .single();
+  } else {
+    result = await HGT.supabase
+      .from("hgt_products")
+      .insert(payload)
+      .select()
+      .single();
+  }
+
+  if (result.error) throw result.error;
+
+  await HGT.loadSharedData();
+  return result.data;
+};
+
+/* UPDATE PRODUCT PRICE */
+
+HGT.saveProductPrice = async function (
+  productId,
+  cost,
+  sellingPrice
+) {
+  HGT.requireManager();
+
+  const costValue = Number(cost);
+  const priceValue = Number(sellingPrice);
+
+  if (!productId ||
+      !Number.isFinite(costValue) ||
+      !Number.isFinite(priceValue) ||
+      costValue < 0 ||
+      priceValue < 0) {
+    throw new Error("Enter valid product prices.");
+  }
+
+  const result = await HGT.supabase
+    .from("hgt_prices")
+    .upsert({
+      product_id: productId,
+      cost: costValue,
+      price: priceValue,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "product_id"
+    })
+    .select()
+    .single();
+
+  if (result.error) throw result.error;
+
+  await HGT.loadSharedData();
+  return result.data;
+};
+
+/* SAVE CUSTOMER */
+
+HGT.saveCustomerToSupabase = async function (
+  fullName,
+  phone
+) {
+  HGT.requireLogin();
+
+  const name = String(fullName || "").trim();
+  const customerPhone = String(phone || "").trim();
+
+  if (!name) throw new Error("Enter the customer name.");
+
+  // Find an existing customer with the same name and phone.
+  let search = HGT.supabase
+    .from("hgt_customers")
+    .select("*")
+    .eq("full_name", name);
+
+  if (customerPhone) {
+    search = search.eq("phone", customerPhone);
+  } else {
+    search = search.is("phone", null);
+  }
+
+  const found = await search.limit(1);
+
+  if (found.error) throw found.error;
+
+  if (found.data && found.data.length) {
+    return found.data[0];
+  }
+
+  const inserted = await HGT.supabase
+    .from("hgt_customers")
+    .insert({
+      full_name: name,
+      phone: customerPhone || null,
+      created_by: HGT.currentUser.id
+    })
+    .select()
+    .single();
+
+  if (inserted.error) throw inserted.error;
+
+  await HGT.loadSharedData();
+  return inserted.data;
+};
+
+/* SAFE STOCK RECEIPT — MANAGER ONLY */
+
+HGT.receiveSharedStock = async function (
+  productId,
+  quantity,
+  supplier,
+  unitCost
+) {
+  HGT.requireManager();
+
+  const qty = Number(quantity);
+  const cost = Number(unitCost || 0);
+
+  if (!Number.isInteger(qty) || qty <= 0) {
+    throw new Error("Enter a valid stock quantity.");
+  }
+
+  if (!Number.isFinite(cost) || cost < 0) {
+    throw new Error("Enter a valid unit cost.");
+  }
+
+  const product = HGT.db.products.find(
+    p => String(p.id) === String(productId)
+  );
+
+  if (!product) throw new Error("Product not found.");
+
+  const purchase = await HGT.supabase
+    .from("hgt_purchases")
+    .insert({
+      supplier: String(supplier || "").trim() || null,
+      product_id: productId,
+      quantity: qty,
+      unit_cost: cost,
+      created_by: HGT.currentUser.id
+    });
+
+  if (purchase.error) throw purchase.error;
+
+  // Stock update is manager-only under the existing RLS.
+  const stockUpdate = await HGT.supabase
+    .from("hgt_products")
+    .update({
+      stock: Number(product.qty || 0) + qty
+    })
+    .eq("id", productId);
+
+  if (stockUpdate.error) {
+    throw new Error(
+      "Purchase was recorded, but stock update failed. " +
+      stockUpdate.error.message
+    );
+  }
+
+  await HGT.loadSharedData();
+
+  return true;
+};
+
+/* END PART 8B-4 */
+
+/* =====================================================
+   PART 8B-5 — ORDERS, SALES & PAYMENTS
+===================================================== */
+
+HGT.createSharedOrder = async function (details) {
+  HGT.requireLogin();
+
+  const customer = String(details.customer || "").trim();
+  const phone = String(details.phone || "").trim();
+  const items = details.items || [];
+
+  if (!customer) throw new Error("Enter customer name.");
+  if (!items.length) throw new Error("Add at least one pump.");
+
+  // Validate items and calculate total from saved selling prices.
+  let total = 0;
+  const preparedItems = [];
+
+  for (const item of items) {
+    const product = HGT.db.products.find(
+      p => String(p.id) === String(item.product_id || item.id)
+    );
+
+    const quantity = Number(item.quantity || item.qty);
+
+    if (!product) throw new Error("A selected product was not found.");
+
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      throw new Error("Every quantity must be a positive whole number.");
+    }
+
+    const unitPrice = Number(product.price || 0);
+
+    if (!Number.isFinite(unitPrice) || unitPrice < 0) {
+      throw new Error("Invalid selling price for " + product.name);
+    }
+
+    total += unitPrice * quantity;
+
+    preparedItems.push({
+      product_id: product.id,
+      quantity
+    });
+  }
+
+  const customerRecord = await HGT.saveCustomerToSupabase(
+    customer,
+    phone
+  );
+
+  // Create pending order first. Pending orders do not deduct stock.
+  const orderResult = await HGT.supabase
+    .from("hgt_orders")
+    .insert({
+      customer,
+      phone: phone || null,
+      customer_id: customerRecord.id,
+      created_by: HGT.currentUser.id,
+      total_amount: total,
+      amount_paid: 0,
+      balance: total,
+      payment: "Pending",
+      order_status: "pending",
+      confirmed_at: null
+    })
+    .select()
+    .single();
+
+  if (orderResult.error) throw orderResult.error;
+
+  const order = orderResult.data;
+
+  // Save all order items before confirmation.
+  const itemResult = await HGT.supabase
+    .from("hgt_order_items")
+    .insert(
+      preparedItems.map(item => ({
+        order_id: order.id,
+        product_id: item.product_id,
+        quantity: item.quantity
+      }))
+    );
+
+  if (itemResult.error) {
+    throw new Error(
+      "Order was created but its items were not saved. " +
+      "Do not confirm it. Contact the manager. " +
+      itemResult.error.message
+    );
+  }
+
+  await HGT.loadSharedData();
+
+  return order;
+};
+
+/* RECORD PAYMENT */
+
+HGT.recordSharedPayment = async function (
+  orderId,
+  amount,
+  method,
+  notes
+) {
+  HGT.requireLogin();
+
+  const paymentAmount = Number(amount);
+
+  if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) {
+    throw new Error("Enter a valid payment amount.");
+  }
+
+  const orderResult = await HGT.supabase
+    .from("hgt_orders")
+    .select("*")
+    .eq("id", orderId)
+    .single();
+
+  if (orderResult.error) throw orderResult.error;
+
+  const order = orderResult.data;
+
+  if (
+    order.created_by !== HGT.currentUser.id &&
+    HGT.currentProfile.role.toLowerCase() !== "manager"
+  ) {
+    throw new Error("You cannot update this order.");
+  }
+
+  const oldPaid = Number(order.amount_paid || 0);
+  const total = Number(order.total_amount || 0);
+  const newPaid = oldPaid + paymentAmount;
+
+  if (newPaid > total) {
+    throw new Error("Payment is greater than the outstanding balance.");
+  }
+
+  // Record payment history.
+  const paymentResult = await HGT.supabase
+    .from("hgt_payments")
+    .insert({
+      order_id: orderId,
+      amount: paymentAmount,
+      payment_method: String(method || "Cash"),
+      notes: String(notes || ""),
+      created_by: HGT.currentUser.id
+    });
+
+  if (paymentResult.error) throw paymentResult.error;
+
+  // Update order balance.
+  const balance = Math.max(0, total - newPaid);
+
+  const updateResult = await HGT.supabase
+    .from("hgt_orders")
+    .update({
+      amount_paid: newPaid,
+      balance,
+      payment: balance === 0 ? "Paid" : "Partially Paid"
+    })
+    .eq("id", orderId);
+
+  if (updateResult.error) {
+    throw new Error(
+      "Payment history was saved, but order balance update failed. " +
+      "Ask the manager to reconcile this payment. " +
+      updateResult.error.message
+    );
+  }
+
+  await HGT.loadSharedData();
+
+  return {
+    paid: newPaid,
+    balance
+  };
+};
+
+/* CONFIRM ORDER — DATABASE TRIGGER DEDUCTS STOCK */
+
+HGT.confirmSharedOrder = async function (orderId) {
+  HGT.requireLogin();
+
+  const result = await HGT.supabase
+    .from("hgt_orders")
+    .select("*")
+    .eq("id", orderId)
+    .single();
+
+  if (result.error) throw result.error;
+
+  const order = result.data;
+
+  if (
+    order.created_by !== HGT.currentUser.id &&
+    HGT.currentProfile.role.toLowerCase() !== "manager"
+  ) {
+    throw new Error("You cannot confirm this order.");
+  }
+
+  if (order.confirmed_at) {
+    throw new Error("This order has already been confirmed.");
+  }
+
+  const confirmed = await HGT.supabase
+    .from("hgt_orders")
+    .update({
+      confirmed_at: new Date().toISOString(),
+      order_status: "confirmed"
+    })
+    .eq("id", orderId)
+    .is("confirmed_at", null)
+    .select()
+    .single();
+
+  if (confirmed.error) {
+    throw new Error(
+      "Confirmation failed. Check available stock. " +
+      confirmed.error.message
+    );
+  }
+
+  // IMPORTANT:
+  // Do not deduct stock in JavaScript.
+  // The existing Supabase trigger handles it once.
+
+  await HGT.loadSharedData();
+
+  return confirmed.data;
+};
+
+/* END PART 8B-5 */
+
+/* =====================================================
+   PART 8B-6B — SHARED DATA + WORK STORE CONNECTION
+===================================================== */
+
+// Load shared Supabase data for the logged-in account.
+HGT.loadSharedData = async function () {
+  HGT.requireLogin();
+
+  const manager =
+    String(HGT.currentProfile.role).toLowerCase() === "manager";
+
+  const [
+    productsResult,
+    pricesResult,
+    customersResult,
+    ordersResult,
+    paymentsResult,
+    workStockResult,
+    workSalesResult,
+    workMovementsResult,
+    notificationsResult
+  ] = await Promise.all([
+    HGT.supabase.from("hgt_products").select("*"),
+    manager
+      ? HGT.supabase.from("hgt_prices").select("*")
+      : HGT.supabase.rpc("hgt_get_selling_prices"),
+    HGT.supabase.from("hgt_customers").select("*"),
+    HGT.supabase.from("hgt_orders").select("*").order("created_at", { ascending: false }),
+    HGT.supabase.from("hgt_payments").select("*"),
+    HGT.supabase.from("hgt_work_store_stock").select("*"),
+    HGT.supabase.from("hgt_work_store_sales").select("*").order("created_at", { ascending: false }),
+    HGT.supabase.from("hgt_work_store_movements").select("*").order("created_at", { ascending: false }),
+    HGT.supabase.from("hgt_notifications").select("*").order("created_at", { ascending: false })
+  ]);
+
+  const results = [
+    productsResult,
+    pricesResult,
+    customersResult,
+    ordersResult,
+    paymentsResult,
+    workStockResult,
+    workSalesResult,
+    workMovementsResult,
+    notificationsResult
+  ];
+
+  for (const result of results) {
+    if (result.error) throw result.error;
+  }
+
+  const products = productsResult.data || [];
+  const prices = pricesResult.data || [];
+
+  HGT.db.products = products.map(p => {
+    const price = prices.find(
+      x => String(x.product_id) === String(p.id)
+    );
+
+    return {
+      id: p.id,
+      name: p.name,
+      qty: Number(p.stock || 0),
+      min: Number(p.minimum_stock ?? 5),
+      cost: manager ? Number(price?.cost || 0) : null,
+      price: Number(price?.price || 0)
+    };
+  });
+
+  HGT.db.customers = (customersResult.data || []).map(c => ({
+    id: c.id,
+    name: c.full_name,
+    phone: c.phone || "",
+    created_at: c.created_at
+  }));
+
+  const orders = ordersResult.data || [];
+  const orderIds = orders.map(o => o.id);
+
+  let items = [];
+
+  if (orderIds.length) {
+    const itemResult = await HGT.supabase
+      .from("hgt_order_items")
+      .select("*")
+      .in("order_id", orderIds);
+
+    if (itemResult.error) throw itemResult.error;
+    items = itemResult.data || [];
+  }
+
+  HGT.db.orders = orders.map(o => ({
+    id: o.id,
+    number: o.id,
+    customer: o.customer,
+    phone: o.phone || "",
+    date: o.created_at,
+    created: o.created_at,
+    total: Number(o.total_amount || 0),
+    paid: Number(o.amount_paid || 0),
+    balance: Number(o.balance || 0),
+    status: o.order_status || "pending",
+    confirmed_at: o.confirmed_at,
+    customer_id: o.customer_id,
+    items: items
+      .filter(i => String(i.order_id) === String(o.id))
+      .map(i => ({
+        product_id: i.product_id,
+        id: i.product_id,
+        quantity: Number(i.quantity),
+        qty: Number(i.quantity)
+      }))
+  }));
+
+  HGT.db.payments = (paymentsResult.data || []).map(p => ({
+    id: p.id,
+    order_id: p.order_id,
+    amount: Number(p.amount || 0),
+    method: p.payment_method,
+    notes: p.notes,
+    created_by: p.created_by,
+    date: p.created_at
+  }));
+
+  // Work Store stock.
+  const workStock = {};
+
+  for (const item of workStockResult.data || []) {
+    workStock[item.product_id] = Number(item.quantity || 0);
+  }
+
+  HGT.db.stores = HGT.db.stores || {};
+  HGT.db.stores["Work Store"] = {
+    stock: workStock,
+    sales: workSalesResult.data || [],
+    movements: workMovementsResult.data || []
+  };
+
+  HGT.db.notifications = notificationsResult.data || [];
+
+  if (typeof HGT.renderDashboard === "function") {
+    HGT.renderDashboard();
+  }
+
+  if (typeof HGT.renderInventory === "function") {
+    HGT.renderInventory();
+  }
+
+  if (typeof HGT.renderSales === "function") {
+    HGT.renderSales();
+  }
+
+  if (typeof HGT.renderCustomers === "function") {
+    HGT.renderCustomers();
+  }
+
+  if (typeof HGT.renderStores === "function") {
+    HGT.renderStores();
+  }
+
+  return true;
+};
+
+
+// Transfer main inventory into Work Store.
+HGT.transferToWorkStore = async function (productId, quantity) {
+  HGT.requireManager();
+
+  const qty = Number(quantity);
+
+  if (!Number.isInteger(qty) || qty <= 0) {
+    throw new Error("Enter a valid transfer quantity.");
+  }
+
+  const result = await HGT.supabase.rpc(
+    "hgt_transfer_to_work_store",
+    {
+      p_product_id: productId,
+      p_quantity: qty
+    }
+  );
+
+  if (result.error) throw result.error;
+
+  await HGT.loadSharedData();
+  return true;
+};
+
+
+// Record a sale from Work Store.
+HGT.sellFromWorkStore = async function (
+  productId,
+  quantity,
+  customer
+) {
+  HGT.requireLogin();
+
+  const qty = Number(quantity);
+
+  if (!Number.isInteger(qty) || qty <= 0) {
+    throw new Error("Enter a valid sale quantity.");
+  }
+
+  const result = await HGT.supabase.rpc(
+    "hgt_record_work_store_sale",
+    {
+      p_product_id: productId,
+      p_quantity: qty,
+      p_customer: String(customer || "").trim() || null
+    }
+  );
+
+  if (result.error) throw result.error;
+
+  await HGT.loadSharedData();
+  return result.data;
+};
+
+
+/* END PART 8B-6B */
+
+/* =====================================================
+   PART 8B-7B — PAYMENT RPC + SHARED DATA REFRESH
+===================================================== */
+
+// Replace the previous payment function.
+// Payment history and order balance now update atomically.
+HGT.recordSharedPayment = async function (
+  orderId,
+  amount,
+  method,
+  notes
+) {
+  HGT.requireLogin();
+
+  const paymentAmount = Number(amount);
+
+  if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) {
+    throw new Error("Enter a valid payment amount.");
+  }
+
+  const result = await HGT.supabase.rpc(
+    "hgt_record_order_payment",
+    {
+      p_order_id: orderId,
+      p_amount: paymentAmount,
+      p_method: String(method || "Cash"),
+      p_notes: String(notes || "")
+    }
+  );
+
+  if (result.error) throw result.error;
+
+  await HGT.loadSharedData();
+
+  const payment = result.data?.[0];
+
+  return {
+    paymentId: payment?.payment_id,
+    paid: Number(payment?.new_amount_paid || 0),
+    balance: Number(payment?.new_balance || 0)
+  };
+};
+
+
+// Refresh all shared data when a user signs in.
+HGT.refreshAfterLogin = async function () {
+  if (!HGT.currentUser || !HGT.currentProfile) return;
+
+  try {
+    await HGT.loadSharedData();
+
+    console.log("HAMZA GENERAL TRADING: shared data loaded.");
+  } catch (error) {
+    console.error("Shared data loading failed:", error);
+    alert("Could not load shared data: " + error.message);
+  }
+};
+
+
+// Refresh after login and token restoration.
+HGT.supabase.auth.onAuthStateChange((event, session) => {
+  if (
+    session &&
+    ["SIGNED_IN", "INITIAL_SESSION", "TOKEN_REFRESHED"].includes(event)
+  ) {
+    setTimeout(() => {
+      HGT.refreshAfterLogin();
+    }, 300);
+  }
+});
+
+
+/* END PART 8B-7B */
+
+/* =====================================================
+   PART 8B-8B — LIVE INVENTORY SCREEN
+===================================================== */
+
+HGT.renderInventory = function () {
+  const container = document.getElementById("inventoryContent");
+  if (!container) return;
+
+  const manager =
+    String(HGT.currentProfile?.role || "").toLowerCase() === "manager";
+
+  const products = HGT.db.products || [];
+
+  let html = `
+    <div class="card">
+      <h3>LEO PUMPS — Inventory</h3>
+      <input id="invSearch" placeholder="Search pump model..."
+        style="width:100%;padding:12px;margin:10px 0">
+      ${manager ? `
+        <h3>Add / Edit Product</h3>
+        <form id="hgtInventoryForm">
+          <input id="invName" placeholder="Pump model name" required>
+          <input id="invQty" type="number" min="0"
+            placeholder="Opening stock" required>
+          <input id="invMin" type="number" min="0"
+            placeholder="Minimum stock" value="5">
+          <input id="invCost" type="number" min="0" step="0.01"
+            placeholder="Cost price">
+          <input id="invPrice" type="number" min="0" step="0.01"
+            placeholder="Selling price">
+          <input id="invProductId" type="hidden">
+          <button type="submit">Save Product</button>
+          <button type="button" id="invClear">Clear</button>
+        </form>
+      ` : ""}
+      <div style="overflow-x:auto;margin-top:16px">
+        <table style="width:100%">
+          <thead>
+            <tr>
+              <th>Model</th><th>Stock</th><th>Minimum</th>
+              <th>Status</th><th>Selling Price</th>
+              ${manager ? "<th>Cost</th><th>Actions</th>" : ""}
+            </tr>
+          </thead>
+          <tbody id="hgtInventoryRows"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  container.innerHTML = html;
+
+  const rows = container.querySelector("#hgtInventoryRows");
+
+  function drawRows(search = "") {
+    const filtered = products.filter(p =>
+      String(p.name).toLowerCase().includes(search.toLowerCase())
+    );
+
+    rows.innerHTML = filtered.map(p => {
+      const low = Number(p.qty) <= Number(p.min);
+      return `
+        <tr>
+          <td>${HGT.escape(p.name)}</td>
+          <td>${Number(p.qty || 0)}</td>
+          <td>${Number(p.min || 0)}</td>
+          <td>${low ? "LOW STOCK" : "In Stock"}</td>
+          <td>${HGT.money(p.price || 0)}</td>
+          ${manager ? `
+            <td>${HGT.money(p.cost || 0)}</td>
+            <td>
+              <button type="button" data-edit="${p.id}">Edit</button>
+              <button type="button" data-stock="${p.id}">Adjust Stock</button>
+            </td>
+          ` : ""}
+        </tr>
+      `;
+    }).join("") || `
+      <tr><td colspan="7">No products found.</td></tr>
+    `;
+  }
+
+  drawRows();
+
+  container.querySelector("#invSearch").oninput = e =>
+    drawRows(e.target.value);
+
+  if (!manager) return;
+
+  const form = container.querySelector("#hgtInventoryForm");
+
+  container.querySelector("#invClear").onclick = () => {
+    form.reset();
+    container.querySelector("#invProductId").value = "";
+    container.querySelector("#invMin").value = 5;
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+
+    try {
+      const id = container.querySelector("#invProductId").value;
+
+      const product = await HGT.saveProductToSupabase({
+        id: id || null,
+        name: container.querySelector("#invName").value,
+        qty: Number(container.querySelector("#invQty").value),
+        min: Number(container.querySelector("#invMin").value)
+      });
+
+      await HGT.saveProductPrice(
+        product.id,
+        container.querySelector("#invCost").value || 0,
+        container.querySelector("#invPrice").value || 0
+      );
+
+      alert("Product and prices saved successfully.");
+      form.reset();
+      container.querySelector("#invProductId").value = "";
+      container.querySelector("#invMin").value = 5;
+
+      await HGT.loadSharedData();
+    } catch (error) {
+      alert("Could not save product: " + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  rows.onclick = async e => {
+    const editId = e.target.dataset.edit;
+    const stockId = e.target.dataset.stock;
+
+    if (editId) {
+      const p = products.find(x => String(x.id) === String(editId));
+      if (!p) return;
+
+      container.querySelector("#invProductId").value = p.id;
+      container.querySelector("#invName").value = p.name;
+      container.querySelector("#invQty").value = p.qty;
+      container.querySelector("#invMin").value = p.min;
+      container.querySelector("#invCost").value = p.cost || 0;
+      container.querySelector("#invPrice").value = p.price || 0;
+
+      form.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (stockId) {
+      const p = products.find(x => String(x.id) === String(stockId));
+      if (!p) return;
+
+      const answer = prompt(
+        "Enter stock adjustment (+ to add, - to remove):"
+      );
+
+      if (answer === null) return;
+
+      const change = Number(answer);
+
+      if (!Number.isInteger(change) || change === 0) {
+        alert("Enter a non-zero whole number.");
+        return;
+      }
+
+      const newStock = Number(p.qty || 0) + change;
+
+      if (newStock < 0) {
+        alert("Stock cannot become negative.");
+        return;
+      }
+
+      try {
+        const result = await HGT.supabase
+          .from("hgt_products")
+          .update({ stock: newStock })
+          .eq("id", p.id);
+
+        if (result.error) throw result.error;
+
+        await HGT.loadSharedData();
+        alert("Stock updated.");
+      } catch (error) {
+        alert("Stock update failed: " + error.message);
+      }
+    }
+  };
+};
+
+
+/* END PART 8B-8B */
+
+/* =========================================================
+   HAMZA GENERAL TRADING V6.5
+   FINAL INTEGRATION — SALES, CUSTOMERS, WORK STORE,
+   NOTIFICATIONS AND FINAL REFRESH
+========================================================= */
+
+
+/* -----------------------------
+   1. SALES & ORDERS
+----------------------------- */
+
+HGT.renderSales = function () {
+  const box = document.getElementById("salesContent");
+  if (!box) return;
+
+  const products = HGT.db.products || [];
+  const orders = HGT.db.orders || [];
+
+  box.innerHTML = `
+    <div class="card">
+      <h3>New Customer Order</h3>
+      <form id="finalOrderForm">
+        <input id="finalCustomer" placeholder="Customer name" required>
+        <input id="finalPhone" placeholder="Customer phone">
+
+        <div id="finalOrderItems">
+          <div class="final-order-row">
+            <select class="finalProduct" required>
+              <option value="">Select pump model</option>
+              ${products.map(p => `
+                <option value="${p.id}">
+                  ${HGT.escape(p.name)} — ${HGT.money(p.price || 0)}
+                </option>
+              `).join("")}
+            </select>
+            <input class="finalQuantity" type="number"
+              min="1" value="1" required>
+          </div>
+        </div>
+
+        <button type="button" id="finalAddItem">+ Add another pump</button>
+        <button type="submit">Save Pending Order</button>
+      </form>
+      <p>Pending orders do not reduce stock.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sales & Orders History</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%">
+          <thead>
+            <tr>
+              <th>Customer</th><th>Date</th><th>Total</th>
+              <th>Paid</th><th>Balance</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="finalOrdersRows"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const form = box.querySelector("#finalOrderForm");
+  const itemArea = box.querySelector("#finalOrderItems");
+
+  box.querySelector("#finalAddItem").onclick = () => {
+    const row = document.createElement("div");
+    row.className = "final-order-row";
+    row.innerHTML = `
+      <select class="finalProduct" required>
+        <option value="">Select pump model</option>
+        ${products.map(p => `
+          <option value="${p.id}">
+            ${HGT.escape(p.name)} — ${HGT.money(p.price || 0)}
+          </option>
+        `).join("")}
+      </select>
+      <input class="finalQuantity" type="number"
+        min="1" value="1" required>
+      <button type="button" class="finalRemoveItem">Remove</button>
+    `;
+    itemArea.appendChild(row);
+  };
+
+  itemArea.onclick = e => {
+    if (e.target.classList.contains("finalRemoveItem")) {
+      e.target.closest(".final-order-row").remove();
+    }
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+
+    try {
+      const rows = [...itemArea.querySelectorAll(".final-order-row")];
+
+      const items = rows.map(row => ({
+        product_id: row.querySelector(".finalProduct").value,
+        quantity: Number(row.querySelector(".finalQuantity").value)
+      }));
+
+      if (items.some(i => !i.product_id)) {
+        throw new Error("Select a product for every order row.");
+      }
+
+      await HGT.createSharedOrder({
+        customer: box.querySelector("#finalCustomer").value,
+        phone: box.querySelector("#finalPhone").value,
+        items
+      });
+
+      alert("Customer order saved successfully.");
+      await HGT.loadSharedData();
+
+    } catch (error) {
+      alert("Order error: " + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  const tbody = box.querySelector("#finalOrdersRows");
+
+  tbody.innerHTML = orders.map(o => {
+    const confirmed = Boolean(o.confirmed_at);
+    return `
+      <tr>
+        <td>${HGT.escape(o.customer || "")}</td>
+        <td>${HGT.escape(String(o.date || "").slice(0, 10))}</td>
+        <td>${HGT.money(o.total || 0)}</td>
+        <td>${HGT.money(o.paid || 0)}</td>
+        <td>${HGT.money(o.balance || 0)}</td>
+        <td>${confirmed ? "Confirmed" : "Pending"}</td>
+        <td>
+          ${!confirmed ? `
+            <button type="button" data-confirm-order="${o.id}">
+              Confirm Sale
+            </button>
+          ` : ""}
+          <button type="button" data-payment-order="${o.id}">
+            Record Payment
+          </button>
+          <button type="button" data-print-order="${o.id}">
+            Print
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="7">No orders yet.</td></tr>`;
+
+  tbody.onclick = async e => {
+    const confirmId = e.target.dataset.confirmOrder;
+    const paymentId = e.target.dataset.paymentOrder;
+    const printId = e.target.dataset.printOrder;
+
+    try {
+      if (confirmId) {
+        if (!confirm("Confirm this sale and deduct stock?")) return;
+        await HGT.confirmSharedOrder(confirmId);
+        alert("Sale confirmed. Shared stock updated.");
+      }
+
+      if (paymentId) {
+        const amount = prompt("Enter payment amount:");
+        if (amount === null) return;
+
+        const method = prompt("Payment method (Cash / Bank):", "Cash");
+        if (method === null) return;
+
+        const notes = prompt("Payment notes (optional):", "") || "";
+
+        const result = await HGT.recordSharedPayment(
+          paymentId, amount, method, notes
+        );
+
+        alert(
+          "Payment saved.\nPaid: " + HGT.money(result.paid) +
+          "\nRemaining: " + HGT.money(result.balance)
+        );
+      }
+
+      if (printId) {
+        if (typeof HGT.printCustomerOrder === "function") {
+          HGT.printCustomerOrder(printId);
+        } else {
+          alert("Print function is not available.");
+        }
+      }
+
+      await HGT.loadSharedData();
+
+    } catch (error) {
+      alert("Action failed: " + error.message);
+    }
+  };
+};
+
+
+/* -----------------------------
+   2. CUSTOMERS & HISTORY
+----------------------------- */
+
+HGT.renderCustomers = function () {
+  const box = document.getElementById("customersContent");
+  if (!box) return;
+
+  const customers = HGT.db.customers || [];
+
+  box.innerHTML = `
+    <div class="card">
+      <h3>Customers</h3>
+      <input id="finalCustomerSearch"
+        placeholder="Search customer name or phone..."
+        style="width:100%;padding:12px">
+      <div id="finalCustomerRows"></div>
+    </div>
+  `;
+
+  const rows = box.querySelector("#finalCustomerRows");
+
+  function draw(search = "") {
+    const filtered = customers.filter(c =>
+      (c.name || "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.phone || "").includes(search)
+    );
+
+    rows.innerHTML = filtered.map(c => `
+      <div style="padding:12px;border-bottom:1px solid #ddd">
+        <strong>${HGT.escape(c.name || "")}</strong>
+        <div>${HGT.escape(c.phone || "")}</div>
+        <button type="button" data-history-customer="${c.id}">
+          View History
+        </button>
+      </div>
+    `).join("") || "No customers found.";
+  }
+
+  draw();
+
+  box.querySelector("#finalCustomerSearch").oninput = e =>
+    draw(e.target.value);
+
+  rows.onclick = e => {
+    const id = e.target.dataset.historyCustomer;
+    if (!id) return;
+
+    const customer = customers.find(c => String(c.id) === String(id));
+    if (!customer) return;
+
+    const orders = (HGT.db.orders || []).filter(o =>
+      String(o.customer_id) === String(id)
+    );
+
+    const total = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const paid = orders.reduce((sum, o) => sum + Number(o.paid || 0), 0);
+    const balance = orders.reduce((sum, o) => sum + Number(o.balance || 0), 0);
+
+    const details = orders.map(o =>
+      `${String(o.date || "").slice(0, 10)} — ` +
+      `Total ${HGT.money(o.total)} — ` +
+      `Paid ${HGT.money(o.paid)} — ` +
+      `Balance ${HGT.money(o.balance)}`
+    ).join("\n");
+
+    alert(
+      customer.name +
+      "\n\nOrders: " + orders.length +
+      "\nTotal sales: " + HGT.money(total) +
+      "\nPaid: " + HGT.money(paid) +
+      "\nOutstanding: " + HGT.money(balance) +
+      "\n\n" + (details || "No order history.")
+    );
+  };
+};
+
+
+/* -----------------------------
+   3. WORK STORE ONLY
+----------------------------- */
+
+HGT.renderStores = function () {
+  const box = document.getElementById("storesContent");
+  if (!box) return;
+
+  const manager =
+    String(HGT.currentProfile?.role || "").toLowerCase() === "manager";
+
+  const products = HGT.db.products || [];
+  const store = HGT.db.stores?.["Work Store"] || {
+    stock: {},
+    sales: [],
+    movements: []
+  };
+
+  box.innerHTML = `
+    <div class="card">
+      <h3>WORK STORE</h3>
+      <p>Separate shared stock for Work Store.</p>
+
+      <h4>Transfer from Main Inventory</h4>
+      ${manager ? `
+        <form id="finalWorkTransfer">
+          <select id="finalTransferProduct" required>
+            <option value="">Select pump</option>
+            ${products.map(p => `
+              <option value="${p.id}">
+                ${HGT.escape(p.name)} — Main stock: ${p.qty}
+              </option>
+            `).join("")}
+          </select>
+          <input id="finalTransferQty" type="number"
+            min="1" placeholder="Quantity" required>
+          <button type="submit">Transfer to Work Store</button>
+        </form>
+      ` : "<p>Only the manager can transfer stock.</p>"}
+    </div>
+
+    <div class="card">
+      <h3>Work Store Stock</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%">
+          <thead><tr><th>Model</th><th>Quantity</th></tr></thead>
+          <tbody>
+            ${products.map(p => `
+              <tr>
+                <td>${HGT.escape(p.name)}</td>
+                <td>${Number(store.stock?.[p.id] || 0)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Work Store Sale</h3>
+      <form id="finalWorkSale">
+        <input id="finalWorkCustomer" placeholder="Customer name (optional)">
+        <select id="finalWorkProduct" required>
+          <option value="">Select pump</option>
+          ${products.map(p => `
+            <option value="${p.id}">
+              ${HGT.escape(p.name)} — Available: ${Number(store.stock?.[p.id] || 0)}
+            </option>
+          `).join("")}
+        </select>
+        <input id="finalWorkQty" type="number" min="1"
+          placeholder="Quantity" required>
+        <button type="submit">Record Work Store Sale</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Work Store Sales History</h3>
+      <div id="finalWorkSales"></div>
+    </div>
+  `;
+
+  if (manager) {
+    box.querySelector("#finalWorkTransfer").onsubmit = async e => {
+      e.preventDefault();
+
+      try {
+        await HGT.transferToWorkStore(
+          box.querySelector("#finalTransferProduct").value,
+          box.querySelector("#finalTransferQty").value
+        );
+
+        alert("Stock transferred to Work Store.");
+        await HGT.loadSharedData();
+
+      } catch (error) {
+        alert("Transfer failed: " + error.message);
+      }
+    };
+  }
+
+  box.querySelector("#finalWorkSale").onsubmit = async e => {
+    e.preventDefault();
+
+    try {
+      await HGT.sellFromWorkStore(
+        box.querySelector("#finalWorkProduct").value,
+        box.querySelector("#finalWorkQty").value,
+        box.querySelector("#finalWorkCustomer").value
+      );
+
+      alert("Work Store sale recorded.");
+      await HGT.loadSharedData();
+
+    } catch (error) {
+      alert("Sale failed: " + error.message);
+    }
+  };
+
+  box.querySelector("#finalWorkSales").innerHTML =
+    (store.sales || []).map(s => `
+      <p>
+        ${HGT.escape(s.customer || "Walk-in customer")} —
+        ${Number(s.quantity)} units —
+        ${HGT.money(s.total_amount)}
+      </p>
+    `).join("") || "No Work Store sales yet.";
+};
+
+
+/* -----------------------------
+   4. MANAGER NOTIFICATIONS
+----------------------------- */
+
+HGT.renderNotifications = function () {
+  const box = document.getElementById("notificationsContent");
+  if (!box) return;
+
+  const notifications = HGT.db.notifications || [];
+
+  box.innerHTML = `
+    <div class="card">
+      <h3>Notifications</h3>
+      <p>Unread alerts remain until marked as read.</p>
+      <div id="finalNotificationRows"></div>
+    </div>
+  `;
+
+  const rows = box.querySelector("#finalNotificationRows");
+
+  rows.innerHTML = notifications.map(n => `
+    <div style="padding:12px;border-bottom:1px solid #ddd">
+      <strong>${HGT.escape(n.title || "Notification")}</strong>
+      <p>${HGT.escape(n.message || "")}</p>
+      <small>${HGT.escape(String(n.created_at || ""))}</small>
+      ${!n.is_read ? `
+        <button type="button" data-read-notification="${n.id}">
+          Mark as read
+        </button>
+      ` : "<span>Read</span>"}
+    </div>
+  `).join("") || "No notifications.";
+
+  rows.onclick = async e => {
+    const id = e.target.dataset.readNotification;
+    if (!id) return;
+
+    try {
+      const result = await HGT.supabase
+        .from("hgt_notifications")
+        .update({ is_read: true })
+        .eq("id", id);
+
+      if (result.error) throw result.error;
+
+      await HGT.loadSharedData();
+
+    } catch (error) {
+      alert("Could not update notification: " + error.message);
+    }
+  };
+};
+
+
+/* -----------------------------
+   5. REFRESH ALL SCREEN DATA
+----------------------------- */
+
+HGT.refreshAllScreens = async function () {
+  await HGT.loadSharedData();
+
+  HGT.renderDashboard?.();
+  HGT.renderInventory?.();
+  HGT.renderSales?.();
+  HGT.renderCustomers?.();
+  HGT.renderStores?.();
+  HGT.renderNotifications?.();
+  HGT.renderReports?.();
+};
+
+
+/* -----------------------------
+   6. NOTIFICATION SOUND
+----------------------------- */
+
+HGT.playNotificationSound = function () {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    const audio = new AudioContextClass();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.frequency.value = 880;
+    gain.gain.value = 0.08;
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.18);
+
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    console.warn("Notification sound unavailable.", error);
+  }
+};
+
+
+/* END FINAL INTEGRATION */
+
 </script>
 </body>
 </html>
+
+
